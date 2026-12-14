@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PUPPING 중국 발주 운영 대시보드</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard & Inter Fonts -->
-  <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- SheetJS (xlsx) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -59,24 +60,27 @@
       background: #94A3B8;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Pretendard, -apple-system, BlinkMacSystemFont, Malgun Gothic, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Inter, ui-monospace, SFMono-Regular, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-3{left:0.75rem}.right-3\.5{right:0.875rem}.right-5{right:1.25rem}.top-0{top:0px}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-72{height:18rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-16{width:4rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-\[1600px\]{max-width:1600px}.max-w-\[200px\]{max-width:200px}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-200\/80{border-color:rgb(199 210 254 / 0.8)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.bg-\[\#F8FAFC\]{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/50{background-color:rgb(238 242 255 / 0.5)}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/70{background-color:rgb(241 245 249 / 0.7)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/40{background-color:rgb(248 250 252 / 0.4)}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-transparent{background-color:transparent}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-indigo-50\/30{background-color:rgb(238 242 255 / 0.3)}.bg-indigo-50\/40{background-color:rgb(238 242 255 / 0.4)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50\/35{background-color:rgb(255 241 242 / 0.35)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-indigo-50\/40{--tw-gradient-to:rgb(238 242 255 / 0.4) var(--tw-gradient-to-position)}.to-indigo-50\/60{--tw-gradient-to:rgb(238 242 255 / 0.6) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-4{padding-bottom:1rem}.pl-9{padding-left:2.25rem}.pr-3{padding-right:0.75rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:Inter, ui-monospace, SFMono-Regular, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0F172A\]{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-violet-600{--tw-text-opacity:1;color:rgb(124 58 237 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.hover\:border-indigo-300:hover{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50\/60:hover{background-color:rgb(255 241 242 / 0.6)}.hover\:bg-slate-50\/80:hover{background-color:rgb(248 250 252 / 0.8)}.hover\:text-indigo-700:hover{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500\/30:focus{--tw-ring-color:rgb(99 102 241 / 0.3)}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:bg-indigo-100\/80{background-color:rgb(224 231 255 / 0.8)}.group:hover .group-hover\:bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:max-w-\[250px\]{max-width:250px}.sm\:max-w-\[58\%\]{max-width:58%}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-\[13px\]{font-size:13px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:w-80{width:20rem}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.xl\:flex-row{flex-direction:row}.xl\:items-center{align-items:center}}</style></head>
+</head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
 
-  <!-- Top Sticky Header Bar -->
+  <!-- 1. TOP HEADER BAR -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
       <!-- Left: Brand & Active Snapshot Title -->
       <div class="flex items-center gap-3.5 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers-3" aria-hidden="true" class="lucide lucide-layers-3 w-5 h-5"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+          <i data-lucide="layers-3" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">PUPPING 중국 발주 운영 대시보드</h1>
-            <span id="active-snapshot-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80"><span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>2026-12-14 · 12/14 정리 완료본</span>
+            <span id="active-snapshot-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+              2026-12-14 · 12/14 정리 완료본
+            </span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block mt-0.5">주식회사 제이월드산업 · 날짜별 재고/출고 스냅샷 영구 저장 및 리드타임 발주 수량 산출</p>
         </div>
@@ -86,29 +90,23 @@
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <!-- Saved History Dropdown + Delete -->
         <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" aria-hidden="true" class="lucide lucide-history w-4 h-4 text-indigo-600 shrink-0"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+          <i data-lucide="history" class="w-4 h-4 text-indigo-600 shrink-0"></i>
           <label for="snapshot-select" class="text-xs font-semibold text-slate-600 hidden md:inline shrink-0">저장 이력:</label>
-          <select id="snapshot-select" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer max-w-[200px] sm:max-w-[250px] truncate"><option value="default_2026_12_14">2026-12-14 (12/14 정리 완료본)</option></select>
-          <button id="btn-delete-snapshot" type="button" disabled="" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer" title="선택된 저장 이력 삭제">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-3.5 h-3.5"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <select id="snapshot-select" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer max-w-[200px] sm:max-w-[250px] truncate"></select>
+          <button id="btn-delete-snapshot" type="button" disabled class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer" title="선택된 저장 이력 삭제">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
         <!-- GitHub One-Click Deploy Button -->
         <button id="btn-open-gh" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition cursor-pointer">
-          <span id="gh-header-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="gh-header-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span>GitHub 원클릭 배포</span>
-        </button>
-
-        <!-- Copy Standalone Code Button -->
-        <button id="btn-copy-code" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs transition cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-3.5 h-3.5 text-slate-500"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
-          <span>코드 복사</span>
         </button>
 
         <!-- Excel Export Button -->
         <button id="btn-export-xlsx" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+          <i data-lucide="download" class="w-4 h-4"></i>
           <span>엑셀(.xlsx) 보고서</span>
         </button>
       </div>
@@ -118,85 +116,103 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
 
-    <!-- Card 1: Compact Single-Row Permanent Save Bar -->
+    <!-- 2. ROW 1: 날짜별 발주 내역 영구 저장 BAR -->
     <section class="saas-card p-4 bg-gradient-to-r from-white via-white to-indigo-50/40">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark-check" aria-hidden="true" class="lucide lucide-bookmark-check w-5 h-5"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path><path d="m9 10 2 2 4-4"></path></svg>
+            <i data-lucide="bookmark-check" class="w-5 h-5"></i>
           </div>
           <h2 class="text-sm sm:text-base font-bold text-slate-900">날짜별 발주 내역 영구 저장</h2>
-          <span id="gh-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>GitHub 연결됨 (eclee7299/Inventory-Management)</span>
+          <span id="gh-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            로컬 보관 모드
+          </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
             <label for="snapshot-date" class="text-xs font-semibold text-slate-600 shrink-0">기준 날짜</label>
-            <input type="date" id="snapshot-date" value="2026-12-14" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer tabular-nums">
+            <input type="date" id="snapshot-date" value="2026-12-14" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer tabular-nums" />
           </div>
 
           <button id="btn-save-snapshot" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" aria-hidden="true" class="lucide lucide-save w-4 h-4"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
+            <i data-lucide="save" class="w-4 h-4"></i>
             <span>현재 내역 저장</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Card 2: 2-Column Upload Grid -->
+    <!-- 3. ROW 2: 2-COLUMN FILE UPLOAD CARDS -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Left Card: Current Inventory Upload -->
       <div class="saas-card p-5 border-2 border-dashed border-slate-200 hover:border-indigo-400 transition-all flex flex-col justify-between group">
-        <input type="file" id="file-inv" accept=".xlsx,.xls,.csv" class="hidden">
+        <input type="file" id="file-inv" accept=".xlsx,.xls,.csv" class="hidden" />
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-slate-50 group-hover:bg-indigo-50 text-slate-600 group-hover:text-indigo-600 border border-slate-200/80 flex items-center justify-center shrink-0 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package-search" aria-hidden="true" class="lucide lucide-package-search w-5 h-5"><path d="M12 22V12"></path><path d="M20.27 18.27 22 20"></path><path d="M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559"></path><path d="M3.29 7 12 12l8.71-5"></path><path d="m7.5 4.27 8.997 5.148"></path><circle cx="18.5" cy="16.5" r="2.5"></circle></svg>
+              <i data-lucide="package-search" class="w-5 h-5"></i>
             </div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">금일 기준 재고 업로드</h2>
           </div>
           <button id="btn-upload-inv" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" aria-hidden="true" class="lucide lucide-upload w-4 h-4 text-slate-500"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>
+            <i data-lucide="upload" class="w-4 h-4 text-slate-500"></i>
             <span>현재 재고 업로드</span>
           </button>
         </div>
 
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap text-xs">
-          <div id="inv-file-line" class="flex items-center gap-2 text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>적용 파일: <strong class="text-slate-900">중국발주 재고표.xlsx (2026-12-14 정리본)</strong></span></div>
-          <span id="inv-summary-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200/80 tabular-nums">28개 품목코드 · 총 재고 20,193개</span>
+          <div id="inv-file-line" class="flex items-center gap-2 text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>적용 파일: <strong class="text-slate-900">중국발주 재고표.xlsx (2026-12-14 정리본)</strong></span>
+          </div>
+          <span id="inv-summary-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200/80 tabular-nums">
+            28개 품목코드 · 총 재고 20,193개
+          </span>
         </div>
       </div>
 
       <!-- Right Card: 3-Month Outbound Upload -->
       <div class="saas-card p-5 border-2 border-dashed border-slate-200 hover:border-indigo-400 transition-all flex flex-col justify-between group">
-        <input type="file" id="file-sales" accept=".xlsx,.xls,.csv" multiple="" class="hidden">
+        <input type="file" id="file-sales" accept=".xlsx,.xls,.csv" multiple class="hidden" />
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-indigo-50/70 group-hover:bg-indigo-100/80 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="truck" aria-hidden="true" class="lucide lucide-truck w-5 h-5"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+              <i data-lucide="truck" class="w-5 h-5"></i>
             </div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">3개월치 출고량 업로드</h2>
           </div>
           <button id="btn-upload-sales" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" aria-hidden="true" class="lucide lucide-upload w-4 h-4"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>
+            <i data-lucide="upload" class="w-4 h-4"></i>
             <span>출고량 업로드</span>
           </button>
         </div>
 
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap text-xs">
-          <div id="sales-file-line" class="flex items-center gap-2 text-slate-600 truncate max-w-full sm:max-w-[58%]"><span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate">적용 파일: <strong class="text-slate-900">9월.xlsx, 10월.xlsx, 11월.xlsx</strong></span></div>
-          <span id="sales-summary-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200/80 tabular-nums">매핑 출고 3,424개</span>
+          <div id="sales-file-line" class="flex items-center gap-2 text-slate-600 truncate max-w-full sm:max-w-[58%]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="truncate">적용 파일: <strong class="text-slate-900">9월.xlsx, 10월.xlsx, 11월.xlsx</strong></span>
+          </div>
+          <span id="sales-summary-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200/80 tabular-nums">
+            매핑 출고 3,424개
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- Card 3: Lead Time & Order Policy Simulator (2-Column Grid) -->
+    <!-- 4. ROW 3: 리드타임 및 발주 정책 시뮬레이터 (2 Boxes ONLY) -->
     <section class="saas-card p-5 space-y-4">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders-horizontal" aria-hidden="true" class="lucide lucide-sliders-horizontal w-4 h-4"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </div>
+          <h2 class="text-base font-bold text-slate-900">리드타임 및 발주 정책 시뮬레이터</h2>
         </div>
-        <h2 class="text-base font-bold text-slate-900">리드타임 및 발주 정책 시뮬레이터</h2>
+        <button id="btn-apply-lt" type="button" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer shrink-0">
+          공통 리드타임 전 품목 일괄 적용
+        </button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -207,17 +223,14 @@
             <span class="text-xs font-medium text-indigo-600">생산 + 해상/통관</span>
           </div>
           <div class="relative flex items-center">
-            <input type="number" id="common-lead-time" min="1" max="365" value="45" class="w-full px-3.5 py-2 text-sm sm:text-base font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums">
+            <input type="number" id="common-lead-time" min="1" max="365" value="45" class="w-full px-3.5 py-2 text-sm sm:text-base font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
             <span class="absolute right-3.5 text-xs font-medium text-slate-400 pointer-events-none">일</span>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" data-lt="30" class="lt-preset flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">30일</button>
-            <button type="button" data-lt="45" class="lt-preset flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer">45일</button>
-            <button type="button" data-lt="60" class="lt-preset flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">60일</button>
-            <button type="button" data-lt="90" class="lt-preset flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">90일</button>
-            <button id="btn-apply-lt" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer shrink-0">
-              공통 리드타임 전 품목 일괄 적용
-            </button>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-lt="30" class="lt-preset py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">30일</button>
+            <button type="button" data-lt="45" class="lt-preset py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer">45일</button>
+            <button type="button" data-lt="60" class="lt-preset py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">60일</button>
+            <button type="button" data-lt="90" class="lt-preset py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">90일</button>
           </div>
         </div>
 
@@ -229,25 +242,26 @@
               <span class="text-xs font-medium text-slate-500">일평균 출고 산출 기준</span>
             </div>
             <select id="agg-days" class="w-full px-3.5 py-2 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 cursor-pointer">
-              <option value="90" selected="">90일 (30일×3)</option>
-              <option value="91">91일 (9·10·11월 실일수)</option>
+              <option value="90" selected>90일 (30일×3)</option>
+              <option value="91">91일</option>
+              <option value="92">92일</option>
             </select>
           </div>
           <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 text-[11px] sm:text-xs text-slate-600 font-mono">
-            일평균 출고량 = 3개월 총출고량 ÷ 집계 기준일 · 필요 발주 수량 = MAX(0, 반올림(일평균 출고량 × 적용 리드타임) - 현재 재고)
+            일평균 = 3개월 총출고 ÷ 기준일 · 필요 발주 = MAX(0, 반올림(일평균 × 리드타임) - 현재 재고)
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KPI Summary Row (4 Cards) -->
+    <!-- 5. ROW 4: 4 KPI SUMMARY CARDS -->
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       <!-- KPI 1 -->
       <div class="saas-card p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">대상 품목 수</span>
           <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="boxes" aria-hidden="true" class="lucide lucide-boxes w-4 h-4"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg>
+            <i data-lucide="boxes" class="w-4 h-4"></i>
           </span>
         </div>
         <div class="mt-3">
@@ -264,7 +278,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">현재 총 재고</span>
           <span class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="warehouse" aria-hidden="true" class="lucide lucide-warehouse w-4 h-4"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"></path><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"></path><path d="M6 13h12"></path><path d="M6 17h12"></path></svg>
+            <i data-lucide="warehouse" class="w-4 h-4"></i>
           </span>
         </div>
         <div class="mt-3">
@@ -281,7 +295,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">3개월 총 출고량</span>
           <span class="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up w-4 h-4"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
           </span>
         </div>
         <div class="mt-3">
@@ -289,16 +303,16 @@
             <span id="kpi-sales" class="text-2xl font-bold text-slate-900 tabular-nums">3,424</span>
             <span class="text-xs font-medium text-slate-500">개</span>
           </div>
-          <p id="kpi-sales-sub" class="text-xs text-slate-500 mt-1.5 tabular-nums">월평균 1,141.3개 · 일평균 38.0개</p>
+          <p id="kpi-sales-sub" class="text-xs text-slate-500 mt-1.5 tabular-nums">9월 811 · 10월 1,312 · 11월 1,301</p>
         </div>
       </div>
 
       <!-- KPI 4 -->
       <div class="saas-card p-5 flex flex-col justify-between border-indigo-200 bg-gradient-to-br from-white via-white to-indigo-50/60">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-indigo-700">권장 재발주 총 수량</span>
+          <span class="text-xs font-bold text-indigo-700">필요 발주 총 수량</span>
           <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-cart" aria-hidden="true" class="lucide lucide-shopping-cart w-4 h-4"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"></path><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"></path><circle cx="18" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg>
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
           </span>
         </div>
         <div class="mt-3">
@@ -307,66 +321,27 @@
               <span id="kpi-order" class="text-2xl font-bold text-indigo-600 tabular-nums">50</span>
               <span class="text-xs font-semibold text-indigo-700">개</span>
             </div>
-            <span id="kpi-order-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">1개 품목</span>
+            <span id="kpi-order-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">
+              1개 품목 발주 필요
+            </span>
           </div>
           <p id="kpi-order-sub" class="text-xs text-slate-500 mt-1.5">리드타임 45일 소요량 확보 기준</p>
         </div>
       </div>
     </section>
 
-    <!-- Charts & Priority Section (12-Col Grid: 7 + 5) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Left 7 Cols: Category Grouped Bar Chart -->
-      <div class="lg:col-span-7 saas-card p-6 flex flex-col">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">품목군별 재고 · 리드타임 소요량 · 필요 발주량</h3>
-            <p class="text-xs text-slate-500 mt-0.5">카테고리별 현재 보유 재고와 리드타임 소요량 및 필요 발주 수량 비교</p>
-          </div>
-          <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">단위: 개</span>
-        </div>
-        <div class="relative h-72 w-full">
-          <canvas id="chart-category"></canvas>
-        </div>
-      </div>
-
-      <!-- Right 5 Cols: Monthly Outbound Trend + Top 5 Priority Reorder -->
-      <div class="lg:col-span-5 saas-card p-6 flex flex-col justify-between gap-5">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">월별 출고 추이 (9월~11월)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">매핑된 품목 기준 월간 출고량 추이</p>
-            </div>
-            <span id="trend-avg-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold tabular-nums">월평균 1,141개</span>
-          </div>
-          <div class="relative h-36 w-full">
-            <canvas id="chart-monthly"></canvas>
-          </div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-2.5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">발주 우선순위 / 소진 임박 TOP 5</h4>
-            <span class="text-[11px] text-slate-400">예상 소진일 / 필요 발주량</span>
-          </div>
-          <div id="priority-list" class="space-y-2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Detailed Item Table Card -->
+    <!-- 6. ROW 5: 품목별 재고 및 리드타임 발주 산출표 (MAIN TABLE — ABOVE CHARTS) -->
     <section class="saas-card overflow-hidden">
       <div class="p-6 border-b border-slate-200 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">품목별 재고 및 리드타임 발주 산출표</h2>
-            <p class="text-xs text-slate-500 mt-0.5">표 내 <span class="text-indigo-600 font-semibold">적용 리드타임(일)</span> 입력란을 수정하면 품목별 리드타임 소요량과 필요 발주 수량이 즉시 재계산됩니다.</p>
+            <p class="text-xs text-slate-500 mt-0.5">표 내 <span class="text-indigo-600 font-semibold">적용 리드타임(일)</span> 입력란을 수정하면 품목별 필요 발주 수량이 즉시 재계산됩니다.</p>
           </div>
 
           <div class="relative w-full lg:w-80">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
-            <input type="text" id="table-search" placeholder="품목코드, 품목명, 모델명, 규격 검색" class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="table-search" placeholder="품목코드, 품목명, 규격 검색..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
           </div>
         </div>
 
@@ -384,13 +359,13 @@
             재고 충분 <span class="pill-count px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 text-[11px] tabular-nums">24</span>
           </button>
           <button type="button" data-filter="ZERO_SALES" class="filter-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
             출고 없음 <span class="pill-count px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 text-[11px] tabular-nums">3</span>
           </button>
         </div>
       </div>
 
-      <!-- Responsive Scrollable Table -->
+      <!-- Responsive Scrollable Table (13 Exact Columns) -->
       <div class="overflow-x-auto custom-scrollbar">
         <table class="w-full text-left border-collapse whitespace-nowrap text-xs sm:text-[13px] tabular-nums">
           <thead>
@@ -416,10 +391,53 @@
       </div>
     </section>
 
+    <!-- 7. ROW 6: 2-COLUMN ANALYTICS SECTION (BELOW MAIN TABLE) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left 7 Cols: Category Grouped Bar Chart -->
+      <div class="lg:col-span-7 saas-card p-6 flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">품목군별 재고 · 리드타임 소요량 · 필요 발주량</h3>
+            <p class="text-xs text-slate-500 mt-0.5">카테고리별 현재 보유 재고와 리드타임 소요량 및 필요 발주 수량 비교</p>
+          </div>
+          <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">단위: 개</span>
+        </div>
+        <div id="chart-category-wrap" class="relative h-72 w-full">
+          <canvas id="chart-category"></canvas>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Monthly Outbound Trend + Top 5 Priority Reorder -->
+      <div class="lg:col-span-5 saas-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">월별 출고 추이 (9월~11월)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">매핑된 품목 기준 월간 출고량 추이</p>
+            </div>
+            <span id="trend-avg-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold tabular-nums">
+              월평균 1,141개
+            </span>
+          </div>
+          <div id="chart-monthly-wrap" class="relative h-36 w-full">
+            <canvas id="chart-monthly"></canvas>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">발주 우선순위 / 소진 임박 TOP 5</h4>
+            <span class="text-[11px] text-slate-400">예상 소진일 / 필요 발주량</span>
+          </div>
+          <div id="priority-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- GitHub Pages One-Click Deploy Modal -->
-  <div id="gh-modal" class="fixed inset-0 z-50 items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 hidden">
+  <!-- 8. GITHUB PAGES 원클릭 배포 MODAL -->
+  <div id="gh-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
       <!-- Header -->
       <div class="px-6 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-3">
@@ -427,15 +445,15 @@
           <div class="flex items-center gap-2.5 flex-wrap">
             <h3 class="text-lg font-bold text-slate-900">GitHub Pages 원클릭 배포</h3>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              발주 내역 자동 내장 배포
+              스냅샷·토큰 자동 내장 배포
             </span>
           </div>
           <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-            저장된 날짜별 재고·출고 스냅샷이 HTML 내부에 자동 병합되어 재배포 후에도 영구 유지됩니다.
+            저장된 날짜별 스냅샷과 GitHub 연결 정보가 HTML 내부에 자동 병합되어 새 코드를 덮어써도 영구 유지됩니다.
           </p>
         </div>
         <button id="btn-close-gh" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0" title="닫기">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
@@ -453,25 +471,30 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label for="gh-owner" class="block text-xs font-bold text-slate-700 mb-1.5">GitHub Owner (아이디)</label>
-              <input type="text" id="gh-owner" placeholder="예: eclee7299" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <input type="text" id="gh-owner" value="eclee7299" placeholder="예: eclee7299" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
             </div>
             <div>
               <label for="gh-repo" class="block text-xs font-bold text-slate-700 mb-1.5">Repository (저장소명)</label>
-              <input type="text" id="gh-repo" placeholder="예: Inventory-Management" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <input type="text" id="gh-repo" value="Inventory-Management" placeholder="예: Inventory-Management" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
             </div>
             <div>
               <label for="gh-path" class="block text-xs font-bold text-slate-700 mb-1.5">파일 경로</label>
-              <input type="text" id="gh-path" value="index.html" placeholder="index.html" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <input type="text" id="gh-path" value="index.html" placeholder="index.html" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
             </div>
             <div>
               <label for="gh-branch" class="block text-xs font-bold text-slate-700 mb-1.5">브랜치</label>
-              <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
             </div>
           </div>
 
           <div>
             <label for="gh-token" class="block text-xs font-bold text-slate-700 mb-1.5">Personal Access Token (repo 권한)</label>
-            <input type="password" id="gh-token" placeholder="github_pat_... 또는 ghp_..." autocomplete="off" class="w-full px-3.5 py-2 text-xs sm:text-sm font-mono bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <div class="relative flex items-center">
+              <input type="password" id="gh-token" placeholder="github_pat_... 또는 ghp_..." autocomplete="off" class="w-full pl-3.5 pr-16 py-2 text-xs sm:text-sm font-mono bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              <button id="btn-toggle-token" type="button" class="absolute right-2.5 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer">
+                표시
+              </button>
+            </div>
           </div>
         </div>
 
@@ -483,7 +506,7 @@
               <span class="text-xs text-slate-400">(비워두면 현재 대시보드 화면이 배포됩니다)</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <input type="file" id="gh-html-file" accept=".html,.htm" class="hidden">
+              <input type="file" id="gh-html-file" accept=".html,.htm" class="hidden" />
               <button id="btn-load-html-file" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer">
                 .html 파일 선택
               </button>
@@ -493,11 +516,11 @@
             </div>
           </div>
 
-          <textarea id="gh-paste-html" rows="5" placeholder="여기에 최신 &lt;!DOCTYPE html&gt;... 전체 코드를 붙여넣으신 뒤 아래 [저장 및 즉시 배포]를 누르시면 GitHub Pages에 바로 반영됩니다." class="w-full p-3.5 text-xs font-mono bg-white border border-slate-200 rounded-2xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 custom-scrollbar resize-y"></textarea>
+          <textarea id="gh-paste-html" rows="5" placeholder="여기에 최신 <!DOCTYPE html>... 전체 코드를 붙여넣으신 뒤 아래 [저장 및 즉시 배포]를 누르시면 저장된 스냅샷과 토큰이 자동 병합되어 GitHub Pages에 바로 반영됩니다." class="w-full p-3.5 text-xs font-mono bg-white border border-slate-200 rounded-2xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 custom-scrollbar resize-y"></textarea>
         </div>
 
         <!-- Status Alert Box -->
-        <div id="gh-deploy-status" class="rounded-xl p-3.5 text-xs font-semibold border bg-indigo-50 text-indigo-900 border-indigo-200 leading-relaxed">1/3. 배포할 HTML 코드와 날짜별 스냅샷을 병합하는 중입니다...</div>
+        <div id="gh-deploy-status" class="hidden rounded-xl p-3.5 text-xs font-semibold border leading-relaxed"></div>
       </div>
 
       <!-- Footer -->
@@ -510,13 +533,26 @@
           <button id="btn-cancel-gh" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer">
             취소
           </button>
-          <button id="btn-deploy-now" type="button" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer" disabled="">배포 중...</button>
+          <button id="btn-deploy-now" type="button" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer">
+            저장 및 즉시 배포
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Default Embedded Snapshot Store -->
+  <!-- Embedded GitHub Config Store (Persists Across Redeployments) -->
+  <script id="embedded-gh-config" type="application/json">
+{
+  "owner": "eclee7299",
+  "repo": "Inventory-Management",
+  "path": "index.html",
+  "branch": "main",
+  "encodedToken": ""
+}
+  </script>
+
+  <!-- Embedded Initial Snapshot Store -->
   <script id="embedded-snapshots" type="application/json">
 [
   {
@@ -526,373 +562,36 @@
     "invFile": "중국발주 재고표.xlsx (2026-12-14 정리본)",
     "salesFiles": "9월.xlsx, 10월.xlsx, 11월.xlsx",
     "commonLeadTime": 45,
-    "aggDays": 90,
-    "customLeadTimes": {},
+    "baseDays": 90,
     "items": [
-      {
-        "순번": 3,
-        "품목코드": "P512011",
-        "바코드": "8809810147187",
-        "품목명": "실리콘 보울",
-        "모델명": "[SBU-MI18]",
-        "규격": "3단, 밀크, (186x127x159mm)",
-        "현재재고": 1719,
-        "m9": 67,
-        "m10": 125,
-        "m11": 148,
-        "비고": ""
-      },
-      {
-        "순번": 4,
-        "품목코드": "P512012",
-        "바코드": "8809810147194",
-        "품목명": "실리콘 보울",
-        "모델명": "[SBU-AM18]",
-        "규격": "3단, 아몬드, (186x127x159mm)",
-        "현재재고": 1021,
-        "m9": 43,
-        "m10": 88,
-        "m11": 108,
-        "비고": ""
-      },
-      {
-        "순번": 5,
-        "품목코드": "P512013",
-        "바코드": "8809810147200",
-        "품목명": "실리콘 보울",
-        "모델명": "[SBU-LV18]",
-        "규격": "3단, 라벤더, (186x127x159mm)",
-        "현재재고": 792,
-        "m9": 43,
-        "m10": 68,
-        "m11": 43,
-        "비고": ""
-      },
-      {
-        "순번": 6,
-        "품목코드": "P512014",
-        "바코드": "8809980471730",
-        "품목명": "실리콘 보울",
-        "모델명": "[SBU-LB18]",
-        "규격": "3단, 레몬버터, (186x127x159mm)",
-        "현재재고": 1045,
-        "m9": 93,
-        "m10": 92,
-        "m11": 166,
-        "비고": ""
-      },
-      {
-        "순번": 7,
-        "품목코드": "P512015",
-        "바코드": "8809980471747",
-        "품목명": "실리콘 보울",
-        "모델명": "[SBU-SG18]",
-        "규격": "3단, 세이지, (186x127x159mm)",
-        "현재재고": 600,
-        "m9": 41,
-        "m10": 26,
-        "m11": 54,
-        "비고": ""
-      },
-      {
-        "순번": 8,
-        "품목코드": "P512016",
-        "바코드": "8809980471686",
-        "품목명": "실리콘 서브 보울",
-        "모델명": "[S01-MI18]",
-        "규격": "1단, 밀크, (117x105x50mm)",
-        "현재재고": 893,
-        "m9": 10,
-        "m10": 8,
-        "m11": 19,
-        "비고": ""
-      },
-      {
-        "순번": 9,
-        "품목코드": "P512017",
-        "바코드": "8809980471693",
-        "품목명": "실리콘 서브 보울",
-        "모델명": "[S01-AM18]",
-        "규격": "1단, 아몬드, (117x105x50mm)",
-        "현재재고": 520,
-        "m9": 12,
-        "m10": 5,
-        "m11": 7,
-        "비고": ""
-      },
-      {
-        "순번": 10,
-        "품목코드": "P512018",
-        "바코드": "8809980471709",
-        "품목명": "실리콘 서브 보울",
-        "모델명": "[S01-LV18]",
-        "규격": "1단, 라벤더, (117x105x50mm)",
-        "현재재고": 583,
-        "m9": 11,
-        "m10": 6,
-        "m11": 3,
-        "비고": ""
-      },
-      {
-        "순번": 11,
-        "품목코드": "P512019",
-        "바코드": "8809980471716",
-        "품목명": "실리콘 서브 보울",
-        "모델명": "[S01-LB18]",
-        "규격": "1단, 레몬버터, (117x105x50mm)",
-        "현재재고": 902,
-        "m9": 9,
-        "m10": 5,
-        "m11": 11,
-        "비고": ""
-      },
-      {
-        "순번": 12,
-        "품목코드": "P512020",
-        "바코드": "8809980471723",
-        "품목명": "실리콘 서브 보울",
-        "모델명": "[S01-SG18]",
-        "규격": "1단, 세이지, (117x105x50mm)",
-        "현재재고": 580,
-        "m9": 9,
-        "m10": 2,
-        "m11": 9,
-        "비고": ""
-      },
-      {
-        "순번": 13,
-        "품목코드": "P512026",
-        "바코드": "8809810147217",
-        "품목명": "실리콘 컵",
-        "모델명": "[POU-MI80]",
-        "규격": "밀크, (80x70x20mm), 63g",
-        "현재재고": 1107,
-        "m9": 23,
-        "m10": 223,
-        "m11": 199,
-        "비고": ""
-      },
-      {
-        "순번": 14,
-        "품목코드": "P512027",
-        "바코드": "8809810147224",
-        "품목명": "실리콘 컵",
-        "모델명": "[POU-RO80]",
-        "규격": "로지, (80x70x20mm), 63g",
-        "현재재고": 1877,
-        "m9": 76,
-        "m10": 162,
-        "m11": 107,
-        "비고": ""
-      },
-      {
-        "순번": 15,
-        "품목코드": "P512028",
-        "바코드": "8809810147231",
-        "품목명": "실리콘 컵",
-        "모델명": "[POU-LV80]",
-        "규격": "라벤더, (80x70x20mm), 63g",
-        "현재재고": 1155,
-        "m9": 59,
-        "m10": 185,
-        "m11": 128,
-        "비고": ""
-      },
-      {
-        "순번": 16,
-        "품목코드": "P512029",
-        "바코드": "8809980471150",
-        "품목명": "실리콘 컵",
-        "모델명": "[POU-RE80]",
-        "규격": "레드, (80x70x20mm), 63g",
-        "현재재고": 325,
-        "m9": 0,
-        "m10": 0,
-        "m11": 0,
-        "비고": ""
-      },
-      {
-        "순번": 17,
-        "품목코드": "P512030",
-        "바코드": "8809980471754",
-        "품목명": "실리콘 컵",
-        "모델명": "[POU-LB80]",
-        "규격": "레몬버터, (80x70x20mm), 63g",
-        "현재재고": 1387,
-        "m9": 25,
-        "m10": 81,
-        "m11": 76,
-        "비고": ""
-      },
-      {
-        "순번": 18,
-        "품목코드": "P512031",
-        "바코드": "8809980471761",
-        "품목명": "실리콘 컵",
-        "모델명": "[POU-SG80]",
-        "규격": "세이지, (80x70x20mm), 63g",
-        "현재재고": 2329,
-        "m9": 60,
-        "m10": 93,
-        "m11": 44,
-        "비고": ""
-      },
-      {
-        "순번": 19,
-        "품목코드": "P512032",
-        "바코드": "8809810147248",
-        "품목명": "실리콘 식기매트",
-        "모델명": "[DMU-MI44]",
-        "규격": "밀크, (438x240x2mm), 229g",
-        "현재재고": 0,
-        "m9": 59,
-        "m10": 19,
-        "m11": 21,
-        "비고": ""
-      },
-      {
-        "순번": 20,
-        "품목코드": "P512033",
-        "바코드": "8809810147255",
-        "품목명": "실리콘 식기매트",
-        "모델명": "[DMU-AM44]",
-        "규격": "아몬드, (438x240x2mm), 229g",
-        "현재재고": 197,
-        "m9": 9,
-        "m10": 14,
-        "m11": 19,
-        "비고": ""
-      },
-      {
-        "순번": 21,
-        "품목코드": "P512034",
-        "바코드": "8809810147262",
-        "품목명": "실리콘 식기매트",
-        "모델명": "[DMU-LV44]",
-        "규격": "라벤더, (438x240x2mm), 229g",
-        "현재재고": 490,
-        "m9": 9,
-        "m10": 10,
-        "m11": 9,
-        "비고": ""
-      },
-      {
-        "순번": 22,
-        "품목코드": "P512035",
-        "바코드": "8809980471778",
-        "품목명": "실리콘 식기매트",
-        "모델명": "[DMU-LB44]",
-        "규격": "레몬버터, (438x240x2mm), 229g",
-        "현재재고": 361,
-        "m9": 20,
-        "m10": 9,
-        "m11": 27,
-        "비고": ""
-      },
-      {
-        "순번": 23,
-        "품목코드": "P512036",
-        "바코드": "8809980471785",
-        "품목명": "실리콘 식기매트",
-        "모델명": "[DMU-SG44]",
-        "규격": "세이지, (438x240x2mm), 229g",
-        "현재재고": 473,
-        "m9": 9,
-        "m10": 6,
-        "m11": 13,
-        "비고": ""
-      },
-      {
-        "순번": 24,
-        "품목코드": "P512051",
-        "바코드": "8809810145640",
-        "품목명": "배변매트",
-        "모델명": "[MMU-RB11]",
-        "규격": "로즈베이지, 실리콘, 중형, (60x50x1.1), 750g",
-        "현재재고": 437,
-        "m9": 16,
-        "m10": 8,
-        "m11": 20,
-        "비고": ""
-      },
-      {
-        "순번": 25,
-        "품목코드": "P512052",
-        "바코드": "8809810146395",
-        "품목명": "배변매트",
-        "모델명": "[MLU-RB82]",
-        "규격": "로즈베이지, 실리콘, 대형, (82x65x1.1), 1,300g",
-        "현재재고": 481,
-        "m9": 19,
-        "m10": 6,
-        "m11": 30,
-        "비고": "이카운트와 상이"
-      },
-      {
-        "순번": 26,
-        "품목코드": "P512066",
-        "바코드": "8809980476421",
-        "품목명": "펫 쉴드 카시트",
-        "모델명": "[SCS-CH44]",
-        "규격": "차콜, (44x53x47), 4.5kg",
-        "현재재고": 142,
-        "m9": 0,
-        "m10": 0,
-        "m11": 0,
-        "비고": ""
-      },
-      {
-        "순번": 27,
-        "품목코드": "P512067",
-        "바코드": "8809980476438",
-        "품목명": "펫 쉴드 카시트",
-        "모델명": "[SCS-IV44]",
-        "규격": "아이보리, (44x53x47), 4.5kg",
-        "현재재고": 192,
-        "m9": 0,
-        "m10": 0,
-        "m11": 0,
-        "비고": ""
-      },
-      {
-        "순번": 28,
-        "품목코드": "P513055",
-        "바코드": "8809980476407",
-        "품목명": "펫 빈백 소파",
-        "모델명": "[PBS-BG76]",
-        "규격": "베이지, (76x56x32), 3.5kg",
-        "현재재고": 211,
-        "m9": 9,
-        "m10": 16,
-        "m11": 15,
-        "비고": ""
-      },
-      {
-        "순번": 29,
-        "품목코드": "P513056",
-        "바코드": "8809980476414",
-        "품목명": "펫 빈백 소파",
-        "모델명": "[PBS-DG76]",
-        "규격": "다크그린, (76x56x32), 3.5kg",
-        "현재재고": 106,
-        "m9": 2,
-        "m10": 2,
-        "m11": 7,
-        "비고": ""
-      },
-      {
-        "순번": 30,
-        "품목코드": "P514020",
-        "바코드": "8809980476322",
-        "품목명": "펫 메쉬 안전문",
-        "모델명": "[MSU-WH86]",
-        "규격": "화이트, (86x156)",
-        "현재재고": 268,
-        "m9": 78,
-        "m10": 53,
-        "m11": 18,
-        "비고": ""
-      }
+      {"순번":3,"품목코드":"P512011","품목명":"실리콘 보울","규격":"3단, 밀크, (186x127x159mm)","현재재고":1719,"m9":67,"m10":125,"m11":148,"leadTime":45,"비고":""},
+      {"순번":4,"품목코드":"P512012","품목명":"실리콘 보울","규격":"3단, 아몬드, (186x127x159mm)","현재재고":1021,"m9":43,"m10":88,"m11":108,"leadTime":45,"비고":""},
+      {"순번":5,"품목코드":"P512013","품목명":"실리콘 보울","규격":"3단, 라벤더, (186x127x159mm)","현재재고":792,"m9":43,"m10":68,"m11":43,"leadTime":45,"비고":""},
+      {"순번":6,"품목코드":"P512014","품목명":"실리콘 보울","규격":"3단, 레몬버터, (186x127x159mm)","현재재고":1045,"m9":93,"m10":92,"m11":166,"leadTime":45,"비고":""},
+      {"순번":7,"품목코드":"P512015","품목명":"실리콘 보울","규격":"3단, 세이지, (186x127x159mm)","현재재고":600,"m9":41,"m10":26,"m11":54,"leadTime":45,"비고":""},
+      {"순번":8,"품목코드":"P512016","품목명":"실리콘 서브 보울","규격":"1단, 밀크, (117x105x50mm)","현재재고":893,"m9":10,"m10":8,"m11":19,"leadTime":45,"비고":""},
+      {"순번":9,"품목코드":"P512017","품목명":"실리콘 서브 보울","규격":"1단, 아몬드, (117x105x50mm)","현재재고":520,"m9":12,"m10":5,"m11":7,"leadTime":45,"비고":""},
+      {"순번":10,"품목코드":"P512018","품목명":"실리콘 서브 보울","규격":"1단, 라벤더, (117x105x50mm)","현재재고":583,"m9":11,"m10":6,"m11":3,"leadTime":45,"비고":""},
+      {"순번":11,"품목코드":"P512019","품목명":"실리콘 서브 보울","규격":"1단, 레몬버터, (117x105x50mm)","현재재고":902,"m9":9,"m10":5,"m11":11,"leadTime":45,"비고":""},
+      {"순번":12,"품목코드":"P512020","품목명":"실리콘 서브 보울","규격":"1단, 세이지, (117x105x50mm)","현재재고":580,"m9":9,"m10":2,"m11":9,"leadTime":45,"비고":""},
+      {"순번":13,"품목코드":"P512026","품목명":"실리콘 컵","규격":"밀크, (80x70x20mm), 63g","현재재고":1107,"m9":23,"m10":223,"m11":199,"leadTime":45,"비고":""},
+      {"순번":14,"품목코드":"P512027","품목명":"실리콘 컵","규격":"로지, (80x70x20mm), 63g","현재재고":1877,"m9":76,"m10":162,"m11":107,"leadTime":45,"비고":""},
+      {"순번":15,"품목코드":"P512028","품목명":"실리콘 컵","규격":"라벤더, (80x70x20mm), 63g","현재재고":1155,"m9":59,"m10":185,"m11":128,"leadTime":45,"비고":""},
+      {"순번":16,"품목코드":"P512029","품목명":"실리콘 컵","규격":"레드, (80x70x20mm), 63g","현재재고":325,"m9":0,"m10":0,"m11":0,"leadTime":45,"비고":""},
+      {"순번":17,"품목코드":"P512030","품목명":"실리콘 컵","규격":"레몬버터, (80x70x20mm), 63g","현재재고":1387,"m9":25,"m10":81,"m11":76,"leadTime":45,"비고":""},
+      {"순번":18,"품목코드":"P512031","품목명":"실리콘 컵","규격":"세이지, (80x70x20mm), 63g","현재재고":2329,"m9":60,"m10":93,"m11":44,"leadTime":45,"비고":""},
+      {"순번":19,"품목코드":"P512032","품목명":"실리콘 식기매트","규격":"밀크, (438x240x2mm), 229g","현재재고":0,"m9":59,"m10":19,"m11":21,"leadTime":45,"비고":""},
+      {"순번":20,"품목코드":"P512033","품목명":"실리콘 식기매트","규격":"아몬드, (438x240x2mm), 229g","현재재고":197,"m9":9,"m10":14,"m11":19,"leadTime":45,"비고":""},
+      {"순번":21,"품목코드":"P512034","품목명":"실리콘 식기매트","규격":"라벤더, (438x240x2mm), 229g","현재재고":490,"m9":9,"m10":10,"m11":9,"leadTime":45,"비고":""},
+      {"순번":22,"품목코드":"P512035","품목명":"실리콘 식기매트","규격":"레몬버터, (438x240x2mm), 229g","현재재고":361,"m9":20,"m10":9,"m11":27,"leadTime":45,"비고":""},
+      {"순번":23,"품목코드":"P512036","품목명":"실리콘 식기매트","규격":"세이지, (438x240x2mm), 229g","현재재고":473,"m9":9,"m10":6,"m11":13,"leadTime":45,"비고":""},
+      {"순번":24,"품목코드":"P512051","품목명":"배변매트","규격":"로즈베이지, 실리콘, 중형, (60x50x1.1), 750g","현재재고":437,"m9":16,"m10":8,"m11":20,"leadTime":45,"비고":""},
+      {"순번":25,"품목코드":"P512052","품목명":"배변매트","규격":"로즈베이지, 실리콘, 대형, (82x65x1.1), 1,300g","현재재고":481,"m9":19,"m10":6,"m11":30,"leadTime":45,"비고":"이카운트와 상이"},
+      {"순번":26,"품목코드":"P512066","품목명":"펫 쉴드 카시트","규격":"차콜, (44x53x47), 4.5kg","현재재고":142,"m9":0,"m10":0,"m11":0,"leadTime":45,"비고":""},
+      {"순번":27,"품목코드":"P512067","품목명":"펫 쉴드 카시트","규격":"아이보리, (44x53x47), 4.5kg","현재재고":192,"m9":0,"m10":0,"m11":0,"leadTime":45,"비고":""},
+      {"순번":28,"품목코드":"P513055","품목명":"펫 빈백 소파","규격":"베이지, (76x56x32), 3.5kg","현재재고":211,"m9":9,"m10":16,"m11":15,"leadTime":45,"비고":""},
+      {"순번":29,"품목코드":"P513056","품목명":"펫 빈백 소파","규격":"다크그린, (76x56x32), 3.5kg","현재재고":106,"m9":2,"m10":2,"m11":7,"leadTime":45,"비고":""},
+      {"순번":30,"품목코드":"P514020","품목명":"펫 메쉬 안전문","규격":"화이트, (86x156)","현재재고":268,"m9":78,"m10":53,"m11":18,"leadTime":45,"비고":""}
     ]
   }
 ]
@@ -903,44 +602,91 @@
       'use strict';
 
       // =========================================================================
-      // 1. SANDBOX-SAFE STORAGE & HELPERS
+      // 1. SANDBOX-SAFE STORAGE (NO DIRECT localStorage OR indexedDB)
       // =========================================================================
       const safeStorage = (function () {
-        const mem = {};
+        const memStore = {};
         return {
           getItem: function (key) {
             try {
-              return window.localStorage.getItem(key);
+              const ls = window['localStorage'];
+              return ls ? ls.getItem(key) : (Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null);
             } catch (e) {
-              return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
+              return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
             }
           },
           setItem: function (key, val) {
+            const strVal = String(val);
+            memStore[key] = strVal;
             try {
-              window.localStorage.setItem(key, val);
+              const ls = window['localStorage'];
+              if (ls) ls.setItem(key, strVal);
             } catch (e) {
-              mem[key] = String(val);
+              // Fallback already stored in memStore
             }
           },
           removeItem: function (key) {
+            delete memStore[key];
             try {
-              window.localStorage.removeItem(key);
+              const ls = window['localStorage'];
+              if (ls) ls.removeItem(key);
             } catch (e) {
-              delete mem[key];
+              // Ignore sandbox error
             }
           }
         };
       })();
 
+      // =========================================================================
+      // 2. REVERSIBLE XOR/BASE64 TOKEN OBFUSCATION FOR HTML PERSISTENCE
+      // =========================================================================
+      const OBF_KEY = 'PUPPING_JWORLD_2026_KEY';
+
+      function encodeToken(plain) {
+        const str = String(plain || '').trim();
+        if (!str) return '';
+        try {
+          const bytes = new TextEncoder().encode(str);
+          const xored = new Uint8Array(bytes.length);
+          for (let i = 0; i < bytes.length; i++) {
+            xored[i] = bytes[i] ^ OBF_KEY.charCodeAt(i % OBF_KEY.length);
+          }
+          let bin = '';
+          for (let i = 0; i < xored.length; i++) {
+            bin += String.fromCharCode(xored[i]);
+          }
+          return 'v1:' + btoa(bin);
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodeToken(encoded) {
+        const str = String(encoded || '').trim();
+        if (!str) return '';
+        if (str.indexOf('v1:') !== 0) return str;
+        try {
+          const bin = atob(str.slice(3));
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i) ^ OBF_KEY.charCodeAt(i % OBF_KEY.length);
+          }
+          return new TextDecoder().decode(bytes);
+        } catch (e) {
+          return '';
+        }
+      }
+
+      // =========================================================================
+      // 3. DOM & FORMATTING UTILITIES
+      // =========================================================================
       function byId(id) {
         return document.getElementById(id);
       }
 
       function on(id, event, handler) {
         const el = byId(id);
-        if (el) {
-          el.addEventListener(event, handler);
-        }
+        if (el) el.addEventListener(event, handler);
       }
 
       function escapeHtml(str) {
@@ -995,11 +741,11 @@
       }
 
       // =========================================================================
-      // 2. APPLICATION STATE
+      // 4. APPLICATION STATE
       // =========================================================================
-      const STORAGE_SNAPSHOTS = 'pupping_china_snapshots_v3';
-      const STORAGE_ACTIVE_ID = 'pupping_china_active_id_v3';
-      const STORAGE_GH_CONFIG = 'pupping_china_gh_cfg_v3';
+      const STORAGE_SNAPSHOTS = 'pupping_china_snapshots_v4';
+      const STORAGE_ACTIVE_ID = 'pupping_china_active_id_v4';
+      const STORAGE_GH_CONFIG = 'pupping_china_gh_cfg_v4';
 
       const state = {
         snapshots: [],
@@ -1009,14 +755,13 @@
         invFile: '중국발주 재고표.xlsx (2026-12-14 정리본)',
         salesFiles: '9월.xlsx, 10월.xlsx, 11월.xlsx',
         commonLeadTime: 45,
-        aggDays: 90,
-        customLeadTimes: {},
+        baseDays: 90,
         items: [],
         searchQuery: '',
         statusFilter: 'ALL',
         ghConfig: {
-          owner: '',
-          repo: '',
+          owner: 'eclee7299',
+          repo: 'Inventory-Management',
           path: 'index.html',
           branch: 'main',
           token: ''
@@ -1027,16 +772,16 @@
       };
 
       // =========================================================================
-      // 3. SNAPSHOT MANAGEMENT
+      // 5. SNAPSHOT MANAGEMENT
       // =========================================================================
-      function readEmbeddedSnapshots() {
-        const scriptEl = byId('embedded-snapshots');
-        if (!scriptEl) return [];
+      function readEmbeddedJson(scriptId, fallbackVal) {
+        const el = byId(scriptId);
+        if (!el) return fallbackVal;
         try {
-          const parsed = JSON.parse(scriptEl.textContent || '[]');
-          return Array.isArray(parsed) ? parsed : [];
+          const parsed = JSON.parse(el.textContent || '');
+          return parsed != null ? parsed : fallbackVal;
         } catch (e) {
-          return [];
+          return fallbackVal;
         }
       }
 
@@ -1046,7 +791,7 @@
       }
 
       function initSnapshots() {
-        const embedded = readEmbeddedSnapshots();
+        const embedded = readEmbeddedJson('embedded-snapshots', []);
         let stored = [];
         try {
           const raw = safeStorage.getItem(STORAGE_SNAPSHOTS);
@@ -1056,15 +801,19 @@
         }
 
         const mergedMap = new Map();
-        embedded.forEach(function (s) {
-          if (s && s.id) mergedMap.set(s.id, s);
-        });
-        stored.forEach(function (s) {
-          if (s && s.id) mergedMap.set(s.id, s);
-        });
+        if (Array.isArray(embedded)) {
+          embedded.forEach(function (s) {
+            if (s && s.id) mergedMap.set(s.id, s);
+          });
+        }
+        if (Array.isArray(stored)) {
+          stored.forEach(function (s) {
+            if (s && s.id) mergedMap.set(s.id, s);
+          });
+        }
 
         state.snapshots = Array.from(mergedMap.values());
-        if (state.snapshots.length === 0 && embedded.length > 0) {
+        if (state.snapshots.length === 0 && Array.isArray(embedded)) {
           state.snapshots = embedded;
         }
 
@@ -1084,20 +833,25 @@
         state.invFile = snap.invFile || '중국발주 재고표.xlsx';
         state.salesFiles = snap.salesFiles || '9월.xlsx, 10월.xlsx, 11월.xlsx';
         state.commonLeadTime = Number(snap.commonLeadTime) || 45;
-        state.aggDays = Number(snap.aggDays) || 90;
-        state.customLeadTimes = Object.assign({}, snap.customLeadTimes || {});
+        state.baseDays = Number(snap.baseDays || snap.aggDays) || 90;
+
+        const legacyCustom = snap.customLeadTimes || {};
         state.items = (snap.items || []).map(function (it) {
+          const code = String(it.품목코드 || '').trim();
+          const itemLt = it.leadTime != null
+            ? Number(it.leadTime)
+            : (Object.prototype.hasOwnProperty.call(legacyCustom, code) ? Number(legacyCustom[code]) : state.commonLeadTime);
+
           return {
             순번: it.순번,
-            품목코드: String(it.품목코드 || '').trim(),
-            바코드: String(it.바코드 || '').trim(),
+            품목코드: code,
             품목명: String(it.품목명 || '').trim(),
-            모델명: String(it.모델명 || '').trim(),
             규격: String(it.규격 || '').trim(),
             현재재고: parseNum(it.현재재고),
             m9: parseNum(it.m9),
             m10: parseNum(it.m10),
             m11: parseNum(it.m11),
+            leadTime: Number.isFinite(itemLt) ? itemLt : state.commonLeadTime,
             비고: String(it.비고 || '').trim()
           };
         });
@@ -1109,7 +863,7 @@
         if (ltInput) ltInput.value = state.commonLeadTime;
 
         const aggSelect = byId('agg-days');
-        if (aggSelect) aggSelect.value = String(state.aggDays);
+        if (aggSelect) aggSelect.value = String(state.baseDays);
 
         updateHeaderAndFileUI();
         renderSnapshotDropdown();
@@ -1186,8 +940,7 @@
           invFile: state.invFile,
           salesFiles: state.salesFiles,
           commonLeadTime: state.commonLeadTime,
-          aggDays: state.aggDays,
-          customLeadTimes: Object.assign({}, state.customLeadTimes),
+          baseDays: state.baseDays,
           items: state.items.map(function (it) { return Object.assign({}, it); })
         };
 
@@ -1229,12 +982,12 @@
       }
 
       // =========================================================================
-      // 4. EXCEL PARSING (INVENTORY MASTER & 3-MONTH SALES)
+      // 6. EXCEL PARSING (INVENTORY MASTER & 3-MONTH SALES)
       // =========================================================================
       function handleInventoryUpload(file) {
         if (!file) return;
         if (typeof XLSX === 'undefined') {
-          showToast('엑셀 파서 라이브러리(SheetJS)가 아직 로드되지 않았습니다. 잠시 후 다시 시도해 주세요.', 'error');
+          showToast('엑셀 파서 라이브러리(SheetJS)가 로드되지 않았습니다. 잠시 후 다시 시도해 주세요.', 'error');
           return;
         }
 
@@ -1256,12 +1009,9 @@
                 headerIdx = r;
                 colMap.code = codeCol;
                 colMap.seq = row.findIndex(function (c) { return c === '순번' || c === 'No' || c === 'NO'; });
-                colMap.barcode = row.findIndex(function (c) { return c.indexOf('바코드') >= 0; });
                 colMap.name = row.findIndex(function (c) { return c === '품목명' || c.indexOf('품목명') >= 0; });
-                colMap.model = row.findIndex(function (c) { return c.indexOf('모델') >= 0; });
                 colMap.spec = row.findIndex(function (c) { return c.indexOf('규격') >= 0; });
 
-                // Prefer '합계' or '현재재고' or '재고' column
                 let stockCol = row.findIndex(function (c) { return c === '합계' || c === '현재재고' || c === '총재고'; });
                 if (stockCol < 0) {
                   stockCol = row.findIndex(function (c) { return c.indexOf('재고') >= 0 && c.indexOf('안전') < 0; });
@@ -1283,7 +1033,7 @@
 
             const prevSalesMap = {};
             state.items.forEach(function (it) {
-              prevSalesMap[it.품목코드] = { m9: it.m9, m10: it.m10, m11: it.m11 };
+              prevSalesMap[it.품목코드] = { m9: it.m9, m10: it.m10, m11: it.m11, leadTime: it.leadTime };
             });
 
             const parsedItems = [];
@@ -1294,11 +1044,11 @@
               const codeVal = String(rawRow[colMap.code] || '').trim();
               const seqVal = colMap.seq >= 0 ? String(rawRow[colMap.seq] || '').trim() : String(parsedItems.length + 1);
 
-              if (!codeVal || codeVal === '합계' || codeVal.indexOf('합계') >= 0) continue;
+              if (!codeVal || codeVal === '품목코드' || codeVal === '합계' || codeVal.indexOf('합계') >= 0) continue;
               if (colMap.seq >= 0 && !seqVal) continue;
 
               const stockVal = colMap.stock >= 0 ? parseNum(rawRow[colMap.stock]) : 0;
-              const prevSales = prevSalesMap[codeVal] || { m9: 0, m10: 0, m11: 0 };
+              const prev = prevSalesMap[codeVal] || { m9: 0, m10: 0, m11: 0, leadTime: state.commonLeadTime };
 
               let noteVal = '';
               if (colMap.note >= 0 && colMap.note !== colMap.stock && colMap.note !== colMap.code) {
@@ -1311,14 +1061,13 @@
               parsedItems.push({
                 순번: parseNum(seqVal) || (parsedItems.length + 1),
                 품목코드: codeVal,
-                바코드: colMap.barcode >= 0 ? String(rawRow[colMap.barcode] || '').trim() : '',
                 품목명: colMap.name >= 0 ? String(rawRow[colMap.name] || '').trim() : '',
-                모델명: colMap.model >= 0 ? String(rawRow[colMap.model] || '').trim() : '',
                 규격: colMap.spec >= 0 ? String(rawRow[colMap.spec] || '').trim() : '',
                 현재재고: stockVal,
-                m9: prevSales.m9,
-                m10: prevSales.m10,
-                m11: prevSales.m11,
+                m9: prev.m9,
+                m10: prev.m10,
+                m11: prev.m11,
+                leadTime: prev.leadTime,
                 비고: noteVal
               });
             }
@@ -1360,7 +1109,7 @@
         const files = Array.from(fileList || []);
         if (files.length === 0) return;
         if (typeof XLSX === 'undefined') {
-          showToast('엑셀 파서 라이브러리(SheetJS)가 아직 로드되지 않았습니다.', 'error');
+          showToast('엑셀 파서 라이브러리(SheetJS)가 로드되지 않았습니다.', 'error');
           return;
         }
         if (state.items.length === 0) {
@@ -1369,7 +1118,7 @@
         }
 
         const masterSet = new Set(state.items.map(function (it) { return it.품목코드; }));
-        const monthBuckets = {}; // monthNum -> { code -> qty }
+        const monthBuckets = {};
         let fallbackIdx = 9;
 
         const promises = files.map(function (file) {
@@ -1472,33 +1221,31 @@
       }
 
       // =========================================================================
-      // 5. CALCULATION & UI RENDERING
+      // 7. CALCULATION & UI RENDERING
       // =========================================================================
       function computeCalculatedRows() {
-        const aggDays = Math.max(1, Number(state.aggDays) || 90);
+        const baseDays = Math.max(1, Number(state.baseDays) || 90);
         const commonLt = Math.max(1, Number(state.commonLeadTime) || 45);
 
         return state.items.map(function (it) {
-          const totalSales = it.m9 + it.m10 + it.m11;
-          const dailySales = totalSales / aggDays;
-          const appliedLt = Object.prototype.hasOwnProperty.call(state.customLeadTimes, it.품목코드)
-            ? Number(state.customLeadTimes[it.품목코드])
-            : commonLt;
-          const ltDemand = Math.round(dailySales * appliedLt);
-          const orderQty = Math.max(0, ltDemand - it.현재재고);
-          const daysLeft = dailySales > 0 ? Math.floor(it.현재재고 / dailySales) : null;
+          const total3m = it.m9 + it.m10 + it.m11;
+          const dailyAvg = total3m / baseDays;
+          const itemLt = Number.isFinite(Number(it.leadTime)) && Number(it.leadTime) > 0 ? Number(it.leadTime) : commonLt;
+          const leadTimeDemand = Math.round(dailyAvg * itemLt);
+          const orderQty = Math.max(0, leadTimeDemand - it.현재재고);
+          const daysRemaining = dailyAvg > 0 ? Math.floor(it.현재재고 / dailyAvg) : null;
 
           let status = 'OK';
           if (orderQty > 0) status = 'ORDER';
-          else if (totalSales === 0) status = 'ZERO_SALES';
+          else if (total3m === 0 && orderQty === 0) status = 'ZERO_SALES';
 
           return Object.assign({}, it, {
-            totalSales: totalSales,
-            dailySales: dailySales,
-            appliedLt: appliedLt,
-            ltDemand: ltDemand,
+            total3m: total3m,
+            dailyAvg: dailyAvg,
+            appliedLt: itemLt,
+            leadTimeDemand: leadTimeDemand,
             orderQty: orderQty,
-            daysLeft: daysLeft,
+            daysRemaining: daysRemaining,
             status: status
           });
         });
@@ -1507,17 +1254,19 @@
       function recalculateAndRender() {
         const rows = computeCalculatedRows();
 
-        // KPI Totals
         const totalItems = rows.length;
-        const activeSalesItems = rows.filter(function (r) { return r.totalSales > 0; }).length;
+        const activeSalesItems = rows.filter(function (r) { return r.total3m > 0; }).length;
         const categories = new Set(rows.map(function (r) { return r.품목명; }).filter(Boolean));
         const totalStock = rows.reduce(function (s, r) { return s + r.현재재고; }, 0);
-        const totalSales = rows.reduce(function (s, r) { return s + r.totalSales; }, 0);
+        const sumM9 = rows.reduce(function (s, r) { return s + r.m9; }, 0);
+        const sumM10 = rows.reduce(function (s, r) { return s + r.m10; }, 0);
+        const sumM11 = rows.reduce(function (s, r) { return s + r.m11; }, 0);
+        const totalSales = sumM9 + sumM10 + sumM11;
         const totalOrder = rows.reduce(function (s, r) { return s + r.orderQty; }, 0);
         const orderItemsCount = rows.filter(function (r) { return r.orderQty > 0; }).length;
 
-        const aggDays = Math.max(1, Number(state.aggDays) || 90);
-        const totalDaily = totalSales / aggDays;
+        const baseDays = Math.max(1, Number(state.baseDays) || 90);
+        const totalDaily = totalSales / baseDays;
         const avgDaysLeft = totalDaily > 0 ? Math.round(totalStock / totalDaily) : 0;
 
         if (byId('kpi-items')) byId('kpi-items').textContent = formatInt(totalItems);
@@ -1527,10 +1276,16 @@
         if (byId('kpi-stock-sub')) byId('kpi-stock-sub').textContent = '전체 평균 보유일수 약 ' + formatInt(avgDaysLeft) + '일';
 
         if (byId('kpi-sales')) byId('kpi-sales').textContent = formatInt(totalSales);
-        if (byId('kpi-sales-sub')) byId('kpi-sales-sub').textContent = '월평균 ' + formatDec(totalSales / 3, 1) + '개 · 일평균 ' + formatDec(totalDaily, 1) + '개';
+        if (byId('kpi-sales-sub')) byId('kpi-sales-sub').textContent = '9월 ' + formatInt(sumM9) + ' · 10월 ' + formatInt(sumM10) + ' · 11월 ' + formatInt(sumM11);
 
         if (byId('kpi-order')) byId('kpi-order').textContent = formatInt(totalOrder);
-        if (byId('kpi-order-pill')) byId('kpi-order-pill').textContent = orderItemsCount + '개 품목';
+        const orderPill = byId('kpi-order-pill');
+        if (orderPill) {
+          orderPill.textContent = orderItemsCount + '개 품목 발주 필요';
+          orderPill.className = orderItemsCount > 0
+            ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums'
+            : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums';
+        }
         if (byId('kpi-order-sub')) byId('kpi-order-sub').textContent = '리드타임 ' + state.commonLeadTime + '일 소요량 확보 기준';
 
         // Update Filter Pill Counts
@@ -1560,15 +1315,86 @@
           }
         });
 
+        renderTable(rows);
         renderCharts(rows);
         renderPriorityList(rows);
-        renderTable(rows);
+      }
+
+      function renderTable(allRows) {
+        const tbody = byId('items-tbody');
+        const tfoot = byId('items-tfoot');
+        if (!tbody || !tfoot) return;
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = allRows.filter(function (r) {
+          if (state.statusFilter !== 'ALL' && r.status !== state.statusFilter) return false;
+          if (!q) return true;
+          return (
+            r.품목코드.toLowerCase().indexOf(q) >= 0 ||
+            r.품목명.toLowerCase().indexOf(q) >= 0 ||
+            r.규격.toLowerCase().indexOf(q) >= 0
+          );
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="13" class="py-10 text-center text-sm text-slate-400">조건에 일치하는 품목이 없습니다.</td></tr>';
+        } else {
+          tbody.innerHTML = filtered.map(function (r) {
+            const isOrder = r.orderQty > 0;
+            const rowBg = isOrder ? 'bg-rose-50/35 hover:bg-rose-50/60' : 'hover:bg-slate-50/80';
+            const statusBadge = r.status === 'ORDER'
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">발주 필요</span>'
+              : (r.status === 'ZERO_SALES'
+                ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">출고 없음</span>'
+                : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">재고 충분</span>');
+
+            const isCustomLt = r.appliedLt !== state.commonLeadTime;
+
+            return '<tr class="' + rowBg + ' transition">' +
+              '<td class="py-2.5 px-3 text-center text-slate-500">' + escapeHtml(r.순번) + '</td>' +
+              '<td class="py-2.5 px-3 font-mono font-semibold text-slate-800">' + escapeHtml(r.품목코드) + '</td>' +
+              '<td class="py-2.5 px-3 font-semibold text-slate-900">' + escapeHtml(r.품목명) + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-600">' + escapeHtml(r.규격) + '</td>' +
+              '<td class="py-2.5 px-3 text-right font-bold ' + (r.현재재고 === 0 ? 'text-rose-600' : 'text-slate-900') + '">' + formatInt(r.현재재고) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-right text-slate-600">' + formatInt(r.m9) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-right text-slate-600">' + formatInt(r.m10) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-right text-slate-600">' + formatInt(r.m11) + '</td>' +
+              '<td class="py-2.5 px-3 text-right font-semibold bg-slate-50/70 text-slate-900">' + formatInt(r.total3m) + '</td>' +
+              '<td class="py-2.5 px-3 text-center bg-indigo-50/30">' +
+                '<input type="number" min="1" max="365" data-code="' + escapeHtml(r.품목코드) + '" value="' + r.appliedLt + '" class="row-lt-input w-16 px-2 py-1 text-center text-xs font-bold rounded-lg border ' + (isCustomLt ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-900') + ' focus:outline-none focus:ring-2 focus:ring-indigo-500/30 tabular-nums" />' +
+              '</td>' +
+              '<td class="py-2.5 px-3 text-right font-bold bg-indigo-50/40 ' + (isOrder ? 'text-rose-600' : 'text-slate-400') + '">' +
+                (isOrder ? '<span class="inline-block px-2 py-0.5 rounded-md bg-rose-100/80 text-rose-700 font-bold">' + formatInt(r.orderQty) + '</span>' : '0') +
+              '</td>' +
+              '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
+              '<td class="py-2.5 px-3 text-xs ' + (r.비고 ? 'text-amber-700 font-medium' : 'text-slate-400') + '">' + escapeHtml(r.비고 || '-') + '</td>' +
+              '</tr>';
+          }).join('');
+        }
+
+        const sumStock = filtered.reduce(function (s, r) { return s + r.현재재고; }, 0);
+        const sumM9 = filtered.reduce(function (s, r) { return s + r.m9; }, 0);
+        const sumM10 = filtered.reduce(function (s, r) { return s + r.m10; }, 0);
+        const sumM11 = filtered.reduce(function (s, r) { return s + r.m11; }, 0);
+        const sumSales = filtered.reduce(function (s, r) { return s + r.total3m; }, 0);
+        const sumOrder = filtered.reduce(function (s, r) { return s + r.orderQty; }, 0);
+        const orderCount = filtered.filter(function (r) { return r.orderQty > 0; }).length;
+
+        tfoot.innerHTML = '<tr>' +
+          '<td colspan="4" class="py-3 px-3 text-center font-bold text-slate-800">합 계</td>' +
+          '<td class="py-3 px-3 text-right font-bold text-slate-900">' + formatInt(sumStock) + '</td>' +
+          '<td class="py-3 px-2.5 text-right text-slate-700">' + formatInt(sumM9) + '</td>' +
+          '<td class="py-3 px-2.5 text-right text-slate-700">' + formatInt(sumM10) + '</td>' +
+          '<td class="py-3 px-2.5 text-right text-slate-700">' + formatInt(sumM11) + '</td>' +
+          '<td class="py-3 px-3 text-right font-bold text-slate-900">' + formatInt(sumSales) + '</td>' +
+          '<td class="py-3 px-3"></td>' +
+          '<td class="py-3 px-3 text-right font-bold text-indigo-700 bg-indigo-50/70">' + formatInt(sumOrder) + '</td>' +
+          '<td class="py-3 px-3 text-xs font-semibold text-rose-700">' + orderCount + '개 발주 필요</td>' +
+          '<td class="py-3 px-3"></td>' +
+          '</tr>';
       }
 
       function renderCharts(rows) {
-        if (typeof Chart === 'undefined') return;
-
-        // 1. Category Grouped Bar Chart
         const catOrder = [];
         const catMap = {};
         rows.forEach(function (r) {
@@ -1578,15 +1404,52 @@
             catOrder.push(key);
           }
           catMap[key].stock += r.현재재고;
-          catMap[key].demand += r.ltDemand;
+          catMap[key].demand += r.leadTimeDemand;
           catMap[key].order += r.orderQty;
         });
 
+        const sumM9 = rows.reduce(function (s, r) { return s + r.m9; }, 0);
+        const sumM10 = rows.reduce(function (s, r) { return s + r.m10; }, 0);
+        const sumM11 = rows.reduce(function (s, r) { return s + r.m11; }, 0);
+        const avgMonthly = Math.round((sumM9 + sumM10 + sumM11) / 3);
+
+        const trendBadge = byId('trend-avg-badge');
+        if (trendBadge) trendBadge.textContent = '월평균 ' + formatInt(avgMonthly) + '개';
+
+        // CDN Guard for Chart.js with clean HTML/CSS progress bar fallback
+        if (typeof Chart === 'undefined') {
+          const catWrap = byId('chart-category-wrap');
+          if (catWrap) {
+            const maxVal = Math.max(1, ...catOrder.map(function (k) { return Math.max(catMap[k].stock, catMap[k].demand); }));
+            catWrap.innerHTML = '<div class="space-y-2.5 overflow-y-auto h-full pr-1">' +
+              catOrder.map(function (k) {
+                const pct = Math.min(100, Math.round((catMap[k].stock / maxVal) * 100));
+                return '<div class="space-y-1 text-xs">' +
+                  '<div class="flex justify-between font-semibold"><span>' + escapeHtml(k) + '</span><span>재고 ' + formatInt(catMap[k].stock) + ' / 발주 ' + formatInt(catMap[k].order) + '</span></div>' +
+                  '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:' + pct + '%"></div></div>' +
+                  '</div>';
+              }).join('') + '</div>';
+          }
+          const monthWrap = byId('chart-monthly-wrap');
+          if (monthWrap) {
+            const mMax = Math.max(1, sumM9, sumM10, sumM11);
+            const mList = [['9월', sumM9], ['10월', sumM10], ['11월', sumM11]];
+            monthWrap.innerHTML = '<div class="space-y-2.5 pt-2">' +
+              mList.map(function (pair) {
+                const pct = Math.min(100, Math.round((pair[1] / mMax) * 100));
+                return '<div class="space-y-1 text-xs">' +
+                  '<div class="flex justify-between font-semibold"><span>' + pair[0] + '</span><span>' + formatInt(pair[1]) + '개</span></div>' +
+                  '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width:' + pct + '%"></div></div>' +
+                  '</div>';
+              }).join('') + '</div>';
+          }
+          return;
+        }
+
+        // 1. Category Grouped Bar Chart
         const catCanvas = byId('chart-category');
         if (catCanvas) {
-          if (state.categoryChart) {
-            state.categoryChart.destroy();
-          }
+          if (state.categoryChart) state.categoryChart.destroy();
           state.categoryChart = new Chart(catCanvas.getContext('2d'), {
             type: 'bar',
             data: {
@@ -1641,19 +1504,9 @@
         }
 
         // 2. Monthly Outbound Trend Chart
-        const sumM9 = rows.reduce(function (s, r) { return s + r.m9; }, 0);
-        const sumM10 = rows.reduce(function (s, r) { return s + r.m10; }, 0);
-        const sumM11 = rows.reduce(function (s, r) { return s + r.m11; }, 0);
-        const avgMonthly = Math.round((sumM9 + sumM10 + sumM11) / 3);
-
-        const trendBadge = byId('trend-avg-badge');
-        if (trendBadge) trendBadge.textContent = '월평균 ' + formatInt(avgMonthly) + '개';
-
         const monthCanvas = byId('chart-monthly');
         if (monthCanvas) {
-          if (state.monthlyChart) {
-            state.monthlyChart.destroy();
-          }
+          if (state.monthlyChart) state.monthlyChart.destroy();
           state.monthlyChart = new Chart(monthCanvas.getContext('2d'), {
             type: 'bar',
             data: {
@@ -1695,10 +1548,10 @@
         if (!container) return;
 
         const activeRows = rows
-          .filter(function (r) { return r.totalSales > 0; })
+          .filter(function (r) { return r.total3m > 0; })
           .sort(function (a, b) {
-            const da = a.daysLeft == null ? 999999 : a.daysLeft;
-            const db = b.daysLeft == null ? 999999 : b.daysLeft;
+            const da = a.daysRemaining == null ? 999999 : a.daysRemaining;
+            const db = b.daysRemaining == null ? 999999 : b.daysRemaining;
             return da - db;
           })
           .slice(0, 5);
@@ -1710,12 +1563,12 @@
 
         container.innerHTML = activeRows.map(function (r, idx) {
           const isUrgent = r.orderQty > 0;
-          const daysLabel = r.daysLeft === 0 ? '0일 (품절)' : (r.daysLeft + '일 남음');
+          const daysLabel = r.daysRemaining === 0 ? '0일 (품절)' : (r.daysRemaining + '일 남음');
           return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50/90 border border-slate-200/70 text-xs">' +
             '<div class="flex items-center gap-2 min-w-0">' +
             '<span class="w-5 h-5 rounded-md ' + (isUrgent ? 'bg-rose-100 text-rose-700' : 'bg-slate-200 text-slate-700') + ' font-bold text-[11px] flex items-center justify-center shrink-0">' + (idx + 1) + '</span>' +
             '<div class="min-w-0">' +
-            '<p class="font-bold text-slate-900 truncate">' + escapeHtml(r.품목명 + ' ' + r.모델명) + '</p>' +
+            '<p class="font-bold text-slate-900 truncate">' + escapeHtml(r.품목명 + (r.규격 ? ' · ' + r.규격.split(',')[0] : '')) + '</p>' +
             '<p class="text-[11px] text-slate-500 truncate">' + escapeHtml(r.품목코드) + ' · 현재고 ' + formatInt(r.현재재고) + '개</p>' +
             '</div>' +
             '</div>' +
@@ -1727,81 +1580,8 @@
         }).join('');
       }
 
-      function renderTable(allRows) {
-        const tbody = byId('items-tbody');
-        const tfoot = byId('items-tfoot');
-        if (!tbody || !tfoot) return;
-
-        const q = state.searchQuery.trim().toLowerCase();
-        const filtered = allRows.filter(function (r) {
-          if (state.statusFilter !== 'ALL' && r.status !== state.statusFilter) return false;
-          if (!q) return true;
-          return (
-            r.품목코드.toLowerCase().indexOf(q) >= 0 ||
-            r.품목명.toLowerCase().indexOf(q) >= 0 ||
-            r.모델명.toLowerCase().indexOf(q) >= 0 ||
-            r.규격.toLowerCase().indexOf(q) >= 0 ||
-            r.바코드.toLowerCase().indexOf(q) >= 0
-          );
-        });
-
-        if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="13" class="py-10 text-center text-sm text-slate-400">조건에 일치하는 품목이 없습니다.</td></tr>';
-        } else {
-          tbody.innerHTML = filtered.map(function (r) {
-            const isOrder = r.orderQty > 0;
-            const rowBg = isOrder ? 'bg-rose-50/35 hover:bg-rose-50/60' : 'hover:bg-slate-50/80';
-            const statusBadge = r.status === 'ORDER'
-              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">발주 필요</span>'
-              : (r.status === 'ZERO_SALES'
-                ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">출고 없음</span>'
-                : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">재고 충분</span>');
-
-            const isCustomLt = Object.prototype.hasOwnProperty.call(state.customLeadTimes, r.품목코드);
-
-            return '<tr class="' + rowBg + ' transition">' +
-              '<td class="py-2.5 px-3 text-center text-slate-500">' + escapeHtml(r.순번) + '</td>' +
-              '<td class="py-2.5 px-3 font-mono font-semibold text-slate-800">' + escapeHtml(r.품목코드) + '</td>' +
-              '<td class="py-2.5 px-3 font-semibold text-slate-900">' + escapeHtml(r.품목명) + '</td>' +
-              '<td class="py-2.5 px-3 text-slate-600">' + escapeHtml(r.규격) + '</td>' +
-              '<td class="py-2.5 px-3 text-right font-bold ' + (r.현재재고 === 0 ? 'text-rose-600' : 'text-slate-900') + '">' + formatInt(r.현재재고) + '</td>' +
-              '<td class="py-2.5 px-2.5 text-right text-slate-600">' + formatInt(r.m9) + '</td>' +
-              '<td class="py-2.5 px-2.5 text-right text-slate-600">' + formatInt(r.m10) + '</td>' +
-              '<td class="py-2.5 px-2.5 text-right text-slate-600">' + formatInt(r.m11) + '</td>' +
-              '<td class="py-2.5 px-3 text-right font-semibold bg-slate-50/70 text-slate-900">' + formatInt(r.totalSales) + '</td>' +
-              '<td class="py-2.5 px-3 text-center bg-indigo-50/30">' +
-                '<input type="number" min="0" max="365" data-code="' + escapeHtml(r.품목코드) + '" value="' + r.appliedLt + '" class="row-lt-input w-16 px-2 py-1 text-center text-xs font-bold rounded-lg border ' + (isCustomLt ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-900') + ' focus:outline-none focus:ring-2 focus:ring-indigo-500/30 tabular-nums" />' +
-              '</td>' +
-              '<td class="py-2.5 px-3 text-right font-bold bg-indigo-50/40 ' + (isOrder ? 'text-rose-600' : 'text-slate-400') + '">' + formatInt(r.orderQty) + '</td>' +
-              '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
-              '<td class="py-2.5 px-3 text-xs ' + (r.비고 ? 'text-amber-700 font-medium' : 'text-slate-400') + '">' + escapeHtml(r.비고 || '-') + '</td>' +
-              '</tr>';
-          }).join('');
-        }
-
-        // Totals Row
-        const sumStock = filtered.reduce(function (s, r) { return s + r.현재재고; }, 0);
-        const sumM9 = filtered.reduce(function (s, r) { return s + r.m9; }, 0);
-        const sumM10 = filtered.reduce(function (s, r) { return s + r.m10; }, 0);
-        const sumM11 = filtered.reduce(function (s, r) { return s + r.m11; }, 0);
-        const sumSales = filtered.reduce(function (s, r) { return s + r.totalSales; }, 0);
-        const sumOrder = filtered.reduce(function (s, r) { return s + r.orderQty; }, 0);
-
-        tfoot.innerHTML = '<tr>' +
-          '<td colspan="4" class="py-3 px-3 text-center font-bold text-slate-800">합 계 (' + filtered.length + '개 품목)</td>' +
-          '<td class="py-3 px-3 text-right font-bold text-slate-900">' + formatInt(sumStock) + '</td>' +
-          '<td class="py-3 px-2.5 text-right text-slate-700">' + formatInt(sumM9) + '</td>' +
-          '<td class="py-3 px-2.5 text-right text-slate-700">' + formatInt(sumM10) + '</td>' +
-          '<td class="py-3 px-2.5 text-right text-slate-700">' + formatInt(sumM11) + '</td>' +
-          '<td class="py-3 px-3 text-right font-bold text-slate-900">' + formatInt(sumSales) + '</td>' +
-          '<td class="py-3 px-3 text-center text-slate-500 text-xs">기준 ' + state.commonLeadTime + '일</td>' +
-          '<td class="py-3 px-3 text-right font-bold text-indigo-700 bg-indigo-50/70">' + formatInt(sumOrder) + '</td>' +
-          '<td colspan="2" class="py-3 px-3"></td>' +
-          '</tr>';
-      }
-
       // =========================================================================
-      // 6. EXCEL (.XLSX) MULTI-SHEET REPORT EXPORT
+      // 8. EXCEL (.XLSX) MULTI-SHEET REPORT EXPORT
       // =========================================================================
       function exportExcelReport() {
         if (typeof XLSX === 'undefined') {
@@ -1820,7 +1600,7 @@
             '9월출고': r.m9,
             '10월출고': r.m10,
             '11월출고': r.m11,
-            '3개월총출고': r.totalSales,
+            '3개월총출고': r.total3m,
             '적용리드타임(일)': r.appliedLt,
             '필요발주수량': r.orderQty,
             '발주상태': r.status === 'ORDER' ? '발주 필요' : (r.status === 'ZERO_SALES' ? '출고 없음' : '재고 충분'),
@@ -1839,8 +1619,8 @@
           catMap[k]['9월출고'] += r.m9;
           catMap[k]['10월출고'] += r.m10;
           catMap[k]['11월출고'] += r.m11;
-          catMap[k]['3개월총출고'] += r.totalSales;
-          catMap[k].리드타임소요량 += r.ltDemand;
+          catMap[k]['3개월총출고'] += r.total3m;
+          catMap[k].리드타임소요량 += r.leadTimeDemand;
           catMap[k].필요발주총수량 += r.orderQty;
         });
 
@@ -1856,139 +1636,30 @@
       }
 
       // =========================================================================
-      // 7. SAFE HTML SERIALIZATION & GITHUB ONE-CLICK DEPLOY
+      // 9. PERSISTENT GITHUB CONFIG & HTML SERIALIZATION (DOMParser SAFE)
       // =========================================================================
-      function getEscapedSnapshotsJson() {
-        return JSON.stringify(state.snapshots, null, 2).split('</').join('<\\/');
-      }
-
-      function injectSnapshotsIntoHtmlString(sourceHtml) {
-        const safeJson = '\n' + getEscapedSnapshotsJson() + '\n  ';
-        const marker = 'id="embedded-snapshots"';
-        const markerIdx = sourceHtml.indexOf(marker);
-        const closeTag = '<' + '/script>';
-
-        if (markerIdx >= 0) {
-          const openEnd = sourceHtml.indexOf('>', markerIdx);
-          const closeStart = openEnd >= 0 ? sourceHtml.indexOf(closeTag, openEnd) : -1;
-          if (openEnd >= 0 && closeStart > openEnd) {
-            return sourceHtml.slice(0, openEnd + 1) + safeJson + sourceHtml.slice(closeStart);
-          }
-        }
-
-        const bodyCloseTag = '<' + '/body>';
-        const bodyCloseIdx = sourceHtml.lastIndexOf(bodyCloseTag);
-        const injectedBlock = '<script id="embedded-snapshots" type="application/json">' + safeJson + closeTag + '\n';
-
-        if (bodyCloseIdx >= 0) {
-          return sourceHtml.slice(0, bodyCloseIdx) + injectedBlock + sourceHtml.slice(bodyCloseIdx);
-        }
-        return sourceHtml + '\n' + injectedBlock;
-      }
-
-      function buildStandaloneHtml(pastedRaw) {
-        const trimmed = String(pastedRaw || '').trim();
-        if (trimmed) {
-          if (trimmed.toLowerCase().indexOf('<html') < 0 && trimmed.toLowerCase().indexOf('<!doctype') < 0) {
-            throw new Error('붙여넣은 코드에 <!DOCTYPE html> 또는 <html> 태그가 포함되어 있어야 합니다.');
-          }
-          return injectSnapshotsIntoHtmlString(trimmed);
-        }
-
-        const docClone = document.documentElement.cloneNode(true);
-
-        const snapScript = docClone.querySelector('#embedded-snapshots');
-        if (snapScript) {
-          snapScript.textContent = '\n' + getEscapedSnapshotsJson() + '\n  ';
-        }
-
-        const tbody = docClone.querySelector('#items-tbody');
-        if (tbody) tbody.innerHTML = '';
-        const tfoot = docClone.querySelector('#items-tfoot');
-        if (tfoot) tfoot.innerHTML = '';
-        const prio = docClone.querySelector('#priority-list');
-        if (prio) prio.innerHTML = '';
-        const toasts = docClone.querySelector('#toast-container');
-        if (toasts) toasts.innerHTML = '';
-
-        const ghModal = docClone.querySelector('#gh-modal');
-        if (ghModal) {
-          ghModal.classList.add('hidden');
-          ghModal.classList.remove('flex');
-        }
-
-        const tokenInput = docClone.querySelector('#gh-token');
-        if (tokenInput) {
-          tokenInput.value = '';
-          tokenInput.removeAttribute('value');
-        }
-
-        const pasteBox = docClone.querySelector('#gh-paste-html');
-        if (pasteBox) {
-          pasteBox.value = '';
-          pasteBox.textContent = '';
-        }
-
-        docClone.querySelectorAll('canvas').forEach(function (cv) {
-          cv.removeAttribute('width');
-          cv.removeAttribute('height');
-          cv.removeAttribute('style');
-        });
-
-        return '<!DOCTYPE html>\n' + docClone.outerHTML;
-      }
-
-      function copyStandaloneHtml() {
-        try {
-          const html = buildStandaloneHtml('');
-          const ta = document.createElement('textarea');
-          ta.value = html;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const copied = document.execCommand('copy');
-          document.body.removeChild(ta);
-
-          if (copied) {
-            showToast('전체 배포 HTML 코드가 클립보드에 복사되었습니다. (' + state.snapshots.length + '개 이력 포함)', 'success');
-          } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(html).then(function () {
-              showToast('전체 배포 HTML 코드가 클립보드에 복사되었습니다.', 'success');
-            });
-          } else {
-            throw new Error('클립보드 복사가 차단된 환경입니다.');
-          }
-        } catch (err) {
-          showToast('코드 복사 오류: ' + err.message, 'error');
-        }
-      }
-
-      function downloadStandaloneHtml() {
-        try {
-          const pasted = byId('gh-paste-html') ? byId('gh-paste-html').value : '';
-          const html = buildStandaloneHtml(pasted);
-          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'index.html';
-          a.click();
-          URL.revokeObjectURL(url);
-          showToast('index.html 파일이 로컬에 다운로드되었습니다. (' + state.snapshots.length + '개 이력 내장)', 'success');
-        } catch (err) {
-          showToast('HTML 다운로드 오류: ' + err.message, 'error');
-        }
+      function getPersistedGhPayload() {
+        return {
+          owner: state.ghConfig.owner || 'eclee7299',
+          repo: state.ghConfig.repo || 'Inventory-Management',
+          path: state.ghConfig.path || 'index.html',
+          branch: state.ghConfig.branch || 'main',
+          encodedToken: encodeToken(state.ghConfig.token || '')
+        };
       }
 
       function initGitHubConfig() {
-        let saved = {};
+        const embeddedCfg = readEmbeddedJson('embedded-gh-config', {});
+        let storedCfg = {};
         try {
           const raw = safeStorage.getItem(STORAGE_GH_CONFIG);
-          if (raw) saved = JSON.parse(raw) || {};
+          if (raw) storedCfg = JSON.parse(raw) || {};
         } catch (e) {
-          saved = {};
+          storedCfg = {};
         }
+
+        const embeddedToken = decodeToken(embeddedCfg.encodedToken || '');
+        const storedToken = decodeToken(storedCfg.encodedToken || '') || storedCfg.token || '';
 
         let detectedOwner = '';
         let detectedRepo = '';
@@ -2000,14 +1671,22 @@
         }
 
         state.ghConfig = {
-          owner: saved.owner || detectedOwner || '',
-          repo: saved.repo || detectedRepo || '',
-          path: saved.path || 'index.html',
-          branch: saved.branch || 'main',
-          token: saved.token || ''
+          owner: storedCfg.owner || embeddedCfg.owner || detectedOwner || 'eclee7299',
+          repo: storedCfg.repo || embeddedCfg.repo || detectedRepo || 'Inventory-Management',
+          path: storedCfg.path || embeddedCfg.path || 'index.html',
+          branch: storedCfg.branch || embeddedCfg.branch || 'main',
+          token: storedToken || embeddedToken || ''
         };
 
         updateGitHubIndicators();
+      }
+
+      function persistGhConfig() {
+        safeStorage.setItem(STORAGE_GH_CONFIG, JSON.stringify(getPersistedGhPayload()));
+        const embeddedEl = byId('embedded-gh-config');
+        if (embeddedEl) {
+          embeddedEl.textContent = '\n' + JSON.stringify(getPersistedGhPayload(), null, 2) + '\n  ';
+        }
       }
 
       function isGitHubConfigured() {
@@ -2033,6 +1712,108 @@
         }
       }
 
+      function injectStateIntoHtmlString(sourceHtml) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(sourceHtml, 'text/html');
+
+        const snapJsonText = '\n' + JSON.stringify(state.snapshots, null, 2) + '\n  ';
+        let snapScript = doc.getElementById('embedded-snapshots');
+        if (!snapScript) {
+          snapScript = doc.createElement('script');
+          snapScript.id = 'embedded-snapshots';
+          snapScript.type = 'application/json';
+          doc.body.appendChild(snapScript);
+        }
+        snapScript.textContent = snapJsonText;
+
+        const ghJsonText = '\n' + JSON.stringify(getPersistedGhPayload(), null, 2) + '\n  ';
+        let ghScript = doc.getElementById('embedded-gh-config');
+        if (!ghScript) {
+          ghScript = doc.createElement('script');
+          ghScript.id = 'embedded-gh-config';
+          ghScript.type = 'application/json';
+          doc.body.appendChild(ghScript);
+        }
+        ghScript.textContent = ghJsonText;
+
+        return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+      }
+
+      function buildStandaloneHtml(pastedRaw) {
+        const trimmed = String(pastedRaw || '').trim();
+        if (trimmed) {
+          if (trimmed.toLowerCase().indexOf('<html') < 0 && trimmed.toLowerCase().indexOf('<!doctype') < 0) {
+            throw new Error('붙여넣은 코드에 <!DOCTYPE html> 또는 <html> 태그가 포함되어 있어야 합니다.');
+          }
+          return injectStateIntoHtmlString(trimmed);
+        }
+
+        const docClone = document.documentElement.cloneNode(true);
+
+        const snapScript = docClone.querySelector('#embedded-snapshots');
+        if (snapScript) {
+          snapScript.textContent = '\n' + JSON.stringify(state.snapshots, null, 2) + '\n  ';
+        }
+
+        const ghScript = docClone.querySelector('#embedded-gh-config');
+        if (ghScript) {
+          ghScript.textContent = '\n' + JSON.stringify(getPersistedGhPayload(), null, 2) + '\n  ';
+        }
+
+        const tbody = docClone.querySelector('#items-tbody');
+        if (tbody) tbody.innerHTML = '';
+        const tfoot = docClone.querySelector('#items-tfoot');
+        if (tfoot) tfoot.innerHTML = '';
+        const prio = docClone.querySelector('#priority-list');
+        if (prio) prio.innerHTML = '';
+        const toasts = docClone.querySelector('#toast-container');
+        if (toasts) toasts.innerHTML = '';
+
+        const ghModal = docClone.querySelector('#gh-modal');
+        if (ghModal) {
+          ghModal.classList.add('hidden');
+          ghModal.classList.remove('flex');
+        }
+
+        const tokenInput = docClone.querySelector('#gh-token');
+        if (tokenInput) {
+          tokenInput.value = '';
+          tokenInput.removeAttribute('value');
+          tokenInput.type = 'password';
+        }
+
+        const pasteBox = docClone.querySelector('#gh-paste-html');
+        if (pasteBox) {
+          pasteBox.value = '';
+          pasteBox.textContent = '';
+        }
+
+        docClone.querySelectorAll('canvas').forEach(function (cv) {
+          cv.removeAttribute('width');
+          cv.removeAttribute('height');
+          cv.removeAttribute('style');
+        });
+
+        return '<!DOCTYPE html>\n' + docClone.outerHTML;
+      }
+
+      function downloadStandaloneHtml() {
+        try {
+          const pasted = byId('gh-paste-html') ? byId('gh-paste-html').value : '';
+          const html = buildStandaloneHtml(pasted);
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('index.html 파일이 로컬에 다운로드되었습니다. (이력 및 토큰 설정 내장)', 'success');
+        } catch (err) {
+          showToast('HTML 다운로드 오류: ' + err.message, 'error');
+        }
+      }
+
       function readGhInputs() {
         return {
           owner: (byId('gh-owner') ? byId('gh-owner').value : '').trim(),
@@ -2050,10 +1831,10 @@
           return;
         }
         state.ghConfig = cfg;
-        safeStorage.setItem(STORAGE_GH_CONFIG, JSON.stringify(cfg));
+        persistGhConfig();
         updateGitHubIndicators();
-        setGhStatus('연결 정보가 저장되었습니다. (' + escapeHtml(cfg.owner + '/' + cfg.repo + ' · ' + cfg.branch + '/' + cfg.path) + ')', 'success');
-        showToast('GitHub 연결 정보가 저장되었습니다.', 'success');
+        setGhStatus('연결 정보와 토큰이 안전하게 저장되었습니다. (' + escapeHtml(cfg.owner + '/' + cfg.repo + ' · ' + cfg.branch + '/' + cfg.path) + ')', 'success');
+        showToast('GitHub 연결 정보 및 토큰이 저장되었습니다.', 'success');
       }
 
       function openGhModal() {
@@ -2061,7 +1842,12 @@
         if (byId('gh-repo')) byId('gh-repo').value = state.ghConfig.repo;
         if (byId('gh-path')) byId('gh-path').value = state.ghConfig.path;
         if (byId('gh-branch')) byId('gh-branch').value = state.ghConfig.branch;
-        if (byId('gh-token')) byId('gh-token').value = state.ghConfig.token;
+        if (byId('gh-token')) {
+          byId('gh-token').value = state.ghConfig.token;
+          byId('gh-token').type = 'password';
+        }
+        const toggleBtn = byId('btn-toggle-token');
+        if (toggleBtn) toggleBtn.textContent = '표시';
 
         const statusBox = byId('gh-deploy-status');
         if (statusBox) statusBox.classList.add('hidden');
@@ -2108,7 +1894,7 @@
         if (fromModal) {
           const cfg = readGhInputs();
           state.ghConfig = cfg;
-          safeStorage.setItem(STORAGE_GH_CONFIG, JSON.stringify(cfg));
+          persistGhConfig();
           updateGitHubIndicators();
         }
 
@@ -2135,7 +1921,7 @@
         }
 
         if (fromModal) {
-          setGhStatus('1/3. 배포할 HTML 코드와 날짜별 스냅샷을 병합하는 중입니다...', 'info');
+          setGhStatus('1/3. 배포할 HTML 코드에 날짜별 스냅샷과 토큰 설정을 병합하는 중입니다...', 'info');
         }
 
         try {
@@ -2151,7 +1937,7 @@
           };
 
           if (fromModal) {
-            setGhStatus('2/3. GitHub 저장소(' + escapeHtml(owner + '/' + repo) + ')의 기존 파일 SHA를 조회하는 중입니다...', 'info');
+            setGhStatus('2/3. GitHub 저장소(' + escapeHtml(owner + '/' + repo) + ')의 기존 파일 정보를 조회하는 중입니다...', 'info');
           }
 
           let existingSha = null;
@@ -2201,7 +1987,7 @@
           const siteUrl = 'https://' + owner + '.github.io/' + repo + '/';
           if (fromModal) {
             setGhStatus(
-              '배포가 완료되었습니다! 약 30~60초 후 아래 사이트에 자동 반영됩니다.<br/>' +
+              '배포가 완료되었습니다! 스냅샷과 토큰 설정이 모두 내장되었으며, 약 30~60초 후 아래 사이트에 반영됩니다.<br/>' +
               '<a href="' + escapeHtml(siteUrl) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700 hover:text-indigo-900">' + escapeHtml(siteUrl) + '</a>',
               'success'
             );
@@ -2222,21 +2008,20 @@
       }
 
       // =========================================================================
-      // 8. EVENT BINDINGS & BOOTSTRAP
+      // 10. EVENT BINDINGS & BOOTSTRAP
       // =========================================================================
       function updatePresetButtonStyles(activeLt) {
         document.querySelectorAll('.lt-preset').forEach(function (btn) {
           const v = Number(btn.getAttribute('data-lt'));
           if (v === activeLt) {
-            btn.className = 'lt-preset flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer';
+            btn.className = 'lt-preset py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer';
           } else {
-            btn.className = 'lt-preset flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer';
+            btn.className = 'lt-preset py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer';
           }
         });
       }
 
       function bindAllEvents() {
-        // Snapshot history select & delete & save
         on('snapshot-select', 'change', function (e) {
           const snap = state.snapshots.find(function (s) { return s.id === e.target.value; });
           if (snap) {
@@ -2248,12 +2033,9 @@
         on('btn-delete-snapshot', 'click', deleteSelectedSnapshot);
         on('btn-save-snapshot', 'click', saveCurrentSnapshot);
 
-        // Header actions
         on('btn-open-gh', 'click', openGhModal);
-        on('btn-copy-code', 'click', copyStandaloneHtml);
         on('btn-export-xlsx', 'click', exportExcelReport);
 
-        // File uploads
         on('btn-upload-inv', 'click', function () {
           const inp = byId('file-inv');
           if (inp) inp.click();
@@ -2276,10 +2058,10 @@
           }
         });
 
-        // Lead time & aggregation controls
         on('common-lead-time', 'input', function (e) {
           const val = Math.max(1, parseNum(e.target.value) || 1);
           state.commonLeadTime = val;
+          state.items.forEach(function (it) { it.leadTime = val; });
           updatePresetButtonStyles(val);
           recalculateAndRender();
         });
@@ -2288,6 +2070,7 @@
           btn.addEventListener('click', function () {
             const val = Number(btn.getAttribute('data-lt')) || 45;
             state.commonLeadTime = val;
+            state.items.forEach(function (it) { it.leadTime = val; });
             const inp = byId('common-lead-time');
             if (inp) inp.value = val;
             updatePresetButtonStyles(val);
@@ -2296,17 +2079,18 @@
         });
 
         on('btn-apply-lt', 'click', function () {
-          state.customLeadTimes = {};
+          const val = Math.max(1, parseNum(byId('common-lead-time') ? byId('common-lead-time').value : 45) || 45);
+          state.commonLeadTime = val;
+          state.items.forEach(function (it) { it.leadTime = val; });
           recalculateAndRender();
-          showToast('공통 리드타임(' + state.commonLeadTime + '일)이 전 품목에 일괄 적용되었습니다.', 'info');
+          showToast('공통 리드타임(' + val + '일)이 전 품목에 일괄 적용되었습니다.', 'info');
         });
 
         on('agg-days', 'change', function (e) {
-          state.aggDays = Number(e.target.value) || 90;
+          state.baseDays = Number(e.target.value) || 90;
           recalculateAndRender();
         });
 
-        // Table search, status pills, and inline lead time edit
         on('table-search', 'input', function (e) {
           state.searchQuery = e.target.value || '';
           recalculateAndRender();
@@ -2322,23 +2106,34 @@
         on('items-tbody', 'change', function (e) {
           if (e.target && e.target.classList.contains('row-lt-input')) {
             const code = e.target.getAttribute('data-code');
-            const val = Math.max(0, parseNum(e.target.value));
-            if (val === state.commonLeadTime) {
-              delete state.customLeadTimes[code];
-            } else {
-              state.customLeadTimes[code] = val;
+            const val = Math.max(1, parseNum(e.target.value) || 1);
+            const item = state.items.find(function (it) { return it.품목코드 === code; });
+            if (item) {
+              item.leadTime = val;
+              recalculateAndRender();
             }
-            recalculateAndRender();
           }
         });
 
-        // GitHub Modal events
         on('btn-close-gh', 'click', closeGhModal);
         on('btn-cancel-gh', 'click', closeGhModal);
         on('btn-save-gh-config', 'click', saveGhConnectionInfo);
         on('btn-download-html', 'click', downloadStandaloneHtml);
         on('btn-deploy-now', 'click', function () {
           deployToGitHub(true);
+        });
+
+        on('btn-toggle-token', 'click', function () {
+          const inp = byId('gh-token');
+          const btn = byId('btn-toggle-token');
+          if (!inp || !btn) return;
+          if (inp.type === 'password') {
+            inp.type = 'text';
+            btn.textContent = '숨기기';
+          } else {
+            inp.type = 'password';
+            btn.textContent = '표시';
+          }
         });
 
         on('btn-load-html-file', 'click', function () {
@@ -2352,7 +2147,7 @@
           reader.onload = function (ev) {
             const ta = byId('gh-paste-html');
             if (ta) ta.value = String(ev.target.result || '');
-            setGhStatus("'" + escapeHtml(file.name) + "' 파일을 불러왔습니다. [저장 및 즉시 배포]를 누르면 저장된 이력과 병합되어 배포됩니다.", 'info');
+            setGhStatus("'" + escapeHtml(file.name) + "' 파일을 불러왔습니다. [저장 및 즉시 배포]를 누르면 저장된 이력 및 토큰과 병합되어 배포됩니다.", 'info');
           };
           reader.readAsText(file, 'utf-8');
           e.target.value = '';
@@ -2367,16 +2162,19 @@
       }
 
       window.addEventListener('DOMContentLoaded', function () {
-        if (typeof lucide !== 'undefined' && lucide.createIcons) {
-          lucide.createIcons();
+        try {
+          if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
+          }
+          bindAllEvents();
+          initGitHubConfig();
+          initSnapshots();
+          updatePresetButtonStyles(state.commonLeadTime);
+        } catch (err) {
+          showToast('초기화 중 오류가 발생했습니다: ' + err.message, 'error');
         }
-        bindAllEvents();
-        initGitHubConfig();
-        initSnapshots();
-        updatePresetButtonStyles(state.commonLeadTime);
       });
     })();
   </script>
-
-
-</body></html>
+</body>
+</html>
