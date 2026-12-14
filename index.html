@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PUPPING 중국 발주 재고 · 리드타임 통합 운영 대시보드</title>
+  <title>PUPPING 중국 발주 운영 대시보드</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonts: Pretendard & Inter -->
+  <!-- Pretendard & Inter Fonts -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,18 +17,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-            mono: ['Inter', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
   <style>
     body {
       font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -38,7 +26,7 @@
     }
     .saas-card {
       background-color: #FFFFFF;
-      border-radius: 1rem; /* rounded-2xl */
+      border-radius: 1rem;
       border: 1px solid #E2E8F0;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
     }
@@ -67,54 +55,70 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-md pointer-events-none"></div>
+  <!-- Global Runtime Error Banner -->
+  <div id="err-banner" class="hidden bg-rose-600 text-white px-4 py-2.5 text-xs sm:text-sm font-medium shadow-md">
+    <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded bg-rose-800 text-[11px] font-bold shrink-0">시스템 알림</span>
+        <span id="err-banner-msg" class="truncate"></span>
+      </div>
+      <button type="button" onclick="document.getElementById('err-banner').classList.add('hidden')" class="px-2 py-0.5 rounded bg-rose-700 hover:bg-rose-800 text-xs shrink-0 cursor-pointer">닫기</button>
+    </div>
+  </div>
 
-  <!-- Top Sticky Header Bar -->
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-md px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all"></div>
+
+  <!-- Sticky Top Header -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-      <!-- Brand & Active Snapshot Title -->
-      <div class="flex items-center gap-3.5 min-w-0">
+      <!-- Title & Active Snapshot Badge -->
+      <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="layers-3" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">PUPPING 중국 발주 운영 대시보드</h1>
-            <span id="data-source-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80">
+            <span id="active-snap-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80">
               <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
-              2026-12-14 정리 완료본
+              2026-12-14 · 12/14 정리 완료본
             </span>
           </div>
-          <p class="text-xs text-slate-500 hidden sm:block mt-0.5">주식회사 제이월드산업 · 날짜별 재고/출고 스냅샷 영구 저장 및 리드타임 발주 수량 산출</p>
+          <p class="text-xs text-slate-500 hidden sm:block mt-0.5">주식회사 제이월드산업 · 날짜별 재고/출고 영구 저장 및 리드타임 발주 수량 산출</p>
         </div>
       </div>
 
-      <!-- Snapshot History Selector & Deploy/Export Actions -->
+      <!-- Snapshot Selector & Action Buttons -->
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <!-- Saved Date History Dropdown -->
+        <!-- Snapshot Selector -->
         <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
           <i data-lucide="history" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-          <label for="snapshot-selector" class="text-xs font-semibold text-slate-600 hidden md:inline shrink-0">저장 이력:</label>
-          <select id="snapshot-selector" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer max-w-[210px] sm:max-w-[260px] truncate">
-            <!-- Dynamically populated -->
-          </select>
+          <label for="snapshot-select" class="text-xs font-semibold text-slate-600 hidden md:inline shrink-0">저장 이력:</label>
+          <select id="snapshot-select" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer max-w-[220px] truncate"></select>
         </div>
 
-        <!-- History Management & Backup Modal Button -->
-        <button id="btn-open-history-modal" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition cursor-pointer">
-          <i data-lucide="folder-kanban" class="w-4 h-4 text-slate-500"></i>
-          <span>이력 관리 · 백업</span>
+        <!-- 1. GitHub Auto-Deploy Settings -->
+        <button id="btn-gh-config" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer">
+          <span id="gh-conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <i data-lucide="github" class="w-4 h-4 text-slate-200"></i>
+          <span>GitHub 자동배포 설정</span>
         </button>
 
-        <!-- Deployable Standalone index.html Export -->
-        <button id="btn-export-deploy-html" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer" title="현재 저장된 모든 날짜별 스냅샷이 내장된 배포용 index.html 파일을 저장합니다">
-          <i data-lucide="globe" class="w-4 h-4 text-indigo-300"></i>
-          <span>배포용 index.html 저장</span>
+        <!-- 2. Copy Standalone HTML Code -->
+        <button id="btn-copy-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition cursor-pointer" title="GitHub 웹 편집기에 바로 붙여넣을 수 있도록 전체 HTML 소스코드를 복사합니다">
+          <i data-lucide="copy" class="w-4 h-4 text-slate-500"></i>
+          <span>코드 복사</span>
         </button>
 
-        <!-- Excel Export -->
-        <button id="btn-export-excel" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+        <!-- 3. Manual Export Standalone index.html -->
+        <button id="btn-export-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition cursor-pointer" title="저장된 이력이 내장된 배포용 index.html 파일을 다운로드합니다">
+          <i data-lucide="file-code-2" class="w-4 h-4 text-slate-500"></i>
+          <span>수동 index.html 저장</span>
+        </button>
+
+        <!-- 4. Excel Report Download -->
+        <button id="btn-export-xlsx" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>엑셀(.xlsx) 보고서</span>
         </button>
@@ -122,26 +126,29 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
+  <!-- Main Dashboard Workspace -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
 
-    <!-- Section 0: Simplified Date-Based Permanent Save Bar -->
+    <!-- Section 1: Simplified Date-Based Permanent Save Bar -->
     <section class="saas-card p-4 bg-gradient-to-r from-white via-white to-indigo-50/40">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
           <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
             <i data-lucide="bookmark-check" class="w-5 h-5"></i>
           </div>
           <h2 class="text-sm sm:text-base font-bold text-slate-900">날짜별 발주 내역 영구 저장</h2>
+          <span id="save-mode-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+            로컬 보관 모드
+          </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
-            <label for="save-date-input" class="text-xs font-semibold text-slate-600 shrink-0">기준 날짜</label>
-            <input type="date" id="save-date-input" value="2026-12-14" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer tabular-nums" />
+            <label for="snap-date" class="text-xs font-semibold text-slate-600 shrink-0">기준 날짜</label>
+            <input type="date" id="snap-date" value="2026-12-14" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 focus:outline-none cursor-pointer tabular-nums" />
           </div>
 
-          <button id="btn-save-snapshot" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer shrink-0">
+          <button id="btn-save-snap" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer shrink-0">
             <i data-lucide="save" class="w-4 h-4"></i>
             <span>현재 내역 저장</span>
           </button>
@@ -149,11 +156,11 @@
       </div>
     </section>
 
-    <!-- Section 1: Simplified 2-Column File Upload Cards -->
+    <!-- Section 2: Simplified 2-Column Upload Cards -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- Left Card: Current Inventory Upload -->
-      <div id="dropzone-inventory" class="saas-card p-5 transition-all border-2 border-dashed border-slate-200 hover:border-indigo-400 flex flex-col justify-between group">
-        <input type="file" id="input-inventory" accept=".xlsx,.xls,.csv" class="hidden" />
+      <!-- Left: Current Inventory Upload -->
+      <div id="drop-inv" class="saas-card p-5 transition-all border-2 border-dashed border-slate-200 hover:border-indigo-400 flex flex-col justify-between group">
+        <input type="file" id="file-inv" accept=".xlsx,.xls,.csv" class="hidden" />
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-slate-50 group-hover:bg-indigo-50 text-slate-600 group-hover:text-indigo-600 border border-slate-200/80 flex items-center justify-center shrink-0 transition">
@@ -161,26 +168,26 @@
             </div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">금일 기준 재고 업로드</h2>
           </div>
-          <button type="button" onclick="document.getElementById('input-inventory').click()" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
+          <button id="btn-upload-inv" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
             <i data-lucide="upload" class="w-4 h-4 text-slate-500"></i>
             <span>현재 재고 업로드</span>
           </button>
         </div>
 
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap text-xs">
-          <div id="status-inventory-file" class="flex items-center gap-2 text-slate-600">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>적용 파일: <strong class="text-slate-900">중국발주 재고표.xlsx (2026-12-14)</strong></span>
+          <div id="inv-file-status" class="flex items-center gap-2 text-slate-600 truncate">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="truncate">적용 파일: <strong class="text-slate-900">중국발주 재고표.xlsx (2026-12-14)</strong></span>
           </div>
-          <span id="badge-inventory-summary" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200/80 tabular-nums">
-            28개 품목 등록됨 · 총 재고 20,193개
+          <span id="inv-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200/80 tabular-nums shrink-0">
+            28개 품목 · 총 재고 20,193개
           </span>
         </div>
       </div>
 
-      <!-- Right Card: 3-Month Outbound Upload -->
-      <div id="dropzone-outbound" class="saas-card p-5 transition-all border-2 border-dashed border-slate-200 hover:border-indigo-400 flex flex-col justify-between group">
-        <input type="file" id="input-outbound" accept=".xlsx,.xls,.csv" multiple class="hidden" />
+      <!-- Right: 3-Month Outbound Upload -->
+      <div id="drop-sales" class="saas-card p-5 transition-all border-2 border-dashed border-slate-200 hover:border-indigo-400 flex flex-col justify-between group">
+        <input type="file" id="file-sales" accept=".xlsx,.xls,.csv" multiple class="hidden" />
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-indigo-50/70 group-hover:bg-indigo-100/80 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 transition">
@@ -188,25 +195,25 @@
             </div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">3개월치 출고량 업로드</h2>
           </div>
-          <button type="button" onclick="document.getElementById('input-outbound').click()" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
+          <button id="btn-upload-sales" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
             <i data-lucide="upload" class="w-4 h-4"></i>
             <span>출고량 업로드</span>
           </button>
         </div>
 
         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap text-xs">
-          <div id="status-outbound-file" class="flex items-center gap-2 text-slate-600 truncate max-w-full sm:max-w-[58%]">
+          <div id="sales-file-status" class="flex items-center gap-2 text-slate-600 truncate max-w-full sm:max-w-[58%]">
             <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
             <span class="truncate">적용 파일: <strong class="text-slate-900">9월.xlsx, 10월.xlsx, 11월.xlsx</strong></span>
           </div>
-          <span id="badge-outbound-summary" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200/80 tabular-nums">
+          <span id="sales-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200/80 tabular-nums shrink-0">
             매핑 출고 3,424개
           </span>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Simplified 2-Box Lead Time & Order Policy Simulator -->
+    <!-- Section 3: Simplified 2-Box Lead Time Simulator -->
     <section class="saas-card p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -214,68 +221,58 @@
             <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-slate-900">리드타임 및 발주 정책 시뮬레이터</h2>
-            <p class="text-xs text-slate-500">리드타임과 집계 기준일 변경 시 전 품목 목표 재고량 및 필요 발주 수량이 실시간 재계산됩니다.</p>
+            <h2 class="text-base font-bold text-slate-900">리드타임 시뮬레이터</h2>
+            <p class="text-xs text-slate-500">공통 리드타임과 출고 집계 기준일 변경 시 전 품목 리드타임 소요량 및 필요 발주 수량이 즉시 재계산됩니다.</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button id="btn-apply-common-lt" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer" title="개별 수정된 리드타임을 모두 공통 리드타임으로 초기화합니다">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-500"></i>
-            공통 리드타임 전 품목 일괄 적용
-          </button>
-        </div>
+        <button id="btn-apply-all-lt" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span>전 품목 일괄 적용</span>
+        </button>
       </div>
 
-      <!-- 2 Clean Parameter Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- 1. Common Lead Time -->
+        <!-- Box 1: Common Lead Time -->
         <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4">
           <div class="flex items-center justify-between mb-2">
-            <label for="param-leadtime" class="text-xs sm:text-sm font-bold text-slate-800">공통 리드타임 (일)</label>
-            <span class="text-xs font-medium text-indigo-600">생산+해상/통관</span>
+            <label for="input-leadtime" class="text-xs sm:text-sm font-bold text-slate-800">공통 리드타임 (일)</label>
+            <span class="text-xs font-medium text-indigo-600">생산 + 해상/통관</span>
           </div>
           <div class="relative flex items-center">
-            <input type="number" id="param-leadtime" min="1" max="365" value="45" class="w-full px-3.5 py-2 text-sm sm:text-base font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
+            <input type="number" id="input-leadtime" min="1" max="365" value="45" class="w-full px-3.5 py-2 text-sm sm:text-base font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 tabular-nums" />
             <span class="absolute right-3.5 text-xs font-medium text-slate-400 pointer-events-none">일</span>
           </div>
           <div class="flex items-center gap-1.5 mt-2.5">
-            <button type="button" data-target="param-leadtime" data-val="30" class="preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">30일</button>
-            <button type="button" data-target="param-leadtime" data-val="45" class="preset-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer">45일</button>
-            <button type="button" data-target="param-leadtime" data-val="60" class="preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">60일</button>
-            <button type="button" data-target="param-leadtime" data-val="90" class="preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">90일</button>
+            <button type="button" data-lt="30" class="lt-preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">30일</button>
+            <button type="button" data-lt="45" class="lt-preset-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer">45일</button>
+            <button type="button" data-lt="60" class="lt-preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">60일</button>
+            <button type="button" data-lt="90" class="lt-preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer">90일</button>
           </div>
         </div>
 
-        <!-- 2. Outbound Reference Days -->
+        <!-- Box 2: Outbound Base Days -->
         <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label for="param-ref-days" class="text-xs sm:text-sm font-bold text-slate-800">출고 집계 기준일 (일)</label>
-              <span class="text-xs font-medium text-slate-500">일평균 환산</span>
+              <label for="select-base-days" class="text-xs sm:text-sm font-bold text-slate-800">출고 집계 기준일 (일)</label>
+              <span class="text-xs font-medium text-slate-500">일평균 환산 기준</span>
             </div>
-            <div class="flex items-center gap-2">
-              <select id="param-ref-days" class="flex-1 px-3.5 py-2 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 cursor-pointer">
-                <option value="90" selected>90일 (30일×3)</option>
-                <option value="91">91일 (9~11월 실제일수)</option>
-                <option value="92">92일</option>
-                <option value="custom">직접 입력</option>
-              </select>
-              <div id="custom-ref-days-wrap" class="hidden relative items-center w-28 shrink-0">
-                <input type="number" id="param-ref-days-custom" min="1" max="365" value="90" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-white border border-indigo-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 tabular-nums" />
-                <span class="absolute right-2.5 text-xs text-slate-400 pointer-events-none">일</span>
-              </div>
-            </div>
+            <select id="select-base-days" class="w-full px-3.5 py-2 text-sm font-semibold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 cursor-pointer">
+              <option value="90" selected>90일 (30일×3)</option>
+              <option value="91">91일 (9~11월 실제일수)</option>
+              <option value="92">92일</option>
+            </select>
           </div>
-          <p class="text-xs text-slate-500 mt-2.5">일평균 출고 = 3개월 합계 ÷ 기준일</p>
+          <p class="text-xs text-slate-500 mt-2.5">일평균 출고량 = 3개월 총출고량 ÷ 집계 기준일</p>
         </div>
       </div>
 
-      <!-- Active Formula Bar -->
+      <!-- Active Formula Summary -->
       <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-2.5 text-xs text-indigo-900 flex flex-col md:flex-row md:items-center justify-between gap-2">
         <div class="flex items-center gap-2 font-semibold">
           <i data-lucide="calculator" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-          <span id="formula-coverage-text">적용 리드타임(45일) 기준 예상 소요량 확보</span>
+          <span id="formula-summary-text">적용 리드타임(45일) 기준 소요량 산출</span>
         </div>
         <div class="font-mono text-[11px] sm:text-xs text-indigo-700 bg-white/80 px-2.5 py-1 rounded-lg border border-indigo-200/60">
           필요 발주 수량 = MAX(0, 반올림(일평균 출고량 × 적용 리드타임) − 현재 재고)
@@ -283,9 +280,8 @@
       </div>
     </section>
 
-    <!-- Section 3: 4 KPI Summary Cards -->
+    <!-- Section 4: 4 KPI Summary Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <!-- KPI 1 -->
       <div class="saas-card p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">대상 품목 수</span>
@@ -295,14 +291,13 @@
         </div>
         <div class="mt-3">
           <div class="flex items-baseline gap-1.5">
-            <span id="kpi-total-items" class="text-2xl font-bold text-slate-900 tabular-nums">28</span>
+            <span id="kpi-items-count" class="text-2xl font-bold text-slate-900 tabular-nums">28</span>
             <span class="text-xs font-medium text-slate-500">개 품목</span>
           </div>
-          <p id="kpi-category-sub" class="text-xs text-slate-500 mt-1.5">8개 품목군 · 출고실적 25개</p>
+          <p id="kpi-items-sub" class="text-xs text-slate-500 mt-1.5">8개 품목군 · 출고실적 25개</p>
         </div>
       </div>
 
-      <!-- KPI 2 -->
       <div class="saas-card p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">현재 총 재고</span>
@@ -312,14 +307,13 @@
         </div>
         <div class="mt-3">
           <div class="flex items-baseline gap-1.5">
-            <span id="kpi-total-stock" class="text-2xl font-bold text-slate-900 tabular-nums">20,193</span>
+            <span id="kpi-stock-total" class="text-2xl font-bold text-slate-900 tabular-nums">20,193</span>
             <span class="text-xs font-medium text-slate-500">개</span>
           </div>
-          <p id="kpi-avg-doh-sub" class="text-xs text-slate-500 mt-1.5 tabular-nums">전체 평균 보유일수 약 531일</p>
+          <p id="kpi-stock-sub" class="text-xs text-slate-500 mt-1.5 tabular-nums">전체 평균 보유일수 약 531일</p>
         </div>
       </div>
 
-      <!-- KPI 3 -->
       <div class="saas-card p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">3개월 총 출고량</span>
@@ -329,14 +323,13 @@
         </div>
         <div class="mt-3">
           <div class="flex items-baseline gap-1.5">
-            <span id="kpi-total-outbound" class="text-2xl font-bold text-slate-900 tabular-nums">3,424</span>
+            <span id="kpi-sales-total" class="text-2xl font-bold text-slate-900 tabular-nums">3,424</span>
             <span class="text-xs font-medium text-slate-500">개</span>
           </div>
-          <p id="kpi-outbound-rate-sub" class="text-xs text-slate-500 mt-1.5 tabular-nums">월평균 1,141.3개 · 일평균 38.0개</p>
+          <p id="kpi-sales-sub" class="text-xs text-slate-500 mt-1.5 tabular-nums">월평균 1,141.3개 · 일평균 38.0개</p>
         </div>
       </div>
 
-      <!-- KPI 4: Indigo Highlight (Required Order Qty + Item Count Badge) -->
       <div class="saas-card p-5 flex flex-col justify-between border-indigo-200 bg-gradient-to-br from-white via-white to-indigo-50/60">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-indigo-700">필요 발주 수량</span>
@@ -347,26 +340,26 @@
         <div class="mt-3">
           <div class="flex items-center gap-2 flex-wrap">
             <div class="flex items-baseline gap-1">
-              <span id="kpi-total-order-qty" class="text-2xl font-bold text-indigo-600 tabular-nums">50</span>
+              <span id="kpi-order-total" class="text-2xl font-bold text-indigo-600 tabular-nums">50</span>
               <span class="text-xs font-semibold text-indigo-700">개</span>
             </div>
-            <span id="kpi-order-items-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">
+            <span id="kpi-order-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">
               발주 필요 1개 품목
             </span>
           </div>
-          <p id="kpi-order-sub" class="text-xs text-slate-500 mt-1.5">리드타임 45일 소요량 확보 기준</p>
+          <p id="kpi-order-sub" class="text-xs text-slate-500 mt-1.5">리드타임 45일 소요량 기준</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Visual Analytics Section (7:5 Grid) -->
+    <!-- Section 5: 2-Column Visual Analytics (7:5) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Left (7 cols): Category Stock vs Target Stock & Required Order Qty -->
+      <!-- Left (7 cols): Category Grouped Bar Chart -->
       <div class="lg:col-span-7 saas-card p-6 flex flex-col">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900">품목군별 현재 재고 vs 목표 확보 재고 &amp; 필요 발주량</h3>
-            <p class="text-xs text-slate-500 mt-0.5">카테고리별 보유 재고 수준과 리드타임 기준 목표 확보 재고 및 추가 발주 필요량 비교</p>
+            <h3 class="text-base font-bold text-slate-900">품목군별 현재 재고 vs 리드타임 소요량 &amp; 필요 발주량</h3>
+            <p class="text-xs text-slate-500 mt-0.5">카테고리별 보유 재고와 리드타임 소요량 및 필요 발주량 비교</p>
           </div>
           <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">단위: 개</span>
         </div>
@@ -375,47 +368,42 @@
         </div>
       </div>
 
-      <!-- Right (5 cols): Monthly Outbound Trend + Top 5 Priority Reorder List -->
+      <!-- Right (5 cols): Monthly Outbound Bar Chart + Priority TOP 5 -->
       <div class="lg:col-span-5 saas-card p-6 flex flex-col justify-between gap-5">
         <div>
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">월별 출고 추이 (<span id="trend-months-label">9월 · 10월 · 11월</span>)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">매핑된 28개 품목 기준 월간 총 출고 흐름</p>
+              <h3 class="text-base font-bold text-slate-900">월별 출고 추이 (<span id="monthly-label">9월 · 10월 · 11월</span>)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">매핑된 품목코드 기준 월간 출고 수량 합계</p>
             </div>
-            <span id="trend-avg-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold tabular-nums">
+            <span id="monthly-avg-pill" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold tabular-nums">
               월평균 1,141개
             </span>
           </div>
           <div class="relative h-36 w-full">
-            <canvas id="chart-monthly-trend"></canvas>
+            <canvas id="chart-monthly"></canvas>
           </div>
         </div>
 
-        <!-- Top 5 Reorder Priority List -->
         <div class="pt-4 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2.5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">발주 우선순위 TOP 5 품목 (소진일 임박순)</h4>
-            <span class="text-[11px] text-slate-400">필요 발주량 / 예상 소진일</span>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">소진일 임박 / 발주 우선순위 TOP 5</h4>
+            <span class="text-[11px] text-slate-400">예상 소진일 / 필요 발주량</span>
           </div>
-          <div id="priority-top5-list" class="space-y-2">
-            <!-- Dynamically injected -->
-          </div>
+          <div id="priority-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Detailed Reorder Table Card -->
+    <!-- Section 6: Detailed Table Card -->
     <section class="saas-card overflow-hidden">
-      <!-- Filter & Search Toolbar -->
       <div class="p-6 border-b border-slate-200 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">품목별 재고 및 발주 수량 상세 산출표</h2>
-            <p class="text-xs text-slate-500 mt-0.5">표 내 <span class="text-indigo-600 font-semibold">리드타임(일)</span> 값을 직접 수정하면 품목별 목표 재고량과 필요 발주 수량이 즉시 재계산됩니다.</p>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">품목별 리드타임 및 발주 산출 내역</h2>
+            <p class="text-xs text-slate-500 mt-0.5">표 내 <span class="text-indigo-600 font-semibold">적용 리드타임(일)</span> 값을 수정하면 해당 품목의 소요량과 필요 발주 수량이 즉시 재계산됩니다.</p>
           </div>
 
-          <!-- Search, Category Dropdown, Sort Dropdown -->
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="relative flex-1 sm:flex-initial min-w-[230px]">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -430,7 +418,7 @@
               <option value="seq_asc" selected>기본 순번순</option>
               <option value="order_desc">필요 발주량 많은순</option>
               <option value="doh_asc">예상 소진일 짧은순</option>
-              <option value="outbound_desc">3개월 출고량 많은순</option>
+              <option value="sales_desc">3개월 출고량 많은순</option>
             </select>
           </div>
         </div>
@@ -440,13 +428,9 @@
           <button type="button" data-status="ALL" class="status-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white border border-indigo-600 transition cursor-pointer">
             전체 <span class="tab-count px-1.5 py-0.2 rounded-full bg-white/20 text-[11px] tabular-nums">28</span>
           </button>
-          <button type="button" data-status="URGENT_RISK" class="status-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-            긴급 발주 <span class="tab-count px-1.5 py-0.2 rounded-full bg-rose-50 text-rose-700 text-[11px] tabular-nums">1</span>
-          </button>
           <button type="button" data-status="ORDER_NEEDED" class="status-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-            발주 필요 <span class="tab-count px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 text-[11px] tabular-nums">1</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+            발주 필요 <span class="tab-count px-1.5 py-0.2 rounded-full bg-rose-50 text-rose-700 text-[11px] tabular-nums">1</span>
           </button>
           <button type="button" data-status="SUFFICIENT" class="status-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -459,7 +443,6 @@
         </div>
       </div>
 
-      <!-- Horizontal Scrollable Table -->
       <div class="overflow-x-auto custom-scrollbar">
         <table class="w-full text-left border-collapse whitespace-nowrap text-xs sm:text-[13px] tabular-nums">
           <thead>
@@ -476,32 +459,27 @@
               <th class="py-3 px-3 text-right bg-slate-100/70 text-slate-800">3개월 합계</th>
               <th class="py-3 px-3 text-right">일평균 출고</th>
               <th class="py-3 px-3 text-right">예상 소진일</th>
-              <th class="py-3 px-3 text-center bg-indigo-50/50 text-indigo-900">리드타임(일)</th>
-              <th class="py-3 px-3 text-right">목표 재고량</th>
+              <th class="py-3 px-3 text-center bg-indigo-50/50 text-indigo-900">적용 리드타임(일)</th>
+              <th class="py-3 px-3 text-right">리드타임 소요량</th>
               <th class="py-3 px-3 text-right bg-indigo-50/70 text-indigo-950 font-bold">필요 발주 수량</th>
               <th class="py-3 px-3">상태</th>
               <th class="py-3 px-3">비고</th>
             </tr>
           </thead>
-          <tbody id="table-body" class="divide-y divide-slate-100 bg-white">
-            <!-- Dynamically injected -->
-          </tbody>
-          <tfoot id="table-foot" class="bg-slate-50/90 font-semibold text-slate-900 border-t-2 border-slate-200 tabular-nums">
-            <!-- Summary Footer Row injected dynamically -->
-          </tfoot>
+          <tbody id="tbody-items" class="divide-y divide-slate-100 bg-white"></tbody>
+          <tfoot id="tfoot-items" class="bg-slate-50/90 font-semibold text-slate-900 border-t-2 border-slate-200 tabular-nums"></tfoot>
         </table>
       </div>
 
-      <!-- Footer Caption Explaining Data Notes -->
       <div class="px-6 py-3.5 bg-slate-50/60 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="inline-flex items-center gap-1 font-semibold text-slate-700">
             <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-600"></i>
-            데이터 검증 안내:
+            매핑 기준:
           </span>
-          <span>재고표 마스터 28개 품목코드만 집계되며, 세트·사은품 등 미등록 코드는 자동 필터링됩니다. (예: P512052 비고 '이카운트와 상이' 유지)</span>
+          <span>금일 기준 재고표에 등록된 품목코드만 집계되며 미등록 코드는 자동 제외됩니다.</span>
         </div>
-        <div id="footer-excluded-note" class="text-slate-500 font-medium shrink-0">
+        <div id="excluded-sales-note" class="text-slate-500 font-medium shrink-0">
           제외된 비대상 출고 내역: 0건
         </div>
       </div>
@@ -509,207 +487,206 @@
 
   </main>
 
-  <!-- Modal 1: Same-Date Save Conflict Choice Modal -->
-  <div id="modal-save-conflict" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-          <i data-lucide="git-branch-plus" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="text-base font-bold text-slate-900">동일 기준 날짜의 저장 내역이 있습니다</h3>
-          <p id="conflict-modal-desc" class="text-xs text-slate-500 mt-1 leading-relaxed">
-            해당 날짜에 이미 저장된 스냅샷이 존재합니다. 기존 내역을 덮어쓰거나 새 버전(v2, v3...)으로 추가 저장할 수 있습니다.
-          </p>
-        </div>
-      </div>
-      <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
-        <button id="btn-conflict-cancel" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
-          취소
-        </button>
-        <button id="btn-conflict-new-version" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">
-          새 버전으로 추가 저장
-        </button>
-        <button id="btn-conflict-overwrite" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition cursor-pointer">
-          기존 날짜 덮어쓰기
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Snapshot History Management & JSON Backup/Restore Modal -->
-  <div id="modal-history" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-      <!-- Modal Header -->
+  <!-- GitHub Auto-Deploy Configuration Modal -->
+  <div id="gh-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <i data-lucide="database" class="w-5 h-5"></i>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="github" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">날짜별 저장 이력 관리 및 JSON 백업/복원</h3>
-            <p class="text-xs text-slate-500">저장된 날짜별 스냅샷을 조회·전환·삭제하거나 JSON 파일로 백업할 수 있습니다.</p>
+            <h3 class="text-base font-bold text-slate-900">GitHub 자동 배포 설정</h3>
+            <p class="text-xs text-slate-500 mt-0.5">토큰을 등록하면 [현재 내역 저장] 클릭 시 자동으로 GitHub에 커밋·배포됩니다.</p>
           </div>
         </div>
-        <button id="btn-close-history-modal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+        <button id="btn-close-gh" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Modal Toolbar (JSON Backup / Restore / Deploy HTML) -->
-      <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4">
+        <!-- Quick Token Guide -->
+        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-xl p-3.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+          <div class="font-bold text-indigo-900 flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+            <span>Fine-grained Token 발급 순서</span>
+          </div>
+          <p>GitHub <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>에서 대상 저장소 선택 후 <strong>Repository permissions → Contents</strong>를 <strong>Read and write</strong>로 설정해 발급하세요.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="gh-repo-input" class="block text-xs font-bold text-slate-700 mb-1">저장소 경로 (owner/repo 또는 URL) <span class="text-rose-500">*</span></label>
+            <input type="text" id="gh-repo-input" placeholder="예: username/Inventory-Management" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="gh-branch-input" class="block text-xs font-bold text-slate-700 mb-1">배포 브랜치 (비워두면 기본 브랜치 자동 감지)</label>
+            <input type="text" id="gh-branch-input" placeholder="main" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="gh-token-input" class="block text-xs font-bold text-slate-700 mb-1">GitHub Personal Access Token <span class="text-rose-500">*</span></label>
+          <input type="password" id="gh-token-input" placeholder="github_pat_... 또는 ghp_..." autocomplete="off" class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <p class="text-[11px] text-slate-500 mt-1.5">* 토큰은 현재 브라우저 저장소에만 보관되며 내보내기/배포 HTML 코드에는 절대 포함되지 않습니다.</p>
+        </div>
+
+        <div id="gh-diag-box" class="hidden rounded-xl p-3 text-xs font-semibold border"></div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-gh-reset" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+          토큰 삭제
+        </button>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-backup-json" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer">
-            <i data-lucide="file-json" class="w-3.5 h-3.5 text-indigo-600"></i>
-            전체 이력 JSON 백업
+          <button id="btn-gh-test" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition cursor-pointer">
+            <i data-lucide="plug-zap" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <span>연결 테스트 및 저장</span>
           </button>
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-600"></i>
-            JSON 백업 불러오기
-            <input type="file" id="input-restore-json" accept=".json" class="hidden" />
-          </label>
+          <button id="btn-gh-push-now" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+            <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+            <span>저장 후 즉시 배포</span>
+          </button>
         </div>
-
-        <button id="btn-modal-deploy-html" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
-          <i data-lucide="globe" class="w-3.5 h-3.5 text-indigo-300"></i>
-          이력 포함 배포용 index.html 저장
-        </button>
-      </div>
-
-      <!-- History Table -->
-      <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left border-collapse whitespace-nowrap text-xs sm:text-[13px] tabular-nums">
-            <thead>
-              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold">
-                <th class="py-2.5 px-3.5">기준 날짜</th>
-                <th class="py-2.5 px-3.5">버전 메모</th>
-                <th class="py-2.5 px-3.5 text-right">총 현재 재고</th>
-                <th class="py-2.5 px-3.5 text-right">필요 발주 수량</th>
-                <th class="py-2.5 px-3.5">저장 일시</th>
-                <th class="py-2.5 px-3.5 text-right">관리</th>
-              </tr>
-            </thead>
-            <tbody id="history-table-body" class="divide-y divide-slate-100 bg-white">
-              <!-- Dynamically injected -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-        <span>* 브라우저 캐시 삭제에 대비해 정기적으로 JSON 백업 또는 배포용 index.html을 보관하세요.</span>
-        <button id="btn-close-history-modal-2" type="button" class="px-4 py-1.5 rounded-xl font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">
-          닫기
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- Embedded Snapshots Store (Updated automatically when exporting deployable index.html) -->
-  <script id="embedded-snapshots-data" type="application/json">
+  <!-- Embedded Snapshots Store (Serialized safely without unescaped closing script tags) -->
+  <script id="embedded-snapshots" type="application/json">
 [
   {
-    "id": "snap_2026_12_14_base",
-    "refDate": "2026-12-14",
-    "version": 1,
-    "memo": "12/14 정리 완료본 (기본 발주 기준)",
-    "savedAt": "2026-12-14 14:30",
-    "isBuiltIn": true,
-    "invFileName": "중국발주 재고표.xlsx (2026-12-14 정리본)",
-    "outFileName": "9월.xlsx, 10월.xlsx, 11월.xlsx",
-    "monthKeys": ["9월", "10월", "11월"],
-    "excludedOutboundCount": 0,
-    "params": {
-      "commonLeadTime": 45,
-      "refDays": 90
-    },
+    "id": "snap_2026_12_14",
+    "date": "2026-12-14",
+    "label": "2026-12-14 · 12/14 정리 완료본",
+    "invFileName": "중국발주 재고표.xlsx (2026-12-14)",
+    "salesFileName": "9월.xlsx, 10월.xlsx, 11월.xlsx",
+    "monthLabels": ["9월", "10월", "11월"],
+    "excludedCount": 0,
+    "leadTime": 45,
+    "baseDays": 90,
     "customLeadTimes": {},
     "items": [
-      {"seq": 3, "code": "P512011", "barcode": "8809810147187", "name": "실리콘 보울", "model": "[SBU-MI18]", "spec": "3단, 밀크, (186x127x159mm)", "stock": 1719, "note": ""},
-      {"seq": 4, "code": "P512012", "barcode": "8809810147194", "name": "실리콘 보울", "model": "[SBU-AM18]", "spec": "3단, 아몬드, (186x127x159mm)", "stock": 1021, "note": ""},
-      {"seq": 5, "code": "P512013", "barcode": "8809810147200", "name": "실리콘 보울", "model": "[SBU-LV18]", "spec": "3단, 라벤더, (186x127x159mm)", "stock": 792, "note": ""},
-      {"seq": 6, "code": "P512014", "barcode": "8809980471730", "name": "실리콘 보울", "model": "[SBU-LB18]", "spec": "3단, 레몬버터, (186x127x159mm)", "stock": 1045, "note": ""},
-      {"seq": 7, "code": "P512015", "barcode": "8809980471747", "name": "실리콘 보울", "model": "[SBU-SG18]", "spec": "3단, 세이지, (186x127x159mm)", "stock": 600, "note": ""},
-      {"seq": 8, "code": "P512016", "barcode": "8809980471686", "name": "실리콘 서브 보울", "model": "[S01-MI18]", "spec": "1단, 밀크, (117x105x50mm)", "stock": 893, "note": ""},
-      {"seq": 9, "code": "P512017", "barcode": "8809980471693", "name": "실리콘 서브 보울", "model": "[S01-AM18]", "spec": "1단, 아몬드, (117x105x50mm)", "stock": 520, "note": ""},
-      {"seq": 10, "code": "P512018", "barcode": "8809980471709", "name": "실리콘 서브 보울", "model": "[S01-LV18]", "spec": "1단, 라벤더, (117x105x50mm)", "stock": 583, "note": ""},
-      {"seq": 11, "code": "P512019", "barcode": "8809980471716", "name": "실리콘 서브 보울", "model": "[S01-LB18]", "spec": "1단, 레몬버터, (117x105x50mm)", "stock": 902, "note": ""},
-      {"seq": 12, "code": "P512020", "barcode": "8809980471723", "name": "실리콘 서브 보울", "model": "[S01-SG18]", "spec": "1단, 세이지, (117x105x50mm)", "stock": 580, "note": ""},
-      {"seq": 13, "code": "P512026", "barcode": "8809810147217", "name": "실리콘 컵", "model": "[POU-MI80]", "spec": "밀크, (80x70x20mm), 63g", "stock": 1107, "note": ""},
-      {"seq": 14, "code": "P512027", "barcode": "8809810147224", "name": "실리콘 컵", "model": "[POU-RO80]", "spec": "로지, (80x70x20mm), 63g", "stock": 1877, "note": ""},
-      {"seq": 15, "code": "P512028", "barcode": "8809810147231", "name": "실리콘 컵", "model": "[POU-LV80]", "spec": "라벤더, (80x70x20mm), 63g", "stock": 1155, "note": ""},
-      {"seq": 16, "code": "P512029", "barcode": "8809980471150", "name": "실리콘 컵", "model": "[POU-RE80]", "spec": "레드, (80x70x20mm), 63g", "stock": 325, "note": ""},
-      {"seq": 17, "code": "P512030", "barcode": "8809980471754", "name": "실리콘 컵", "model": "[POU-LB80]", "spec": "레몬버터, (80x70x20mm), 63g", "stock": 1387, "note": ""},
-      {"seq": 18, "code": "P512031", "barcode": "8809980471761", "name": "실리콘 컵", "model": "[POU-SG80]", "spec": "세이지, (80x70x20mm), 63g", "stock": 2329, "note": ""},
-      {"seq": 19, "code": "P512032", "barcode": "8809810147248", "name": "실리콘 식기매트", "model": "[DMU-MI44]", "spec": "밀크, (438x240x2mm), 229g", "stock": 0, "note": ""},
-      {"seq": 20, "code": "P512033", "barcode": "8809810147255", "name": "실리콘 식기매트", "model": "[DMU-AM44]", "spec": "아몬드, (438x240x2mm), 229g", "stock": 197, "note": ""},
-      {"seq": 21, "code": "P512034", "barcode": "8809810147262", "name": "실리콘 식기매트", "model": "[DMU-LV44]", "spec": "라벤더, (438x240x2mm), 229g", "stock": 490, "note": ""},
-      {"seq": 22, "code": "P512035", "barcode": "8809980471778", "name": "실리콘 식기매트", "model": "[DMU-LB44]", "spec": "레몬버터, (438x240x2mm), 229g", "stock": 361, "note": ""},
-      {"seq": 23, "code": "P512036", "barcode": "8809980471785", "name": "실리콘 식기매트", "model": "[DMU-SG44]", "spec": "세이지, (438x240x2mm), 229g", "stock": 473, "note": ""},
-      {"seq": 24, "code": "P512051", "barcode": "8809810145640", "name": "배변매트", "model": "[MMU-RB11]", "spec": "로즈베이지, 실리콘, 중형, (60x50x1.1), 750g", "stock": 437, "note": ""},
-      {"seq": 25, "code": "P512052", "barcode": "8809810146395", "name": "배변매트", "model": "[MLU-RB82]", "spec": "로즈베이지, 실리콘, 대형, (82x65x1.1), 1,300g", "stock": 481, "note": "이카운트와 상이"},
-      {"seq": 26, "code": "P512066", "barcode": "8809980476421", "name": "펫 쉴드 카시트", "model": "[SCS-CH44]", "spec": "차콜, (44x53x47), 4.5kg", "stock": 142, "note": ""},
-      {"seq": 27, "code": "P512067", "barcode": "8809980476438", "name": "펫 쉴드 카시트", "model": "[SCS-IV44]", "spec": "아이보리, (44x53x47), 4.5kg", "stock": 192, "note": ""},
-      {"seq": 28, "code": "P513055", "barcode": "8809980476407", "name": "펫 빈백 소파", "model": "[PBS-BG76]", "spec": "베이지, (76x56x32), 3.5kg", "stock": 211, "note": ""},
-      {"seq": 29, "code": "P513056", "barcode": "8809980476414", "name": "펫 빈백 소파", "model": "[PBS-DG76]", "spec": "다크그린, (76x56x32), 3.5kg", "stock": 106, "note": ""},
-      {"seq": 30, "code": "P514020", "barcode": "8809980476322", "name": "펫 메쉬 안전문", "model": "[MSU-WH86]", "spec": "화이트, (86x156)", "stock": 268, "note": ""}
-    ],
-    "outboundMap": {
-      "P512011": {"9월": 67, "10월": 125, "11월": 148},
-      "P512012": {"9월": 43, "10월": 88, "11월": 108},
-      "P512013": {"9월": 43, "10월": 68, "11월": 43},
-      "P512014": {"9월": 93, "10월": 92, "11월": 166},
-      "P512015": {"9월": 41, "10월": 26, "11월": 54},
-      "P512016": {"9월": 10, "10월": 8, "11월": 19},
-      "P512017": {"9월": 12, "10월": 5, "11월": 7},
-      "P512018": {"9월": 11, "10월": 6, "11월": 3},
-      "P512019": {"9월": 9, "10월": 5, "11월": 11},
-      "P512020": {"9월": 9, "10월": 2, "11월": 9},
-      "P512026": {"9월": 23, "10월": 223, "11월": 199},
-      "P512027": {"9월": 76, "10월": 162, "11월": 107},
-      "P512028": {"9월": 59, "10월": 185, "11월": 128},
-      "P512029": {"9월": 0, "10월": 0, "11월": 0},
-      "P512030": {"9월": 25, "10월": 81, "11월": 76},
-      "P512031": {"9월": 60, "10월": 93, "11월": 44},
-      "P512032": {"9월": 59, "10월": 19, "11월": 21},
-      "P512033": {"9월": 9, "10월": 14, "11월": 19},
-      "P512034": {"9월": 9, "10월": 10, "11월": 9},
-      "P512035": {"9월": 20, "10월": 9, "11월": 27},
-      "P512036": {"9월": 9, "10월": 6, "11월": 13},
-      "P512051": {"9월": 16, "10월": 8, "11월": 20},
-      "P512052": {"9월": 19, "10월": 6, "11월": 30},
-      "P512066": {"9월": 0, "10월": 0, "11월": 0},
-      "P512067": {"9월": 0, "10월": 0, "11월": 0},
-      "P513055": {"9월": 9, "10월": 16, "11월": 15},
-      "P513056": {"9월": 2, "10월": 2, "11월": 7},
-      "P514020": {"9월": 78, "10월": 53, "11월": 18}
-    }
+      {"seq": 3, "code": "P512011", "barcode": "8809810147187", "name": "실리콘 보울", "model": "[SBU-MI18]", "spec": "3단, 밀크, (186x127x159mm)", "stock": 1719, "m9": 67, "m10": 125, "m11": 148, "note": ""},
+      {"seq": 4, "code": "P512012", "barcode": "8809810147194", "name": "실리콘 보울", "model": "[SBU-AM18]", "spec": "3단, 아몬드, (186x127x159mm)", "stock": 1021, "m9": 43, "m10": 88, "m11": 108, "note": ""},
+      {"seq": 5, "code": "P512013", "barcode": "8809810147200", "name": "실리콘 보울", "model": "[SBU-LV18]", "spec": "3단, 라벤더, (186x127x159mm)", "stock": 792, "m9": 43, "m10": 68, "m11": 43, "note": ""},
+      {"seq": 6, "code": "P512014", "barcode": "8809980471730", "name": "실리콘 보울", "model": "[SBU-LB18]", "spec": "3단, 레몬버터, (186x127x159mm)", "stock": 1045, "m9": 93, "m10": 92, "m11": 166, "note": ""},
+      {"seq": 7, "code": "P512015", "barcode": "8809980471747", "name": "실리콘 보울", "model": "[SBU-SG18]", "spec": "3단, 세이지, (186x127x159mm)", "stock": 600, "m9": 41, "m10": 26, "m11": 54, "note": ""},
+      {"seq": 8, "code": "P512016", "barcode": "8809980471686", "name": "실리콘 서브 보울", "model": "[S01-MI18]", "spec": "1단, 밀크, (117x105x50mm)", "stock": 893, "m9": 10, "m10": 8, "m11": 19, "note": ""},
+      {"seq": 9, "code": "P512017", "barcode": "8809980471693", "name": "실리콘 서브 보울", "model": "[S01-AM18]", "spec": "1단, 아몬드, (117x105x50mm)", "stock": 520, "m9": 12, "m10": 5, "m11": 7, "note": ""},
+      {"seq": 10, "code": "P512018", "barcode": "8809980471709", "name": "실리콘 서브 보울", "model": "[S01-LV18]", "spec": "1단, 라벤더, (117x105x50mm)", "stock": 583, "m9": 11, "m10": 6, "m11": 3, "note": ""},
+      {"seq": 11, "code": "P512019", "barcode": "8809980471716", "name": "실리콘 서브 보울", "model": "[S01-LB18]", "spec": "1단, 레몬버터, (117x105x50mm)", "stock": 902, "m9": 9, "m10": 5, "m11": 11, "note": ""},
+      {"seq": 12, "code": "P512020", "barcode": "8809980471723", "name": "실리콘 서브 보울", "model": "[S01-SG18]", "spec": "1단, 세이지, (117x105x50mm)", "stock": 580, "m9": 9, "m10": 2, "m11": 9, "note": ""},
+      {"seq": 13, "code": "P512026", "barcode": "8809810147217", "name": "실리콘 컵", "model": "[POU-MI80]", "spec": "밀크, (80x70x20mm), 63g", "stock": 1107, "m9": 23, "m10": 223, "m11": 199, "note": ""},
+      {"seq": 14, "code": "P512027", "barcode": "8809810147224", "name": "실리콘 컵", "model": "[POU-RO80]", "spec": "로지, (80x70x20mm), 63g", "stock": 1877, "m9": 76, "m10": 162, "m11": 107, "note": ""},
+      {"seq": 15, "code": "P512028", "barcode": "8809810147231", "name": "실리콘 컵", "model": "[POU-LV80]", "spec": "라벤더, (80x70x20mm), 63g", "stock": 1155, "m9": 59, "m10": 185, "m11": 128, "note": ""},
+      {"seq": 16, "code": "P512029", "barcode": "8809980471150", "name": "실리콘 컵", "model": "[POU-RE80]", "spec": "레드, (80x70x20mm), 63g", "stock": 325, "m9": 0, "m10": 0, "m11": 0, "note": ""},
+      {"seq": 17, "code": "P512030", "barcode": "8809980471754", "name": "실리콘 컵", "model": "[POU-LB80]", "spec": "레몬버터, (80x70x20mm), 63g", "stock": 1387, "m9": 25, "m10": 81, "m11": 76, "note": ""},
+      {"seq": 18, "code": "P512031", "barcode": "8809980471761", "name": "실리콘 컵", "model": "[POU-SG80]", "spec": "세이지, (80x70x20mm), 63g", "stock": 2329, "m9": 60, "m10": 93, "m11": 44, "note": ""},
+      {"seq": 19, "code": "P512032", "barcode": "8809810147248", "name": "실리콘 식기매트", "model": "[DMU-MI44]", "spec": "밀크, (438x240x2mm), 229g", "stock": 0, "m9": 59, "m10": 19, "m11": 21, "note": ""},
+      {"seq": 20, "code": "P512033", "barcode": "8809810147255", "name": "실리콘 식기매트", "model": "[DMU-AM44]", "spec": "아몬드, (438x240x2mm), 229g", "stock": 197, "m9": 9, "m10": 14, "m11": 19, "note": ""},
+      {"seq": 21, "code": "P512034", "barcode": "8809810147262", "name": "실리콘 식기매트", "model": "[DMU-LV44]", "spec": "라벤더, (438x240x2mm), 229g", "stock": 490, "m9": 9, "m10": 10, "m11": 9, "note": ""},
+      {"seq": 22, "code": "P512035", "barcode": "8809980471778", "name": "실리콘 식기매트", "model": "[DMU-LB44]", "spec": "레몬버터, (438x240x2mm), 229g", "stock": 361, "m9": 20, "m10": 9, "m11": 27, "note": ""},
+      {"seq": 23, "code": "P512036", "barcode": "8809980471785", "name": "실리콘 식기매트", "model": "[DMU-SG44]", "spec": "세이지, (438x240x2mm), 229g", "stock": 473, "m9": 9, "m10": 6, "m11": 13, "note": ""},
+      {"seq": 24, "code": "P512051", "barcode": "8809810145640", "name": "배변매트", "model": "[MMU-RB11]", "spec": "로즈베이지, 실리콘, 중형, (60x50x1.1), 750g", "stock": 437, "m9": 16, "m10": 8, "m11": 20, "note": ""},
+      {"seq": 25, "code": "P512052", "barcode": "8809810146395", "name": "배변매트", "model": "[MLU-RB82]", "spec": "로즈베이지, 실리콘, 대형, (82x65x1.1), 1,300g", "stock": 481, "m9": 19, "m10": 6, "m11": 30, "note": "이카운트와 상이"},
+      {"seq": 26, "code": "P512066", "barcode": "8809980476421", "name": "펫 쉴드 카시트", "model": "[SCS-CH44]", "spec": "차콜, (44x53x47), 4.5kg", "stock": 142, "m9": 0, "m10": 0, "m11": 0, "note": ""},
+      {"seq": 27, "code": "P512067", "barcode": "8809980476438", "name": "펫 쉴드 카시트", "model": "[SCS-IV44]", "spec": "아이보리, (44x53x47), 4.5kg", "stock": 192, "m9": 0, "m10": 0, "m11": 0, "note": ""},
+      {"seq": 28, "code": "P513055", "barcode": "8809980476407", "name": "펫 빈백 소파", "model": "[PBS-BG76]", "spec": "베이지, (76x56x32), 3.5kg", "stock": 211, "m9": 9, "m10": 16, "m11": 15, "note": ""},
+      {"seq": 29, "code": "P513056", "barcode": "8809980476414", "name": "펫 빈백 소파", "model": "[PBS-DG76]", "spec": "다크그린, (76x56x32), 3.5kg", "stock": 106, "m9": 2, "m10": 2, "m11": 7, "note": ""},
+      {"seq": 30, "code": "P514020", "barcode": "8809980476322", "name": "펫 메쉬 안전문", "model": "[MSU-WH86]", "spec": "화이트, (86x156)", "stock": 268, "m9": 78, "m10": 53, "m11": 18, "note": ""}
+    ]
   }
 ]
   </script>
 
   <script>
     // =========================================================================
-    // 1. STORAGE CONSTANTS & APPLICATION STATE
+    // 0. GLOBAL ERROR HANDLER & SANDBOX-SAFE STORAGE
     // =========================================================================
-    const STORAGE_KEY_SNAPSHOTS = 'pupping_china_order_snapshots_v1';
-    const STORAGE_KEY_ACTIVE_ID = 'pupping_china_order_active_id_v1';
+    function showErrorBanner(msg) {
+      const banner = document.getElementById('err-banner');
+      const text = document.getElementById('err-banner-msg');
+      if (banner && text) {
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+      }
+    }
 
-    const state = {
+    window.onerror = function (message, source, lineno) {
+      showErrorBanner(`화면 실행 중 오류가 감지되었습니다: ${message} (Line ${lineno})`);
+      return false;
+    };
+
+    window.addEventListener('unhandledrejection', function (event) {
+      const reason = event.reason && event.reason.message ? event.reason.message : String(event.reason);
+      showErrorBanner(`비동기 처리 오류: ${reason}`);
+    });
+
+    const safeStorage = (() => {
+      const memoryMap = new Map();
+      let storageAvailable = false;
+      try {
+        const testKey = '__pupping_storage_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+
+      return {
+        getItem(key) {
+          if (storageAvailable) {
+            try {
+              return window.localStorage.getItem(key);
+            } catch (e) {
+              return memoryMap.has(key) ? memoryMap.get(key) : null;
+            }
+          }
+          return memoryMap.has(key) ? memoryMap.get(key) : null;
+        },
+        setItem(key, value) {
+          memoryMap.set(key, String(value));
+          if (storageAvailable) {
+            try {
+              window.localStorage.setItem(key, String(value));
+            } catch (e) {
+              // Fallback silently to in-memory map
+            }
+          }
+        },
+        removeItem(key) {
+          memoryMap.delete(key);
+          if (storageAvailable) {
+            try {
+              window.localStorage.removeItem(key);
+            } catch (e) {
+              // Ignore
+            }
+          }
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const KEY_SNAPSHOTS = 'pupping_order_snapshots_v2';
+    const KEY_ACTIVE_ID = 'pupping_order_active_id_v2';
+    const KEY_GH_CONFIG = 'pupping_order_gh_config_v2';
+
+    const appState = {
       snapshots: [],
-      activeSnapshotId: 'snap_2026_12_14_base',
+      activeSnapId: 'snap_2026_12_14',
       items: [],
-      monthKeys: ['9월', '10월', '11월'],
-      outboundMap: {},
-      excludedOutboundCount: 0,
-      invFileName: '중국발주 재고표.xlsx (2026-12-14 정리본)',
-      outFileName: '9월.xlsx, 10월.xlsx, 11월.xlsx',
-      params: {
-        commonLeadTime: 45,
-        refDays: 90
-      },
+      invFileName: '중국발주 재고표.xlsx (2026-12-14)',
+      salesFileName: '9월.xlsx, 10월.xlsx, 11월.xlsx',
+      monthLabels: ['9월', '10월', '11월'],
+      excludedCount: 0,
+      leadTime: 45,
+      baseDays: 90,
       customLeadTimes: {},
       filters: {
         status: 'ALL',
@@ -717,538 +694,579 @@
         search: '',
         sort: 'seq_asc'
       },
+      gh: {
+        repoInput: '',
+        owner: '',
+        repo: '',
+        branch: '',
+        token: ''
+      },
+      isPushing: false,
       charts: {
         category: null,
-        trend: null
-      },
-      pendingConflictPayload: null
+        monthly: null
+      }
     };
 
     // =========================================================================
-    // 2. HELPER UTILITIES
+    // 2. UTILITY HELPERS
     // =========================================================================
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const styles = {
-        success: 'bg-white text-slate-900 border-emerald-200 shadow-lg ring-1 ring-emerald-500/20',
-        error: 'bg-white text-slate-900 border-rose-200 shadow-lg ring-1 ring-rose-500/20',
-        info: 'bg-white text-slate-900 border-indigo-200 shadow-lg ring-1 ring-indigo-500/20'
-      };
-      const iconColors = {
-        success: 'text-emerald-600',
-        error: 'text-rose-600',
-        info: 'text-indigo-600'
-      };
-      const icons = {
-        success: 'check-circle-2',
-        error: 'alert-circle',
-        info: 'info'
-      };
-
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 ${iconColors[type] || 'text-indigo-600'}"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      if (window.lucide) lucide.createIcons({ nodes: [toast] });
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3800);
-    }
-
-    function parseNumber(val) {
-      if (val === null || val === undefined || val === '') return 0;
-      if (typeof val === 'number') return isNaN(val) ? 0 : val;
-      const cleaned = String(val).replace(/,/g, '').trim();
-      const num = parseFloat(cleaned);
-      return isNaN(num) ? 0 : num;
-    }
-
-    function formatNumber(num, decimals = 0) {
-      if (num === null || num === undefined || !isFinite(num)) return '-';
-      return num.toLocaleString('ko-KR', {
+    function fmtNum(val, decimals = 0) {
+      if (val === null || val === undefined || !isFinite(val)) return '-';
+      return Number(val).toLocaleString('ko-KR', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
     }
 
-    function ceilingToUnit(value, unit) {
-      if (value <= 0) return 0;
-      if (unit <= 1) return Math.ceil(value);
-      return Math.ceil(value / unit) * unit;
+    function parseNum(val) {
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      if (val === null || val === undefined) return 0;
+      const cleaned = String(val).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
     }
 
-    function normalizeHeader(h) {
-      return String(h || '').replace(/\s+/g, '').replace(/[.\-_]/g, '').toLowerCase();
+    function normHeader(val) {
+      return String(val ?? '').replace(/\s+/g, '').toLowerCase();
     }
 
-    function deepClone(obj) {
-      return JSON.parse(JSON.stringify(obj));
+    let toastTimer = null;
+    function showToast(message, type = 'info') {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      const styles = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      el.className = `fixed bottom-5 right-5 z-50 max-w-md px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold ${styles[type] || styles.info}`;
+      el.textContent = message;
+      el.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 4200);
     }
 
-    function getCurrentTimestampStr() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      return `${y}-${m}-${d} ${hh}:${mm}`;
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     // =========================================================================
-    // 3. SNAPSHOT PERSISTENCE ENGINE (Embedded + localStorage)
+    // 3. SNAPSHOT PERSISTENCE & STANDALONE HTML SERIALIZATION
     // =========================================================================
-    function getEmbeddedSnapshots() {
+    function loadEmbeddedSnapshots() {
       try {
-        const el = document.getElementById('embedded-snapshots-data');
-        if (!el) return [];
-        const parsed = JSON.parse(el.textContent.trim());
+        const scriptEl = document.getElementById('embedded-snapshots');
+        if (!scriptEl) return [];
+        const parsed = JSON.parse(scriptEl.textContent || '[]');
         return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
-        console.error('Embedded snapshots parse error:', e);
+        console.warn('Embedded snapshots parse error:', e);
         return [];
       }
     }
 
-    function initSnapshotStore() {
-      const embedded = getEmbeddedSnapshots();
+    function initSnapshots() {
+      const embedded = loadEmbeddedSnapshots();
       let stored = [];
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_SNAPSHOTS);
+        const raw = safeStorage.getItem(KEY_SNAPSHOTS);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) stored = parsed;
         }
       } catch (e) {
-        console.warn('localStorage read failed:', e);
+        stored = [];
       }
 
-      // Merge embedded snapshots with localStorage snapshots (localStorage wins on same id)
       const mergedMap = new Map();
-      embedded.forEach(s => mergedMap.set(s.id, s));
-      stored.forEach(s => mergedMap.set(s.id, s));
+      embedded.forEach(s => { if (s && s.id) mergedMap.set(s.id, s); });
+      stored.forEach(s => { if (s && s.id) mergedMap.set(s.id, s); });
 
-      state.snapshots = Array.from(mergedMap.values());
-      persistSnapshotsToStorage();
+      appState.snapshots = Array.from(mergedMap.values()).sort((a, b) =>
+        String(b.date || '').localeCompare(String(a.date || ''))
+      );
 
-      // Determine active snapshot
-      let savedActiveId = '';
-      try {
-        savedActiveId = localStorage.getItem(STORAGE_KEY_ACTIVE_ID) || '';
-      } catch (e) {}
-
-      const foundActive = state.snapshots.find(s => s.id === savedActiveId)
-        || state.snapshots.find(s => s.id === 'snap_2026_12_14_base')
-        || state.snapshots[0];
-
-      if (foundActive) {
-        applySnapshotToState(foundActive.id, false);
+      const savedActive = safeStorage.getItem(KEY_ACTIVE_ID);
+      if (savedActive && mergedMap.has(savedActive)) {
+        appState.activeSnapId = savedActive;
+      } else if (appState.snapshots.length > 0) {
+        appState.activeSnapId = appState.snapshots[0].id;
       }
+
+      renderSnapshotDropdown();
+      loadSnapshotIntoState(appState.activeSnapId);
     }
 
-    function persistSnapshotsToStorage() {
+    function persistSnapshots() {
       try {
-        localStorage.setItem(STORAGE_KEY_SNAPSHOTS, JSON.stringify(state.snapshots));
-        localStorage.setItem(STORAGE_KEY_ACTIVE_ID, state.activeSnapshotId);
+        safeStorage.setItem(KEY_SNAPSHOTS, JSON.stringify(appState.snapshots));
+        safeStorage.setItem(KEY_ACTIVE_ID, appState.activeSnapId);
       } catch (e) {
-        console.warn('localStorage write failed:', e);
+        console.warn('Snapshot save warning:', e);
       }
-    }
-
-    function sortSnapshotsDesc(list) {
-      return [...list].sort((a, b) => {
-        if (b.refDate !== a.refDate) return b.refDate.localeCompare(a.refDate);
-        return (b.version || 1) - (a.version || 1);
-      });
+      renderSnapshotDropdown();
     }
 
     function renderSnapshotDropdown() {
-      const selector = document.getElementById('snapshot-selector');
-      const sorted = sortSnapshotsDesc(state.snapshots);
-
-      selector.innerHTML = sorted.map(s => {
-        const vTag = (s.version && s.version > 1) ? ` v${s.version}` : '';
-        const label = `${s.refDate}${vTag} (${s.memo || '저장본'})`;
-        return `<option value="${s.id}" ${s.id === state.activeSnapshotId ? 'selected' : ''}>${label}</option>`;
+      const select = document.getElementById('snapshot-select');
+      if (!select) return;
+      select.innerHTML = appState.snapshots.map(s => {
+        const selected = s.id === appState.activeSnapId ? 'selected' : '';
+        return `<option value="${escapeHtml(s.id)}" ${selected}>${escapeHtml(s.label || s.date)}</option>`;
       }).join('');
     }
 
-    function syncSimulatorInputsFromParams() {
-      const { commonLeadTime, refDays } = state.params;
-
-      document.getElementById('param-leadtime').value = commonLeadTime;
-
-      const refSelect = document.getElementById('param-ref-days');
-      const customWrap = document.getElementById('custom-ref-days-wrap');
-      const customInput = document.getElementById('param-ref-days-custom');
-
-      if ([90, 91, 92].includes(refDays)) {
-        refSelect.value = String(refDays);
-        customWrap.classList.add('hidden');
-        customWrap.classList.remove('flex');
-      } else {
-        refSelect.value = 'custom';
-        customInput.value = refDays;
-        customWrap.classList.remove('hidden');
-        customWrap.classList.add('flex');
-      }
-
-      document.querySelectorAll('.preset-btn[data-target="param-leadtime"]').forEach(btn => {
-        if (Number(btn.dataset.val) === commonLeadTime) {
-          btn.className = 'preset-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer';
-        } else {
-          btn.className = 'preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer';
-        }
-      });
-    }
-
-    function applySnapshotToState(snapshotId, notify = true) {
-      const snap = state.snapshots.find(s => s.id === snapshotId);
+    function loadSnapshotIntoState(snapId) {
+      const snap = appState.snapshots.find(s => s.id === snapId) || appState.snapshots[0];
       if (!snap) return;
 
-      state.activeSnapshotId = snap.id;
-      state.items = deepClone(snap.items || []);
-      state.monthKeys = deepClone(snap.monthKeys || ['9월', '10월', '11월']);
-      state.outboundMap = deepClone(snap.outboundMap || {});
-      state.excludedOutboundCount = snap.excludedOutboundCount || 0;
-      state.invFileName = snap.invFileName || '중국발주 재고표.xlsx';
-      state.outFileName = snap.outFileName || '9월.xlsx, 10월.xlsx, 11월.xlsx';
-      state.params = {
-        commonLeadTime: snap.params?.commonLeadTime ?? 45,
-        refDays: snap.params?.refDays ?? 90
-      };
-      state.customLeadTimes = deepClone(snap.customLeadTimes || {});
+      appState.activeSnapId = snap.id;
+      safeStorage.setItem(KEY_ACTIVE_ID, snap.id);
 
-      // Sync UI controls
-      const vTag = (snap.version && snap.version > 1) ? ` v${snap.version}` : '';
-      document.getElementById('data-source-badge').innerHTML =
-        `<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>${snap.refDate}${vTag} · ${snap.memo || '저장본'}`;
+      appState.items = JSON.parse(JSON.stringify(snap.items || []));
+      appState.invFileName = snap.invFileName || '중국발주 재고표.xlsx';
+      appState.salesFileName = snap.salesFileName || '9월.xlsx, 10월.xlsx, 11월.xlsx';
+      appState.monthLabels = Array.isArray(snap.monthLabels) && snap.monthLabels.length === 3
+        ? [...snap.monthLabels]
+        : ['9월', '10월', '11월'];
+      appState.excludedCount = Number(snap.excludedCount) || 0;
+      appState.leadTime = Number(snap.leadTime) || 45;
+      appState.baseDays = Number(snap.baseDays) || 90;
+      appState.customLeadTimes = Object.assign({}, snap.customLeadTimes || {});
 
-      document.getElementById('save-date-input').value = snap.refDate;
+      document.getElementById('snap-date').value = snap.date || '2026-12-14';
+      document.getElementById('input-leadtime').value = appState.leadTime;
+      document.getElementById('select-base-days').value = String(appState.baseDays);
+      updateLeadTimePresetButtons(appState.leadTime);
 
-      document.getElementById('status-inventory-file').innerHTML =
-        `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>적용 파일: <strong class="text-slate-900">${state.invFileName}</strong></span>`;
-      document.getElementById('status-outbound-file').innerHTML =
-        `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate" title="${state.outFileName}">적용 파일: <strong class="text-slate-900">${state.outFileName}</strong></span>`;
+      document.getElementById('active-snap-badge').innerHTML =
+        `<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>${escapeHtml(snap.label || snap.date)}`;
 
-      persistSnapshotsToStorage();
+      document.getElementById('inv-file-status').innerHTML =
+        `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate">적용 파일: <strong class="text-slate-900">${escapeHtml(appState.invFileName)}</strong></span>`;
+
+      document.getElementById('sales-file-status').innerHTML =
+        `<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate">적용 파일: <strong class="text-slate-900">${escapeHtml(appState.salesFileName)}</strong></span>`;
+
       renderSnapshotDropdown();
-      syncSimulatorInputsFromParams();
       updateCategoryDropdown();
       recalculateAndRender();
-
-      if (notify) {
-        showToast(`[${snap.refDate}${vTag}] ${snap.memo} 스냅샷을 불러왔습니다.`, 'info');
-      }
     }
 
-    function buildCurrentSnapshotObject(refDate, memo, version = 1, idOverride = null) {
-      return {
-        id: idOverride || `snap_${refDate.replace(/-/g, '_')}_v${version}_${Date.now().toString(36)}`,
-        refDate,
-        version,
-        memo: (memo && memo.trim()) ? memo.trim() : `${refDate} 발주 정리본`,
-        savedAt: getCurrentTimestampStr(),
-        isBuiltIn: false,
-        invFileName: state.invFileName,
-        outFileName: state.outFileName,
-        monthKeys: deepClone(state.monthKeys),
-        excludedOutboundCount: state.excludedOutboundCount,
-        params: deepClone(state.params),
-        customLeadTimes: deepClone(state.customLeadTimes),
-        items: deepClone(state.items)
+    async function saveCurrentSnapshot() {
+      const dateStr = document.getElementById('snap-date').value || new Date().toISOString().slice(0, 10);
+      const existing = appState.snapshots.find(s => s.date === dateStr);
+
+      let targetId = `snap_${dateStr.replace(/-/g, '_')}`;
+      let label = dateStr === '2026-12-14'
+        ? '2026-12-14 · 12/14 정리 완료본'
+        : `${dateStr} · 발주 산출 저장본`;
+
+      if (existing) {
+        targetId = existing.id;
+        label = existing.label || label;
+      }
+
+      const newSnap = {
+        id: targetId,
+        date: dateStr,
+        label,
+        invFileName: appState.invFileName,
+        salesFileName: appState.salesFileName,
+        monthLabels: [...appState.monthLabels],
+        excludedCount: appState.excludedCount,
+        leadTime: appState.leadTime,
+        baseDays: appState.baseDays,
+        customLeadTimes: Object.assign({}, appState.customLeadTimes),
+        items: JSON.parse(JSON.stringify(appState.items))
       };
-    }
 
-    function triggerSaveSnapshot() {
-      const refDate = document.getElementById('save-date-input').value;
-      if (!refDate) {
-        showToast('기준 날짜를 선택해 주세요.', 'error');
-        return;
+      const idx = appState.snapshots.findIndex(s => s.id === targetId);
+      if (idx !== -1) {
+        appState.snapshots[idx] = newSnap;
+      } else {
+        appState.snapshots.unshift(newSnap);
       }
 
-      const existingSameActive = state.snapshots.find(s => s.id === state.activeSnapshotId && s.refDate === refDate);
-      const memo = existingSameActive ? existingSameActive.memo : `${refDate} 발주 정리본`;
+      appState.snapshots.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      appState.activeSnapId = targetId;
+      persistSnapshots();
 
-      const sameDateSnaps = state.snapshots.filter(s => s.refDate === refDate);
-      if (sameDateSnaps.length > 0) {
-        state.pendingConflictPayload = { refDate, memo, sameDateSnaps };
-        document.getElementById('conflict-modal-desc').textContent =
-          `[${refDate}] 날짜로 이미 ${sameDateSnaps.length}건의 저장 이력이 있습니다. 기존 내역을 덮어쓰거나 새 버전(v${sameDateSnaps.length + 1})으로 추가할 수 있습니다.`;
-        const modal = document.getElementById('modal-save-conflict');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        return;
+      document.getElementById('active-snap-badge').innerHTML =
+        `<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>${escapeHtml(label)}`;
+
+      showToast(`[${dateStr}] 기준 발주 내역이 저장되었습니다.`, 'success');
+
+      if (isGitHubReady()) {
+        await pushToGitHub(`chore: update PUPPING snapshot (${dateStr})`);
+      }
+    }
+
+    // Build clean standalone HTML without transient DOM or PAT tokens
+    function buildStandaloneHtml() {
+      const docClone = document.documentElement.cloneNode(true);
+
+      // 1. Serialize snapshots safely (escape </ to prevent premature </script> closing)
+      const jsonScript = docClone.querySelector('#embedded-snapshots');
+      if (jsonScript) {
+        const safeJson = JSON.stringify(appState.snapshots, null, 2).replace(/<\//g, '<\\/');
+        jsonScript.textContent = '\n' + safeJson + '\n  ';
       }
 
-      const newSnap = buildCurrentSnapshotObject(refDate, memo, 1);
-      state.snapshots.push(newSnap);
-      applySnapshotToState(newSnap.id, false);
-      showToast(`[${refDate}] 기준 발주 내역이 영구 저장되었습니다.`, 'success');
-    }
+      // 2. Clear transient rendered containers so re-init renders cleanly
+      const tbody = docClone.querySelector('#tbody-items');
+      if (tbody) tbody.innerHTML = '';
+      const tfoot = docClone.querySelector('#tfoot-items');
+      if (tfoot) tfoot.innerHTML = '';
+      const prio = docClone.querySelector('#priority-list');
+      if (prio) prio.innerHTML = '';
 
-    function resolveConflictOverwrite() {
-      if (!state.pendingConflictPayload) return;
-      const { refDate, memo, sameDateSnaps } = state.pendingConflictPayload;
-      const target = sameDateSnaps.find(s => s.id === state.activeSnapshotId)
-        || sortSnapshotsDesc(sameDateSnaps)[0];
+      // 3. Reset transient modals, banners, and toasts to hidden
+      const errBanner = docClone.querySelector('#err-banner');
+      if (errBanner) errBanner.classList.add('hidden');
+      const toast = docClone.querySelector('#toast');
+      if (toast) {
+        toast.classList.add('hidden');
+        toast.textContent = '';
+      }
+      const ghModal = docClone.querySelector('#gh-modal');
+      if (ghModal) {
+        ghModal.classList.add('hidden');
+        ghModal.classList.remove('flex');
+      }
 
-      const updated = buildCurrentSnapshotObject(refDate, target.memo || memo, target.version || 1, target.id);
-      const idx = state.snapshots.findIndex(s => s.id === target.id);
-      if (idx !== -1) state.snapshots[idx] = updated;
-
-      closeConflictModal();
-      applySnapshotToState(updated.id, false);
-      showToast(`[${refDate}] 기존 스냅샷을 최신 내역으로 덮어썼습니다.`, 'success');
-    }
-
-    function resolveConflictNewVersion() {
-      if (!state.pendingConflictPayload) return;
-      const { refDate, sameDateSnaps } = state.pendingConflictPayload;
-      const maxVer = sameDateSnaps.reduce((m, s) => Math.max(m, s.version || 1), 1);
-      const nextVer = maxVer + 1;
-
-      const newSnap = buildCurrentSnapshotObject(refDate, `${refDate} 발주 정리본 (v${nextVer})`, nextVer);
-      state.snapshots.push(newSnap);
-
-      closeConflictModal();
-      applySnapshotToState(newSnap.id, false);
-      showToast(`[${refDate} v${nextVer}] 새 버전으로 추가 저장되었습니다.`, 'success');
-    }
-
-    function closeConflictModal() {
-      state.pendingConflictPayload = null;
-      const modal = document.getElementById('modal-save-conflict');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // =========================================================================
-    // 4. HISTORY MANAGEMENT MODAL, JSON BACKUP & DEPLOYABLE HTML EXPORT
-    // =========================================================================
-    function computeSnapshotMetrics(snap) {
-      const items = snap.items || [];
-      const outMap = snap.outboundMap || {};
-      const mKeys = snap.monthKeys || ['9월', '10월', '11월'];
-      const p = snap.params || { commonLeadTime: 45, refDays: 90 };
-      const customLT = snap.customLeadTimes || {};
-
-      let totalStock = 0;
-      let totalOrder = 0;
-
-      items.forEach(item => {
-        totalStock += Number(item.stock) || 0;
-        const entry = outMap[item.code] || {};
-        const totalOut = mKeys.reduce((s, k) => s + (Number(entry[k]) || 0), 0);
-        const dailyOut = (p.refDays || 90) > 0 ? totalOut / (p.refDays || 90) : 0;
-        const lt = customLT[item.code] !== undefined ? customLT[item.code] : (p.commonLeadTime ?? 45);
-        const targetStock = Math.round(dailyOut * lt);
-        const needed = Math.max(0, targetStock - (Number(item.stock) || 0));
-        totalOrder += needed;
+      // 4. Strip Chart.js inline sizing attributes from <canvas> elements
+      docClone.querySelectorAll('canvas').forEach(cv => {
+        cv.removeAttribute('style');
+        cv.removeAttribute('width');
+        cv.removeAttribute('height');
       });
 
-      return { totalStock, totalOrder };
+      // 5. Never embed GitHub PAT tokens into exported/deployed HTML
+      const tokenInput = docClone.querySelector('#gh-token-input');
+      if (tokenInput) {
+        tokenInput.value = '';
+        tokenInput.removeAttribute('value');
+      }
+
+      return '<!DOCTYPE html>\n' + docClone.outerHTML;
     }
 
-    function renderHistoryModalTable() {
-      const tbody = document.getElementById('history-table-body');
-      const sorted = sortSnapshotsDesc(state.snapshots);
-
-      tbody.innerHTML = sorted.map(snap => {
-        const isCurrent = snap.id === state.activeSnapshotId;
-        const vTag = (snap.version && snap.version > 1) ? ` v${snap.version}` : '';
-        const { totalStock, totalOrder } = computeSnapshotMetrics(snap);
-
-        return `
-          <tr class="${isCurrent ? 'bg-indigo-50/50' : 'hover:bg-slate-50'} transition-colors">
-            <td class="py-3 px-3.5 font-bold text-slate-900">
-              <div class="flex items-center gap-2">
-                <span>${snap.refDate}${vTag}</span>
-                ${isCurrent ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">현재 선택</span>' : ''}
-                ${snap.isBuiltIn ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">기본 내장</span>' : ''}
-              </div>
-            </td>
-            <td class="py-3 px-3.5 font-medium text-slate-800">${snap.memo || '-'}</td>
-            <td class="py-3 px-3.5 text-right font-semibold text-slate-700">${formatNumber(totalStock)}개</td>
-            <td class="py-3 px-3.5 text-right font-bold text-indigo-600">${formatNumber(totalOrder)}개</td>
-            <td class="py-3 px-3.5 text-slate-500">${snap.savedAt || '-'}</td>
-            <td class="py-3 px-3.5 text-right">
-              <div class="inline-flex items-center gap-1.5">
-                <button type="button" data-load-id="${snap.id}" class="btn-hist-load px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer">
-                  불러오기
-                </button>
-                ${snap.id !== 'snap_2026_12_14_base' ? `
-                  <button type="button" data-del-id="${snap.id}" class="btn-hist-del px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
-                    삭제
-                  </button>
-                ` : ''}
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function openHistoryModal() {
-      renderHistoryModalTable();
-      const modal = document.getElementById('modal-history');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeHistoryModal() {
-      const modal = document.getElementById('modal-history');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function exportSnapshotsJson() {
-      const payload = {
-        exportedAt: getCurrentTimestampStr(),
-        app: 'PUPPING_CHINA_ORDER_DASHBOARD',
-        snapshots: state.snapshots
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `중국발주_대시보드_백업_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('전체 날짜별 스냅샷 백업 JSON 파일이 저장되었습니다.', 'success');
-    }
-
-    function importSnapshotsJson(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const list = Array.isArray(parsed) ? parsed : parsed.snapshots;
-          if (!Array.isArray(list) || list.length === 0) {
-            throw new Error('유효한 스냅샷 데이터가 포함된 JSON 파일이 아닙니다.');
-          }
-
-          const map = new Map();
-          state.snapshots.forEach(s => map.set(s.id, s));
-          list.forEach(s => {
-            if (s && s.id && s.refDate && Array.isArray(s.items)) {
-              map.set(s.id, s);
-            }
-          });
-
-          state.snapshots = Array.from(map.values());
-          persistSnapshotsToStorage();
-          renderSnapshotDropdown();
-          renderHistoryModalTable();
-          showToast(`JSON 백업 복원 완료: 총 ${state.snapshots.length}건의 이력이 병합되었습니다.`, 'success');
-        } catch (err) {
-          showToast(`JSON 복원 오류: ${err.message}`, 'error');
-        }
-      };
-      reader.readAsText(file, 'utf-8');
-    }
-
-    // Export standalone deployable index.html with all current snapshots embedded
-    function exportDeployableIndexHtml() {
+    function exportStandaloneHtml() {
       try {
-        // Clone current document DOM cleanly
-        const docClone = document.documentElement.cloneNode(true);
-
-        // Update embedded JSON block inside cloned DOM
-        const embeddedScript = docClone.querySelector('#embedded-snapshots-data');
-        if (embeddedScript) {
-          embeddedScript.textContent = '\n' + JSON.stringify(state.snapshots, null, 2) + '\n  ';
-        }
-
-        // Clean dynamic runtime artifacts in cloned DOM so it boots cleanly on any PC
-        const toastEl = docClone.querySelector('#toast-container');
-        if (toastEl) toastEl.innerHTML = '';
-
-        const conflictModal = docClone.querySelector('#modal-save-conflict');
-        if (conflictModal) {
-          conflictModal.classList.add('hidden');
-          conflictModal.classList.remove('flex');
-        }
-        const historyModal = docClone.querySelector('#modal-history');
-        if (historyModal) {
-          historyModal.classList.add('hidden');
-          historyModal.classList.remove('flex');
-        }
-
-        const htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
-        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const htmlStr = buildStandaloneHtml();
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         a.download = 'index.html';
         a.click();
         URL.revokeObjectURL(url);
-
-        showToast(`배포용 index.html 생성 완료! (저장된 ${state.snapshots.length}개 날짜 스냅샷 모두 내장됨)`, 'success');
+        showToast(`수동 배포용 index.html 저장 완료 (${appState.snapshots.length}개 이력 내장)`, 'success');
       } catch (err) {
-        console.error(err);
-        showToast('배포용 HTML 생성 중 오류가 발생했습니다.', 'error');
+        showErrorBanner(`HTML 파일 저장 중 오류: ${err.message}`);
+      }
+    }
+
+    async function copyStandaloneHtmlToClipboard() {
+      try {
+        const htmlStr = buildStandaloneHtml();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(htmlStr);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = htmlStr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('전체 index.html 코드가 클립보드에 복사되었습니다. GitHub에 바로 붙여넣으세요!', 'success');
+      } catch (err) {
+        showErrorBanner(`클립보드 복사 오류: ${err.message}`);
       }
     }
 
     // =========================================================================
-    // 5. EXCEL FILE PARSING (STEP 1 & STEP 2)
+    // 4. GITHUB REST API AUTO-DEPLOY (CORS-SAFE, AUTO-DETECT, CLEAR DIAGNOSTICS)
     // =========================================================================
-    function readWorkbookFromFile(file) {
+    function parseRepoSlug(inputStr) {
+      const trimmed = String(inputStr || '').trim();
+      if (!trimmed) return { owner: '', repo: '' };
+
+      // Full URL support: https://github.com/owner/repo(.git)
+      const urlMatch = trimmed.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+      if (urlMatch) {
+        return {
+          owner: urlMatch[1],
+          repo: urlMatch[2].replace(/\.git$/i, '')
+        };
+      }
+
+      // owner/repo format
+      const parts = trimmed.replace(/^\/+|\/+$/g, '').split('/');
+      if (parts.length >= 2) {
+        return {
+          owner: parts[0],
+          repo: parts[1].replace(/\.git$/i, '')
+        };
+      }
+
+      return { owner: '', repo: '' };
+    }
+
+    function detectGitHubFromHost() {
+      const host = window.location.hostname || '';
+      const segments = (window.location.pathname || '').split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace(/\.github\.io$/i, '');
+        const repo = segments.length > 0 ? segments[0] : `${owner}.github.io`;
+        return { owner, repo, repoInput: `${owner}/${repo}` };
+      }
+      return { owner: '', repo: '', repoInput: '' };
+    }
+
+    function initGitHubSettings() {
+      const detected = detectGitHubFromHost();
+      let saved = {};
+      try {
+        const raw = safeStorage.getItem(KEY_GH_CONFIG);
+        if (raw) saved = JSON.parse(raw) || {};
+      } catch (e) {
+        saved = {};
+      }
+
+      const repoInput = saved.repoInput || detected.repoInput || '';
+      const parsed = parseRepoSlug(repoInput);
+
+      appState.gh = {
+        repoInput,
+        owner: saved.owner || parsed.owner || detected.owner || '',
+        repo: saved.repo || parsed.repo || detected.repo || '',
+        branch: saved.branch || '',
+        token: saved.token || ''
+      };
+
+      updateGitHubIndicator();
+    }
+
+    function persistGitHubSettings() {
+      safeStorage.setItem(KEY_GH_CONFIG, JSON.stringify(appState.gh));
+      updateGitHubIndicator();
+    }
+
+    function isGitHubReady() {
+      return Boolean(appState.gh.owner && appState.gh.repo && appState.gh.token);
+    }
+
+    function updateGitHubIndicator() {
+      const dot = document.getElementById('gh-conn-dot');
+      const pill = document.getElementById('save-mode-pill');
+      if (isGitHubReady()) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (pill) {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          pill.textContent = `GitHub(${appState.gh.owner}/${appState.gh.repo}) 자동배포 연결됨`;
+        }
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (pill) {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+          pill.textContent = '로컬 보관 모드';
+        }
+      }
+    }
+
+    function showGhDiag(msg, ok) {
+      const box = document.getElementById('gh-diag-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      box.className = ok
+        ? 'rounded-xl p-3 text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200'
+        : 'rounded-xl p-3 text-xs font-semibold border bg-rose-50 text-rose-800 border-rose-200';
+      box.textContent = msg;
+    }
+
+    function explainGitHubHttpError(status, contextText) {
+      if (status === 401) return `토큰 인증 실패 (401): 입력한 GitHub 토큰이 만료되었거나 올바르지 않습니다.`;
+      if (status === 403) return `권한 부족 (403): 토큰의 Repository permissions → Contents 항목이 'Read and write'로 설정되어 있는지 확인하세요.`;
+      if (status === 404) return `저장소 또는 파일 경로를 찾을 수 없습니다 (404): 저장소 주소(${contextText})와 토큰의 저장소 접근 권한을 확인하세요.`;
+      if (status === 409) return `버전 충돌 (409): 저장소가 방금 다른 곳에서 수정되었습니다. 다시 한 번 저장을 눌러 주세요.`;
+      return `GitHub API 오류 (HTTP ${status}): ${contextText}`;
+    }
+
+    async function testGitHubConnection(repoInputStr, branchInputStr, tokenStr) {
+      const parsed = parseRepoSlug(repoInputStr);
+      if (!parsed.owner || !parsed.repo) {
+        throw new Error('저장소 경로를 "아이디/저장소명" 또는 GitHub URL 형식으로 입력해 주세요.');
+      }
+      const token = String(tokenStr || '').trim();
+      if (!token) {
+        throw new Error('GitHub Personal Access Token을 입력해 주세요.');
+      }
+
+      const repoApiUrl = `https://api.github.com/repos/${encodeURIComponent(parsed.owner)}/${encodeURIComponent(parsed.repo)}?t=${Date.now()}`;
+      const res = await fetch(repoApiUrl, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error(explainGitHubHttpError(res.status, `${parsed.owner}/${parsed.repo}`));
+      }
+
+      const repoData = await res.json();
+      if (repoData.permissions && repoData.permissions.push === false) {
+        throw new Error(explainGitHubHttpError(403, `${parsed.owner}/${parsed.repo}`));
+      }
+
+      const resolvedBranch = String(branchInputStr || '').trim() || repoData.default_branch || 'main';
+      return {
+        repoInput: `${parsed.owner}/${parsed.repo}`,
+        owner: parsed.owner,
+        repo: parsed.repo,
+        branch: resolvedBranch,
+        token
+      };
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    async function pushToGitHub(commitMsg) {
+      if (!isGitHubReady()) return;
+      if (appState.isPushing) {
+        showToast('이미 GitHub 배포가 진행 중입니다.', 'info');
+        return;
+      }
+
+      appState.isPushing = true;
+      showToast('GitHub 저장소로 자동 배포 중...', 'info');
+
+      try {
+        const { owner, repo, branch, token } = appState.gh;
+        const targetBranch = branch || 'main';
+        const contentsBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/index.html`;
+        const authHeaders = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json'
+        };
+
+        // 1. Check existing index.html SHA (404 is normal when creating for the first time)
+        let sha = null;
+        const getRes = await fetch(`${contentsBase}?ref=${encodeURIComponent(targetBranch)}&t=${Date.now()}`, {
+          method: 'GET',
+          headers: authHeaders
+        });
+
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha || null;
+        } else if (getRes.status !== 404) {
+          throw new Error(explainGitHubHttpError(getRes.status, `${owner}/${repo}/index.html`));
+        }
+
+        // 2. Serialize standalone HTML and commit via PUT
+        const htmlContent = buildStandaloneHtml();
+        const bodyPayload = {
+          message: commitMsg || `chore: update PUPPING dashboard (${new Date().toISOString().slice(0, 10)})`,
+          content: utf8ToBase64(htmlContent),
+          branch: targetBranch
+        };
+        if (sha) bodyPayload.sha = sha;
+
+        const putRes = await fetch(contentsBase, {
+          method: 'PUT',
+          headers: {
+            ...authHeaders,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
+        });
+
+        if (!putRes.ok) {
+          throw new Error(explainGitHubHttpError(putRes.status, `${owner}/${repo}/index.html`));
+        }
+
+        showToast('GitHub 자동 배포 완료! 약 30~60초 후 배포 페이지에 반영됩니다.', 'success');
+      } catch (err) {
+        showErrorBanner(`GitHub 자동 배포 실패: ${err.message}`);
+        showToast(`자동 배포 실패: ${err.message}`, 'error');
+      } finally {
+        appState.isPushing = false;
+      }
+    }
+
+    // =========================================================================
+    // 5. EXCEL PARSING (CURRENT INVENTORY & 3-MONTH OUTBOUND)
+    // =========================================================================
+    function readExcelWorkbook(file) {
+      if (!window.XLSX) {
+        throw new Error('엑셀 처리 라이브러리(SheetJS)가 로드되지 않았습니다. 인터넷 연결을 확인해 주세요.');
+      }
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           try {
-            const data = new Uint8Array(e.target.result);
-            const wb = XLSX.read(data, { type: 'array' });
-            resolve(wb);
+            const arr = new Uint8Array(e.target.result);
+            resolve(XLSX.read(arr, { type: 'array' }));
           } catch (err) {
             reject(err);
           }
         };
-        reader.onerror = (err) => reject(err);
+        reader.onerror = () => reject(new Error('파일을 읽는 중 오류가 발생했습니다.'));
         reader.readAsArrayBuffer(file);
       });
     }
 
-    // STEP 1: Current Inventory File
-    async function handleInventoryUpload(file) {
+    async function handleInventoryFile(file) {
       if (!file) return;
       try {
-        const workbook = await readWorkbookFromFile(file);
-        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const wb = await readExcelWorkbook(file);
+        const sheet = wb.Sheets[wb.SheetNames[0]];
         const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
 
-        if (!rows || rows.length < 2) {
-          throw new Error('데이터가 비어 있거나 올바른 엑셀 양식이 아닙니다.');
-        }
-
-        let headerRowIndex = -1;
-        let colMap = {};
+        let headerIdx = -1;
+        const cols = {};
 
         for (let r = 0; r < Math.min(rows.length, 15); r++) {
-          const normalized = rows[r].map(normalizeHeader);
-          const codeIdx = normalized.findIndex(h => h === '품목코드' || h === 'itemcode' || h === 'sku');
-          if (codeIdx !== -1) {
-            headerRowIndex = r;
-            colMap.code = codeIdx;
-            colMap.seq = normalized.findIndex(h => h === '순번' || h === 'no' || h === '번호');
-            colMap.barcode = normalized.findIndex(h => h === '바코드' || h === 'barcode');
-            colMap.name = normalized.findIndex(h => h === '품목명' || h === '상품명' || h === 'itemname');
-            colMap.model = normalized.findIndex(h => h === '모델명' || h === '모델' || h === 'model');
-            colMap.spec = normalized.findIndex(h => h === '규격' || h === '옵션' || h === 'spec');
-            colMap.note = normalized.findIndex(h => h === '비고' || h === '메모' || h === 'note');
+          const norm = rows[r].map(normHeader);
+          const codeCol = norm.findIndex(h => h === '품목코드' || h === 'itemcode' || h === 'sku');
+          if (codeCol !== -1) {
+            headerIdx = r;
+            cols.code = codeCol;
+            cols.seq = norm.findIndex(h => h === '순번' || h === 'no' || h === '번호');
+            cols.barcode = norm.findIndex(h => h === '바코드' || h === 'barcode');
+            cols.name = norm.findIndex(h => h === '품목명' || h === '상품명');
+            cols.model = norm.findIndex(h => h === '모델명' || h === '모델');
+            cols.spec = norm.findIndex(h => h === '규격' || h === '옵션');
+            cols.note = norm.findIndex(h => h === '비고' || h === '메모');
 
-            const stockCandidates = ['합계', '현재재고', '현재고', '재고수량', '재고', '수량', 'stock', 'qty'];
-            colMap.stock = -1;
-            for (const cand of stockCandidates) {
-              const found = normalized.findIndex(h => h === cand);
+            cols.stock = -1;
+            for (const key of ['합계', '현재재고', '현재고', '재고수량', '재고', '수량', 'qty']) {
+              const found = norm.findIndex(h => h === key);
               if (found !== -1) {
-                colMap.stock = found;
+                cols.stock = found;
                 break;
               }
             }
@@ -1256,158 +1274,156 @@
           }
         }
 
-        if (headerRowIndex === -1 || colMap.stock === -1) {
-          throw new Error("헤더 행에서 '품목코드' 또는 재고 수량('합계', '재고', '수량') 열을 찾을 수 없습니다.");
+        if (headerIdx === -1 || cols.stock === -1) {
+          throw new Error("재고표에서 '품목코드' 또는 재고 수량('합계', '재고', '수량') 열을 찾을 수 없습니다.");
         }
 
+        const prevSalesByCode = new Map();
+        appState.items.forEach(it => {
+          prevSalesByCode.set(it.code, { m9: it.m9 || 0, m10: it.m10 || 0, m11: it.m11 || 0 });
+        });
+
         const parsedItems = [];
-        const seenCodes = new Set();
+        const seen = new Set();
         let autoSeq = 1;
 
-        for (let r = headerRowIndex + 1; r < rows.length; r++) {
+        for (let r = headerIdx + 1; r < rows.length; r++) {
           const row = rows[r];
           if (!row || row.length === 0) continue;
 
-          const rawCode = String(row[colMap.code] ?? '').trim();
-          const rawSeq = colMap.seq !== -1 ? String(row[colMap.seq] ?? '').trim() : '';
-          const rawName = colMap.name !== -1 ? String(row[colMap.name] ?? '').trim() : '';
+          const code = String(row[cols.code] ?? '').trim();
+          const seqStr = cols.seq !== -1 ? String(row[cols.seq] ?? '').trim() : '';
+          const nameStr = cols.name !== -1 ? String(row[cols.name] ?? '').trim() : '';
 
-          if (!rawCode) continue;
-          if (rawCode.includes('합계') || rawCode.includes('총계') || rawSeq.includes('합계') || rawName.includes('합계')) continue;
-          if (colMap.seq !== -1 && rawSeq === '') continue;
+          if (!code) continue;
+          if (code.includes('합계') || code.includes('총계') || seqStr.includes('합계') || nameStr.includes('합계')) continue;
+          if (cols.seq !== -1 && seqStr === '') continue;
 
-          const stockVal = parseNumber(row[colMap.stock]);
-
-          if (seenCodes.has(rawCode)) {
-            const existing = parsedItems.find(it => it.code === rawCode);
+          const stockVal = parseNum(row[cols.stock]);
+          if (seen.has(code)) {
+            const existing = parsedItems.find(it => it.code === code);
             if (existing) existing.stock += stockVal;
             continue;
           }
 
-          seenCodes.add(rawCode);
+          seen.add(code);
+          const prevSales = prevSalesByCode.get(code) || { m9: 0, m10: 0, m11: 0 };
           parsedItems.push({
-            seq: colMap.seq !== -1 && !isNaN(Number(rawSeq)) ? Number(rawSeq) : autoSeq++,
-            code: rawCode,
-            barcode: colMap.barcode !== -1 ? String(row[colMap.barcode] ?? '').trim() : '',
-            name: rawName || rawCode,
-            model: colMap.model !== -1 ? String(row[colMap.model] ?? '').trim() : '',
-            spec: colMap.spec !== -1 ? String(row[colMap.spec] ?? '').trim() : '',
+            seq: cols.seq !== -1 && !isNaN(Number(seqStr)) ? Number(seqStr) : autoSeq++,
+            code,
+            barcode: cols.barcode !== -1 ? String(row[cols.barcode] ?? '').trim() : '',
+            name: nameStr || code,
+            model: cols.model !== -1 ? String(row[cols.model] ?? '').trim() : '',
+            spec: cols.spec !== -1 ? String(row[cols.spec] ?? '').trim() : '',
             stock: stockVal,
-            note: colMap.note !== -1 ? String(row[colMap.note] ?? '').trim() : ''
+            m9: prevSales.m9,
+            m10: prevSales.m10,
+            m11: prevSales.m11,
+            note: cols.note !== -1 ? String(row[cols.note] ?? '').trim() : ''
           });
         }
 
         if (parsedItems.length === 0) {
-          throw new Error('유효한 품목 행이 없습니다. 파일 구조를 확인해 주세요.');
+          throw new Error('재고표에서 유효한 품목 행을 찾지 못했습니다.');
         }
 
-        state.items = parsedItems;
-        state.customLeadTimes = {};
-        state.invFileName = file.name;
+        appState.items = parsedItems;
+        appState.invFileName = file.name;
+        appState.customLeadTimes = {};
 
-        const todayStr = new Date().toISOString().slice(0, 10);
-        document.getElementById('save-date-input').value = todayStr;
-        document.getElementById('data-source-badge').innerHTML =
-          `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>신규 업로드 작업중 ('현재 내역 저장' 클릭 필요)`;
-        document.getElementById('status-inventory-file').innerHTML =
-          `<span class="w-2 h-2 rounded-full bg-indigo-600"></span><span>적용 파일: <strong class="text-slate-900">${file.name}</strong></span>`;
+        const today = new Date().toISOString().slice(0, 10);
+        document.getElementById('snap-date').value = today;
+        document.getElementById('inv-file-status').innerHTML =
+          `<span class="w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span><span class="truncate">적용 파일: <strong class="text-slate-900">${escapeHtml(file.name)}</strong></span>`;
 
         updateCategoryDropdown();
         recalculateAndRender();
-        showToast(`재고표 업로드 완료: ${parsedItems.length}개 품목코드 등록됨. 상단에서 날짜를 지정해 저장하세요.`, 'success');
+        showToast(`재고표 업로드 완료: ${parsedItems.length}개 품목코드 등록됨`, 'success');
       } catch (err) {
-        console.error(err);
-        showToast(`재고표 오류: ${err.message}`, 'error');
+        showToast(`재고 업로드 오류: ${err.message}`, 'error');
       }
     }
 
-    function extractMonthLabel(dateVal, fallbackMonth) {
-      if (dateVal !== null && dateVal !== undefined && dateVal !== '') {
-        if (typeof dateVal === 'number' && dateVal > 20000 && dateVal < 80000) {
-          const parsed = XLSX.SSF.parse_date_code(dateVal);
-          if (parsed && parsed.m) return `${parsed.m}월`;
+    function detectMonthBucket(dateCell, fileName) {
+      let monthNum = null;
+      if (dateCell !== null && dateCell !== undefined && dateCell !== '') {
+        if (typeof dateCell === 'number' && dateCell > 20000 && dateCell < 80000 && window.XLSX) {
+          const d = XLSX.SSF.parse_date_code(dateCell);
+          if (d && d.m) monthNum = d.m;
+        } else {
+          const s = String(dateCell).trim();
+          const m = s.match(/(?:20\d{2})[\-\/\.](\d{1,2})/) || s.match(/^(\d{1,2})[\-\/\.]\d{1,2}/);
+          if (m) monthNum = parseInt(m[1], 10);
         }
-        const str = String(dateVal).trim();
-        const m1 = str.match(/(?:20\d{2})[\-\/\.](\d{1,2})/);
-        if (m1) return `${parseInt(m1[1], 10)}월`;
-        const m2 = str.match(/^(\d{1,2})[\-\/\.]\d{1,2}/);
-        if (m2) return `${parseInt(m2[1], 10)}월`;
       }
-      return fallbackMonth || 'M';
+      if (!monthNum && fileName) {
+        const fm = fileName.match(/(\d{1,2})\s*월/) || fileName.match(/20\d{2}[\-_]?(\d{2})/);
+        if (fm) monthNum = parseInt(fm[1], 10);
+      }
+      return monthNum ? `${monthNum}월` : null;
     }
 
-    function extractMonthFromFilename(filename) {
-      const m = filename.match(/(\d{1,2})\s*월/);
-      if (m) return `${parseInt(m[1], 10)}월`;
-      const m2 = filename.match(/20\d{2}[\-_]?(\d{2})/);
-      if (m2) return `${parseInt(m2[1], 10)}월`;
-      return '';
-    }
-
-    // STEP 2: 3-Month Outbound Files
-    async function handleOutboundUpload(fileList) {
+    async function handleSalesFiles(fileList) {
       const files = Array.from(fileList || []);
       if (files.length === 0) return;
 
       try {
-        const masterCodes = new Set(state.items.map(it => it.code));
-        const newOutboundMap = {};
-        const detectedMonthsSet = new Set();
+        const masterSet = new Set(appState.items.map(it => it.code));
+        const byCodeMonth = new Map();
+        const monthsFound = new Set();
         let excludedRows = 0;
 
         for (const file of files) {
-          const workbook = await readWorkbookFromFile(file);
-          const fileMonth = extractMonthFromFilename(file.name);
-
-          for (const sheetName of workbook.SheetNames) {
-            const sheet = workbook.Sheets[sheetName];
+          const wb = await readExcelWorkbook(file);
+          for (const sheetName of wb.SheetNames) {
+            const sheet = wb.Sheets[sheetName];
             const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
             if (!rows || rows.length < 2) continue;
 
-            let headerRowIndex = -1;
-            let codeIdx = -1;
-            let qtyIdx = -1;
-            let dateIdx = -1;
+            let headerIdx = -1;
+            let codeCol = -1;
+            let qtyCol = -1;
+            let dateCol = -1;
 
             for (let r = 0; r < Math.min(rows.length, 15); r++) {
-              const normalized = rows[r].map(normalizeHeader);
-              const cIdx = normalized.findIndex(h => h === '품목코드' || h === 'itemcode' || h === 'sku');
-              const qIdx = normalized.findIndex(h => h === '수량' || h === '출고수량' || h === '출고량' || h === 'qty' || h === '합계');
+              const norm = rows[r].map(normHeader);
+              const cIdx = norm.findIndex(h => h === '품목코드' || h === 'itemcode' || h === 'sku');
+              const qIdx = norm.findIndex(h => h === '수량' || h === '출고수량' || h === '출고량' || h === 'qty' || h === '합계');
               if (cIdx !== -1 && qIdx !== -1) {
-                headerRowIndex = r;
-                codeIdx = cIdx;
-                qtyIdx = qIdx;
-                dateIdx = normalized.findIndex(h => h.includes('일자') || h.includes('날짜') || h === 'date' || h === '월');
+                headerIdx = r;
+                codeCol = cIdx;
+                qtyCol = qIdx;
+                dateCol = norm.findIndex(h => h.includes('일자') || h.includes('날짜') || h === 'date' || h === '월');
                 break;
               }
             }
 
-            if (headerRowIndex === -1) continue;
+            if (headerIdx === -1) continue;
 
-            for (let r = headerRowIndex + 1; r < rows.length; r++) {
+            for (let r = headerIdx + 1; r < rows.length; r++) {
               const row = rows[r];
               if (!row || row.length === 0) continue;
 
-              const rawCode = String(row[codeIdx] ?? '').trim();
-              if (!rawCode || rawCode.includes('합계') || rawCode.includes('총계')) continue;
+              const code = String(row[codeCol] ?? '').trim();
+              if (!code || code.includes('합계') || code.includes('총계')) continue;
 
-              if (!masterCodes.has(rawCode)) {
+              if (!masterSet.has(code)) {
                 excludedRows++;
                 continue;
               }
 
-              const qty = parseNumber(row[qtyIdx]);
-              const dateVal = dateIdx !== -1 ? row[dateIdx] : '';
-              const monthLabel = extractMonthLabel(dateVal, fileMonth || 'M');
+              const qty = parseNum(row[qtyCol]);
+              const mLabel = detectMonthBucket(dateCol !== -1 ? row[dateCol] : '', file.name) || 'M1';
+              monthsFound.add(mLabel);
 
-              detectedMonthsSet.add(monthLabel);
-              if (!newOutboundMap[rawCode]) newOutboundMap[rawCode] = {};
-              newOutboundMap[rawCode][monthLabel] = (newOutboundMap[rawCode][monthLabel] || 0) + qty;
+              if (!byCodeMonth.has(code)) byCodeMonth.set(code, {});
+              const entry = byCodeMonth.get(code);
+              entry[mLabel] = (entry[mLabel] || 0) + qty;
             }
           }
         }
 
-        let sortedMonths = Array.from(detectedMonthsSet).sort((a, b) => {
+        let sortedMonths = Array.from(monthsFound).sort((a, b) => {
           const na = parseInt(a, 10);
           const nb = parseInt(b, 10);
           if (isNaN(na) || isNaN(nb)) return a.localeCompare(b);
@@ -1415,348 +1431,332 @@
         });
 
         if (sortedMonths.includes('12월') && sortedMonths.includes('1월')) {
-          const late = sortedMonths.filter(m => parseInt(m, 10) >= 7);
-          const early = sortedMonths.filter(m => parseInt(m, 10) < 7);
-          sortedMonths = [...late, ...early];
+          sortedMonths = [
+            ...sortedMonths.filter(m => parseInt(m, 10) >= 7),
+            ...sortedMonths.filter(m => parseInt(m, 10) < 7)
+          ];
         }
 
-        if (sortedMonths.length === 0) {
-          sortedMonths = ['M-2', 'M-1', 'M'];
+        while (sortedMonths.length < 3) {
+          sortedMonths.push(`M${sortedMonths.length + 1}`);
         }
+        const top3Months = sortedMonths.slice(0, 3);
+        appState.monthLabels = top3Months;
 
-        state.monthKeys = sortedMonths;
-        state.outboundMap = newOutboundMap;
-        state.excludedOutboundCount = excludedRows;
-        state.outFileName = files.map(f => f.name).join(', ');
+        appState.items.forEach(item => {
+          const entry = byCodeMonth.get(item.code) || {};
+          item.m9 = entry[top3Months[0]] || 0;
+          item.m10 = entry[top3Months[1]] || 0;
+          item.m11 = entry[top3Months[2]] || 0;
+        });
 
-        document.getElementById('data-source-badge').innerHTML =
-          `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>신규 출고 반영됨 ('현재 내역 저장' 클릭 필요)`;
-        document.getElementById('status-outbound-file').innerHTML =
-          `<span class="w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span><span class="truncate" title="${state.outFileName}">적용 파일: <strong class="text-slate-900">${state.outFileName}</strong></span>`;
+        appState.excludedCount = excludedRows;
+        appState.salesFileName = files.map(f => f.name).join(', ');
+
+        document.getElementById('sales-file-status').innerHTML =
+          `<span class="w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span><span class="truncate" title="${escapeHtml(appState.salesFileName)}">적용 파일: <strong class="text-slate-900">${escapeHtml(appState.salesFileName)}</strong></span>`;
 
         recalculateAndRender();
-        showToast(`출고 내역 매핑 완료: 비대상 코드 ${excludedRows.toLocaleString()}건 자동 제외됨`, 'success');
+        showToast(`출고량 업로드 완료: 미등록 코드 ${fmtNum(excludedRows)}건 자동 제외됨`, 'success');
       } catch (err) {
-        console.error(err);
-        showToast(`출고 파일 오류: ${err.message}`, 'error');
+        showToast(`출고량 업로드 오류: ${err.message}`, 'error');
       }
     }
 
     // =========================================================================
-    // 6. CORE REORDER & LEAD-TIME CALCULATION ENGINE
+    // 6. CALCULATION ENGINE & RENDERING
     // =========================================================================
-    function getComputedItems() {
-      const { commonLeadTime, refDays } = state.params;
+    function computeRows() {
+      const { leadTime, baseDays, customLeadTimes } = appState;
 
-      return state.items.map(item => {
-        const entry = state.outboundMap[item.code] || {};
-        const monthlyQtys = state.monthKeys.map(m => Number(entry[m]) || 0);
-        const totalOut = monthlyQtys.reduce((s, v) => s + v, 0);
+      return appState.items.map(item => {
+        const m1 = Number(item.m9) || 0;
+        const m2 = Number(item.m10) || 0;
+        const m3 = Number(item.m11) || 0;
+        const totalSales = m1 + m2 + m3;
+        const dailySales = baseDays > 0 ? totalSales / baseDays : 0;
+        const doh = dailySales > 0 ? item.stock / dailySales : Infinity;
 
-        const dailyOut = refDays > 0 ? totalOut / refDays : 0;
-        const doh = dailyOut > 0 ? item.stock / dailyOut : Infinity;
+        const appliedLT = customLeadTimes[item.code] !== undefined
+          ? Number(customLeadTimes[item.code])
+          : leadTime;
 
-        const appliedLeadTime = state.customLeadTimes[item.code] !== undefined
-          ? state.customLeadTimes[item.code]
-          : commonLeadTime;
+        const ltDemand = Math.round(dailySales * appliedLT);
+        const orderQty = Math.max(0, ltDemand - item.stock);
 
-        const targetStock = Math.round(dailyOut * appliedLeadTime);
-        const orderQty = Math.max(0, targetStock - item.stock);
-        const arrivalStock = item.stock - (dailyOut * appliedLeadTime);
-
-        let statusKey = 'SUFFICIENT';
-        if (totalOut === 0) {
-          statusKey = 'NO_OUTBOUND';
-        } else if (item.stock === 0 || arrivalStock < 0) {
-          statusKey = 'URGENT_RISK';
+        let status = 'SUFFICIENT';
+        if (totalSales === 0) {
+          status = 'NO_OUTBOUND';
         } else if (orderQty > 0) {
-          statusKey = 'ORDER_NEEDED';
+          status = 'ORDER_NEEDED';
         }
 
         return {
           ...item,
-          monthlyQtys,
-          totalOut,
-          dailyOut,
+          m1,
+          m2,
+          m3,
+          totalSales,
+          dailySales,
           doh,
-          appliedLeadTime,
-          isCustomLT: state.customLeadTimes[item.code] !== undefined,
-          totalCoverageDays: appliedLeadTime,
-          targetStock,
-          arrivalStock,
+          appliedLT,
+          isCustomLT: customLeadTimes[item.code] !== undefined,
+          ltDemand,
           orderQty,
-          statusKey
+          status
         };
       });
     }
 
-    // =========================================================================
-    // 7. RENDERING PIPELINE
-    // =========================================================================
     function updateCategoryDropdown() {
       const select = document.getElementById('filter-category');
+      if (!select) return;
       const prev = select.value;
-      const categories = Array.from(new Set(state.items.map(i => i.name))).filter(Boolean);
+      const cats = Array.from(new Set(appState.items.map(i => i.name))).filter(Boolean);
 
-      select.innerHTML = `<option value="ALL">전체 품목군 (${categories.length}종)</option>`;
-      categories.forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        select.appendChild(opt);
-      });
+      select.innerHTML = `<option value="ALL">전체 품목군 (${cats.length}종)</option>` +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
-      if (categories.includes(prev)) {
+      if (cats.includes(prev)) {
         select.value = prev;
       } else {
         select.value = 'ALL';
-        state.filters.category = 'ALL';
+        appState.filters.category = 'ALL';
       }
     }
 
     function recalculateAndRender() {
-      const computed = getComputedItems();
-      const { commonLeadTime } = state.params;
+      const rows = computeRows();
 
-      const totalStock = computed.reduce((s, i) => s + i.stock, 0);
-      const totalOut = computed.reduce((s, i) => s + i.totalOut, 0);
-      document.getElementById('badge-inventory-summary').textContent =
-        `${formatNumber(computed.length)}개 품목 등록됨 · 총 재고 ${formatNumber(totalStock)}개`;
-      document.getElementById('badge-outbound-summary').textContent =
-        `매핑 출고 ${formatNumber(totalOut)}개`;
+      const totalStock = rows.reduce((s, r) => s + r.stock, 0);
+      const totalSales = rows.reduce((s, r) => s + r.totalSales, 0);
 
-      document.getElementById('formula-coverage-text').textContent =
-        `적용 리드타임(${commonLeadTime}일) 기준 예상 소요량 확보`;
+      document.getElementById('inv-count-badge').textContent =
+        `${fmtNum(rows.length)}개 품목 · 총 재고 ${fmtNum(totalStock)}개`;
+      document.getElementById('sales-count-badge').textContent =
+        `매핑 출고 ${fmtNum(totalSales)}개`;
+      document.getElementById('formula-summary-text').textContent =
+        `적용 리드타임(${appState.leadTime}일) 기준 소요량 산출`;
+      document.getElementById('excluded-sales-note').textContent =
+        `제외된 비대상 출고 내역: ${fmtNum(appState.excludedCount)}건`;
 
-      document.getElementById('footer-excluded-note').textContent =
-        `제외된 비대상 출고 내역: ${formatNumber(state.excludedOutboundCount)}건`;
-
-      renderKPIs(computed, commonLeadTime);
-      renderCharts(computed);
-      renderPriorityTop5(computed);
-      renderTable(computed);
+      renderKpis(rows);
+      renderCharts(rows);
+      renderPriorityTop5(rows);
+      renderDetailTable(rows);
     }
 
-    function renderKPIs(computed, commonLeadTime) {
-      const totalItems = computed.length;
-      const categoriesCount = new Set(computed.map(i => i.name)).size;
-      const activeItems = computed.filter(i => i.totalOut > 0).length;
-
-      const totalStock = computed.reduce((s, i) => s + i.stock, 0);
-      const totalOut = computed.reduce((s, i) => s + i.totalOut, 0);
-      const monthlyAvg = totalOut / 3;
-      const dailyAvg = state.params.refDays > 0 ? totalOut / state.params.refDays : 0;
+    function renderKpis(rows) {
+      const activeSalesCount = rows.filter(r => r.totalSales > 0).length;
+      const catCount = new Set(rows.map(r => r.name)).size;
+      const totalStock = rows.reduce((s, r) => s + r.stock, 0);
+      const totalSales = rows.reduce((s, r) => s + r.totalSales, 0);
+      const monthlyAvg = totalSales / 3;
+      const dailyAvg = appState.baseDays > 0 ? totalSales / appState.baseDays : 0;
       const avgDoh = dailyAvg > 0 ? Math.round(totalStock / dailyAvg) : 0;
 
-      const orderItems = computed.filter(i => i.orderQty > 0);
-      const totalOrderQty = computed.reduce((s, i) => s + i.orderQty, 0);
+      const orderRows = rows.filter(r => r.orderQty > 0);
+      const totalOrder = rows.reduce((s, r) => s + r.orderQty, 0);
 
-      document.getElementById('kpi-total-items').textContent = formatNumber(totalItems);
-      document.getElementById('kpi-category-sub').textContent = `${categoriesCount}개 품목군 · 출고실적 ${activeItems}개`;
+      document.getElementById('kpi-items-count').textContent = fmtNum(rows.length);
+      document.getElementById('kpi-items-sub').textContent = `${catCount}개 품목군 · 출고실적 ${activeSalesCount}개`;
 
-      document.getElementById('kpi-total-stock').textContent = formatNumber(totalStock);
-      document.getElementById('kpi-avg-doh-sub').textContent = dailyAvg > 0
-        ? `전체 평균 보유일수 약 ${formatNumber(avgDoh)}일`
+      document.getElementById('kpi-stock-total').textContent = fmtNum(totalStock);
+      document.getElementById('kpi-stock-sub').textContent = dailyAvg > 0
+        ? `전체 평균 보유일수 약 ${fmtNum(avgDoh)}일`
         : '출고 실적 없음';
 
-      document.getElementById('kpi-total-outbound').textContent = formatNumber(totalOut);
-      document.getElementById('kpi-outbound-rate-sub').textContent =
-        `월평균 ${formatNumber(monthlyAvg, 1)}개 · 일평균 ${formatNumber(dailyAvg, 1)}개`;
+      document.getElementById('kpi-sales-total').textContent = fmtNum(totalSales);
+      document.getElementById('kpi-sales-sub').textContent =
+        `월평균 ${fmtNum(monthlyAvg, 1)}개 · 일평균 ${fmtNum(dailyAvg, 1)}개`;
 
-      document.getElementById('kpi-total-order-qty').textContent = formatNumber(totalOrderQty);
-      const pill = document.getElementById('kpi-order-items-pill');
-      if (orderItems.length > 0) {
-        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums';
-        pill.textContent = `발주 필요 ${orderItems.length}개 품목`;
+      document.getElementById('kpi-order-total').textContent = fmtNum(totalOrder);
+      const pill = document.getElementById('kpi-order-pill');
+      if (orderRows.length > 0) {
+        pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums';
+        pill.textContent = `발주 필요 ${orderRows.length}개 품목`;
       } else {
-        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums';
+        pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums';
         pill.textContent = '전 품목 재고 충분';
       }
-      document.getElementById('kpi-order-sub').textContent = `리드타임 ${commonLeadTime}일 소요량 확보 기준`;
+      document.getElementById('kpi-order-sub').textContent = `리드타임 ${appState.leadTime}일 소요량 기준`;
     }
 
-    function renderCharts(computed) {
-      const catMap = {};
-      computed.forEach(item => {
-        if (!catMap[item.name]) {
-          catMap[item.name] = { stock: 0, target: 0, order: 0 };
-        }
-        catMap[item.name].stock += item.stock;
-        catMap[item.name].target += item.targetStock;
-        catMap[item.name].order += item.orderQty;
+    function renderCharts(rows) {
+      if (!window.Chart) return;
+
+      // 1. Category Grouped Bar Chart
+      const catGroups = {};
+      rows.forEach(r => {
+        if (!catGroups[r.name]) catGroups[r.name] = { stock: 0, demand: 0, order: 0 };
+        catGroups[r.name].stock += r.stock;
+        catGroups[r.name].demand += r.ltDemand;
+        catGroups[r.name].order += r.orderQty;
       });
+      const labels = Object.keys(catGroups);
 
-      const catLabels = Object.keys(catMap);
-      const ctxCat = document.getElementById('chart-category').getContext('2d');
-      if (state.charts.category) state.charts.category.destroy();
-
-      state.charts.category = new Chart(ctxCat, {
-        type: 'bar',
-        data: {
-          labels: catLabels,
-          datasets: [
-            {
-              label: '현재 재고',
-              data: catLabels.map(k => catMap[k].stock),
-              backgroundColor: '#CBD5E1',
-              hoverBackgroundColor: '#94A3B8',
-              borderRadius: 6,
-              barPercentage: 0.72
-            },
-            {
-              label: '목표 확보 재고',
-              data: catLabels.map(k => catMap[k].target),
-              backgroundColor: '#818CF8',
-              hoverBackgroundColor: '#6366F1',
-              borderRadius: 6,
-              barPercentage: 0.72
-            },
-            {
-              label: '필요 발주량',
-              data: catLabels.map(k => catMap[k].order),
-              backgroundColor: '#4F46E5',
-              hoverBackgroundColor: '#4338CA',
-              borderRadius: 6,
-              barPercentage: 0.72
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              position: 'top',
-              align: 'end',
-              labels: {
-                font: { family: 'Pretendard', size: 12, weight: '500' },
-                color: '#475569',
-                usePointStyle: true,
-                pointStyle: 'circle',
-                boxWidth: 8
+      const catCanvas = document.getElementById('chart-category');
+      if (catCanvas) {
+        if (appState.charts.category) appState.charts.category.destroy();
+        appState.charts.category = new Chart(catCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: '현재 재고',
+                data: labels.map(k => catGroups[k].stock),
+                backgroundColor: '#CBD5E1',
+                borderRadius: 6,
+                barPercentage: 0.72
+              },
+              {
+                label: '리드타임 소요량',
+                data: labels.map(k => catGroups[k].demand),
+                backgroundColor: '#818CF8',
+                borderRadius: 6,
+                barPercentage: 0.72
+              },
+              {
+                label: '필요 발주량',
+                data: labels.map(k => catGroups[k].order),
+                backgroundColor: '#4F46E5',
+                borderRadius: 6,
+                barPercentage: 0.72
               }
-            },
-            tooltip: {
-              backgroundColor: '#0F172A',
-              titleFont: { family: 'Pretendard', size: 12 },
-              bodyFont: { family: 'Pretendard', size: 12 },
-              padding: 10,
-              cornerRadius: 10,
-              callbacks: {
-                label: (ctx) => ` ${ctx.dataset.label}: ${formatNumber(ctx.parsed.y)}개`
-              }
-            }
+            ]
           },
-          scales: {
-            x: {
-              grid: { display: false },
-              border: { color: '#E2E8F0' },
-              ticks: { font: { family: 'Pretendard', size: 11 }, color: '#475569' }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'end',
+                labels: {
+                  font: { family: 'Pretendard', size: 12, weight: '500' },
+                  color: '#475569',
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 8
+                }
+              },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                padding: 10,
+                cornerRadius: 10,
+                callbacks: {
+                  label: ctx => ` ${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)}개`
+                }
+              }
             },
-            y: {
-              beginAtZero: true,
-              border: { display: false },
-              grid: { color: '#F1F5F9' },
-              ticks: {
-                font: { family: 'Inter', size: 11 },
-                color: '#64748B',
-                callback: (v) => formatNumber(v)
+            scales: {
+              x: {
+                grid: { display: false },
+                border: { color: '#E2E8F0' },
+                ticks: { font: { family: 'Pretendard', size: 11 }, color: '#475569' }
+              },
+              y: {
+                beginAtZero: true,
+                border: { display: false },
+                grid: { color: '#F1F5F9' },
+                ticks: {
+                  font: { family: 'Inter', size: 11 },
+                  color: '#64748B',
+                  callback: v => fmtNum(v)
+                }
               }
             }
           }
-        }
-      });
+        });
+      }
 
-      const mLabels = state.monthKeys.slice(0, 3);
-      const mTotals = mLabels.map((_, idx) =>
-        computed.reduce((s, i) => s + (i.monthlyQtys[idx] ?? 0), 0)
-      );
-      const mAvg = mTotals.length > 0 ? Math.round(mTotals.reduce((a, b) => a + b, 0) / mTotals.length) : 0;
+      // 2. Monthly Outbound Bar Chart
+      const mLabels = appState.monthLabels;
+      const mSums = [
+        rows.reduce((s, r) => s + r.m1, 0),
+        rows.reduce((s, r) => s + r.m2, 0),
+        rows.reduce((s, r) => s + r.m3, 0)
+      ];
+      const mAvg = Math.round((mSums[0] + mSums[1] + mSums[2]) / 3);
 
-      document.getElementById('trend-months-label').textContent = mLabels.join(' · ');
-      document.getElementById('trend-avg-badge').textContent = `월평균 ${formatNumber(mAvg)}개`;
+      document.getElementById('monthly-label').textContent = mLabels.join(' · ');
+      document.getElementById('monthly-avg-pill').textContent = `월평균 ${fmtNum(mAvg)}개`;
 
-      const ctxTrend = document.getElementById('chart-monthly-trend').getContext('2d');
-      if (state.charts.trend) state.charts.trend.destroy();
-
-      state.charts.trend = new Chart(ctxTrend, {
-        type: 'line',
-        data: {
-          labels: mLabels,
-          datasets: [
-            {
-              label: '월간 총 출고량',
-              data: mTotals,
-              borderColor: '#4F46E5',
-              backgroundColor: 'rgba(79, 70, 229, 0.10)',
-              borderWidth: 2.5,
-              fill: true,
-              tension: 0.35,
-              pointRadius: 4.5,
-              pointHoverRadius: 6,
-              pointBackgroundColor: '#FFFFFF',
-              pointBorderColor: '#4F46E5',
-              pointBorderWidth: 2.5
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0F172A',
-              padding: 9,
-              cornerRadius: 8,
-              callbacks: {
-                label: (ctx) => ` 총 출고량: ${formatNumber(ctx.parsed.y)}개`
+      const monthCanvas = document.getElementById('chart-monthly');
+      if (monthCanvas) {
+        if (appState.charts.monthly) appState.charts.monthly.destroy();
+        appState.charts.monthly = new Chart(monthCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: mLabels,
+            datasets: [
+              {
+                label: '월간 총 출고량',
+                data: mSums,
+                backgroundColor: ['#A5B4FC', '#6366F1', '#4F46E5'],
+                borderRadius: 8,
+                barPercentage: 0.52
               }
-            }
+            ]
           },
-          scales: {
-            x: {
-              grid: { display: false },
-              border: { color: '#E2E8F0' },
-              ticks: { font: { family: 'Pretendard', size: 11, weight: '600' }, color: '#475569' }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                padding: 9,
+                cornerRadius: 8,
+                callbacks: {
+                  label: ctx => ` 총 출고량: ${fmtNum(ctx.parsed.y)}개`
+                }
+              }
             },
-            y: {
-              beginAtZero: true,
-              border: { display: false },
-              grid: { color: '#F1F5F9' },
-              ticks: {
-                font: { family: 'Inter', size: 10 },
-                color: '#64748B',
-                maxTicksLimit: 4,
-                callback: (v) => formatNumber(v)
+            scales: {
+              x: {
+                grid: { display: false },
+                border: { color: '#E2E8F0' },
+                ticks: { font: { family: 'Pretendard', size: 11, weight: '600' }, color: '#475569' }
+              },
+              y: {
+                beginAtZero: true,
+                border: { display: false },
+                grid: { color: '#F1F5F9' },
+                ticks: {
+                  font: { family: 'Inter', size: 10 },
+                  color: '#64748B',
+                  maxTicksLimit: 4,
+                  callback: v => fmtNum(v)
+                }
               }
             }
           }
-        }
-      });
+        });
+      }
     }
 
-    function renderPriorityTop5(computed) {
-      const container = document.getElementById('priority-top5-list');
-      const top5 = computed
-        .filter(i => i.totalOut > 0)
+    function renderPriorityTop5(rows) {
+      const box = document.getElementById('priority-list');
+      if (!box) return;
+
+      const top5 = rows
+        .filter(r => r.totalSales > 0)
         .sort((a, b) => a.doh - b.doh)
         .slice(0, 5);
 
       if (top5.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center">출고 실적이 있는 품목이 없습니다.</div>`;
+        box.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center">출고 실적이 있는 품목이 없습니다.</div>`;
         return;
       }
 
-      container.innerHTML = top5.map((item, idx) => {
-        const isUrgent = item.statusKey === 'URGENT_RISK';
-        const isOrder = item.orderQty > 0;
-        const badgeClass = isUrgent
+      box.innerHTML = top5.map((r, idx) => {
+        const needsOrder = r.orderQty > 0;
+        const badgeClass = needsOrder
           ? 'bg-rose-50 text-rose-700 border-rose-200'
-          : isOrder
-            ? 'bg-amber-50 text-amber-700 border-amber-200'
-            : 'bg-slate-100 text-slate-600 border-slate-200';
+          : 'bg-slate-100 text-slate-600 border-slate-200';
 
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50/80 border border-slate-100 text-xs tabular-nums">
@@ -1765,14 +1765,14 @@
                 ${idx + 1}
               </span>
               <div class="truncate">
-                <span class="font-semibold text-slate-900">${item.name}</span>
-                <span class="text-slate-500 ml-1">${item.model || item.code}</span>
+                <span class="font-semibold text-slate-900">${escapeHtml(r.name)}</span>
+                <span class="text-slate-500 ml-1">${escapeHtml(r.model || r.code)}</span>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span class="text-slate-500">소진 <strong class="${isUrgent ? 'text-rose-600' : 'text-slate-800'}">${formatNumber(item.doh, 1)}일</strong></span>
+              <span class="text-slate-500">소진 <strong class="${needsOrder ? 'text-rose-600' : 'text-slate-800'}">${fmtNum(r.doh, 1)}일</strong></span>
               <span class="px-2 py-0.5 rounded-full font-semibold border ${badgeClass}">
-                발주 ${formatNumber(item.orderQty)}개
+                발주 ${fmtNum(r.orderQty)}개
               </span>
             </div>
           </div>
@@ -1780,500 +1780,440 @@
       }).join('');
     }
 
-    function renderTable(computed) {
+    function renderDetailTable(rows) {
       const counts = {
-        ALL: computed.length,
-        URGENT_RISK: computed.filter(i => i.statusKey === 'URGENT_RISK').length,
-        ORDER_NEEDED: computed.filter(i => i.orderQty > 0).length,
-        SUFFICIENT: computed.filter(i => i.statusKey === 'SUFFICIENT').length,
-        NO_OUTBOUND: computed.filter(i => i.statusKey === 'NO_OUTBOUND').length
+        ALL: rows.length,
+        ORDER_NEEDED: rows.filter(r => r.status === 'ORDER_NEEDED').length,
+        SUFFICIENT: rows.filter(r => r.status === 'SUFFICIENT').length,
+        NO_OUTBOUND: rows.filter(r => r.status === 'NO_OUTBOUND').length
       };
 
       document.querySelectorAll('#status-tabs .status-tab').forEach(btn => {
         const st = btn.dataset.status;
-        const badge = btn.querySelector('.tab-count');
-        if (badge) badge.textContent = counts[st] ?? 0;
+        const countSpan = btn.querySelector('.tab-count');
+        if (countSpan) countSpan.textContent = counts[st] ?? 0;
 
-        if (state.filters.status === st) {
+        if (appState.filters.status === st) {
           btn.className = 'status-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white border border-indigo-600 transition cursor-pointer';
-          if (badge) badge.className = 'tab-count px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[11px] tabular-nums';
+          if (countSpan) countSpan.className = 'tab-count px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[11px] tabular-nums';
         } else {
           btn.className = 'status-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer';
-          if (badge) {
-            badge.className = st === 'URGENT_RISK' && counts[st] > 0
+          if (countSpan) {
+            countSpan.className = st === 'ORDER_NEEDED' && counts[st] > 0
               ? 'tab-count px-1.5 py-0.2 rounded-full bg-rose-50 text-rose-700 text-[11px] tabular-nums'
               : 'tab-count px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 text-[11px] tabular-nums';
           }
         }
       });
 
-      document.getElementById('th-m1').textContent = state.monthKeys[0] || 'M-2';
-      document.getElementById('th-m2').textContent = state.monthKeys[1] || 'M-1';
-      document.getElementById('th-m3').textContent = state.monthKeys[2] || 'M';
+      document.getElementById('th-m1').textContent = appState.monthLabels[0] || '9월';
+      document.getElementById('th-m2').textContent = appState.monthLabels[1] || '10월';
+      document.getElementById('th-m3').textContent = appState.monthLabels[2] || '11월';
 
-      const searchLower = state.filters.search.trim().toLowerCase();
-      let filtered = computed.filter(item => {
-        if (state.filters.status === 'URGENT_RISK' && item.statusKey !== 'URGENT_RISK') return false;
-        if (state.filters.status === 'ORDER_NEEDED' && item.orderQty <= 0) return false;
-        if (state.filters.status === 'SUFFICIENT' && item.statusKey !== 'SUFFICIENT') return false;
-        if (state.filters.status === 'NO_OUTBOUND' && item.statusKey !== 'NO_OUTBOUND') return false;
-
-        if (state.filters.category !== 'ALL' && item.name !== state.filters.category) return false;
-
-        if (searchLower) {
-          const hay = `${item.code} ${item.name} ${item.model} ${item.spec} ${item.barcode}`.toLowerCase();
-          if (!hay.includes(searchLower)) return false;
+      const q = appState.filters.search.trim().toLowerCase();
+      const filtered = rows.filter(r => {
+        if (appState.filters.status !== 'ALL' && r.status !== appState.filters.status) return false;
+        if (appState.filters.category !== 'ALL' && r.name !== appState.filters.category) return false;
+        if (q) {
+          const hay = `${r.code} ${r.name} ${r.model} ${r.spec} ${r.barcode}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      const sortMode = state.filters.sort;
+      const sortBy = appState.filters.sort;
       filtered.sort((a, b) => {
-        if (sortMode === 'order_desc') {
+        if (sortBy === 'order_desc') {
           if (b.orderQty !== a.orderQty) return b.orderQty - a.orderQty;
           return a.doh - b.doh;
         }
-        if (sortMode === 'doh_asc') {
+        if (sortBy === 'doh_asc') {
           const da = isFinite(a.doh) ? a.doh : Number.MAX_SAFE_INTEGER;
           const db = isFinite(b.doh) ? b.doh : Number.MAX_SAFE_INTEGER;
           return da - db;
         }
-        if (sortMode === 'outbound_desc') {
-          return b.totalOut - a.totalOut;
+        if (sortBy === 'sales_desc') {
+          return b.totalSales - a.totalSales;
         }
         return a.seq - b.seq;
       });
 
-      const tbody = document.getElementById('table-body');
+      const tbody = document.getElementById('tbody-items');
+      const tfoot = document.getElementById('tfoot-items');
+
       if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="17" class="py-12 text-center text-slate-400">
-              검색 및 필터 조건에 일치하는 품목이 없습니다.
-            </td>
-          </tr>`;
-        document.getElementById('table-foot').innerHTML = '';
+        tbody.innerHTML = `<tr><td colspan="17" class="py-12 text-center text-slate-400">검색 및 필터 조건에 일치하는 품목이 없습니다.</td></tr>`;
+        tfoot.innerHTML = '';
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => {
-        const isUrgent = item.statusKey === 'URGENT_RISK';
-        const isOrder = item.orderQty > 0;
+      tbody.innerHTML = filtered.map(r => {
+        const isOrder = r.orderQty > 0;
+        const rowBg = isOrder ? 'bg-rose-50/40 hover:bg-rose-50/75' : 'hover:bg-slate-50/90';
 
-        const rowClass = isUrgent
-          ? 'bg-rose-50/40 hover:bg-rose-50/80'
-          : isOrder
-            ? 'bg-amber-50/30 hover:bg-amber-50/70'
-            : 'hover:bg-slate-50/90';
-
-        let statusPill = '';
-        if (item.statusKey === 'URGENT_RISK') {
-          statusPill = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>긴급 발주</span>`;
-        } else if (item.statusKey === 'ORDER_NEEDED') {
-          statusPill = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>발주 필요</span>`;
-        } else if (item.statusKey === 'NO_OUTBOUND') {
-          statusPill = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>출고 없음</span>`;
+        let statusBadge = '';
+        if (r.status === 'ORDER_NEEDED') {
+          statusBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>발주 필요</span>`;
+        } else if (r.status === 'NO_OUTBOUND') {
+          statusBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>출고 없음</span>`;
         } else {
-          statusPill = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>재고 충분</span>`;
+          statusBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>재고 충분</span>`;
         }
 
-        const dohText = isFinite(item.doh)
-          ? `<span class="${item.doh < item.appliedLeadTime ? 'text-rose-600 font-bold' : 'text-slate-700'}">${formatNumber(item.doh, 1)}일</span>`
+        const dohHtml = isFinite(r.doh)
+          ? `<span class="${r.doh < r.appliedLT ? 'text-rose-600 font-bold' : 'text-slate-700'}">${fmtNum(r.doh, 1)}일</span>`
           : `<span class="text-slate-400">-</span>`;
 
-        const orderCell = item.orderQty > 0
-          ? `<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-bold">${formatNumber(item.orderQty)}</span>`
+        const orderHtml = r.orderQty > 0
+          ? `<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-bold">${fmtNum(r.orderQty)}</span>`
           : `<span class="text-slate-400">0</span>`;
 
         return `
-          <tr class="${rowClass} transition-colors">
-            <td class="py-2.5 px-3 text-center text-slate-500">${item.seq}</td>
-            <td class="py-2.5 px-3 font-mono font-semibold text-slate-800">${item.code}</td>
-            <td class="py-2.5 px-3 font-semibold text-slate-900">${item.name}</td>
-            <td class="py-2.5 px-3 text-slate-700 font-medium">${item.model || '-'}</td>
-            <td class="py-2.5 px-3 text-slate-500 max-w-[220px] truncate" title="${item.spec}">${item.spec || '-'}</td>
-            <td class="py-2.5 px-3 text-right font-bold ${item.stock === 0 ? 'text-rose-600' : 'text-slate-900'}">${formatNumber(item.stock)}</td>
-            <td class="py-2.5 px-2.5 text-right text-slate-600">${formatNumber(item.monthlyQtys[0] ?? 0)}</td>
-            <td class="py-2.5 px-2.5 text-right text-slate-600">${formatNumber(item.monthlyQtys[1] ?? 0)}</td>
-            <td class="py-2.5 px-2.5 text-right text-slate-600">${formatNumber(item.monthlyQtys[2] ?? 0)}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-slate-900 bg-slate-50/80">${formatNumber(item.totalOut)}</td>
-            <td class="py-2.5 px-3 text-right text-slate-700">${formatNumber(item.dailyOut, 2)}</td>
-            <td class="py-2.5 px-3 text-right">${dohText}</td>
+          <tr class="${rowBg} transition-colors">
+            <td class="py-2.5 px-3 text-center text-slate-500">${r.seq}</td>
+            <td class="py-2.5 px-3 font-mono font-semibold text-slate-800">${escapeHtml(r.code)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(r.name)}</td>
+            <td class="py-2.5 px-3 text-slate-700 font-medium">${escapeHtml(r.model || '-')}</td>
+            <td class="py-2.5 px-3 text-slate-500 max-w-[220px] truncate" title="${escapeHtml(r.spec)}">${escapeHtml(r.spec || '-')}</td>
+            <td class="py-2.5 px-3 text-right font-bold ${r.stock === 0 ? 'text-rose-600' : 'text-slate-900'}">${fmtNum(r.stock)}</td>
+            <td class="py-2.5 px-2.5 text-right text-slate-600">${fmtNum(r.m1)}</td>
+            <td class="py-2.5 px-2.5 text-right text-slate-600">${fmtNum(r.m2)}</td>
+            <td class="py-2.5 px-2.5 text-right text-slate-600">${fmtNum(r.m3)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-900 bg-slate-50/80">${fmtNum(r.totalSales)}</td>
+            <td class="py-2.5 px-3 text-right text-slate-700">${fmtNum(r.dailySales, 2)}</td>
+            <td class="py-2.5 px-3 text-right">${dohHtml}</td>
             <td class="py-2.5 px-3 text-center bg-indigo-50/30">
-              <input
-                type="number"
-                min="0"
-                max="365"
-                value="${item.appliedLeadTime}"
-                data-code="${item.code}"
-                class="row-lt-input w-14 px-2 py-1 text-right text-xs font-bold rounded-lg border ${item.isCustomLT ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-800'} focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
-              />
+              <input type="number" min="0" max="365" value="${r.appliedLT}" data-code="${escapeHtml(r.code)}" class="row-lt-input w-14 px-2 py-1 text-right text-xs font-bold rounded-lg border ${r.isCustomLT ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-800'} focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </td>
-            <td class="py-2.5 px-3 text-right text-slate-700 font-medium">${formatNumber(item.targetStock)}</td>
-            <td class="py-2.5 px-3 text-right bg-indigo-50/40">${orderCell}</td>
-            <td class="py-2.5 px-3">${statusPill}</td>
-            <td class="py-2.5 px-3 text-xs ${item.note ? 'text-amber-700 font-medium' : 'text-slate-400'}">${item.note || '-'}</td>
+            <td class="py-2.5 px-3 text-right text-slate-700 font-medium">${fmtNum(r.ltDemand)}</td>
+            <td class="py-2.5 px-3 text-right bg-indigo-50/40">${orderHtml}</td>
+            <td class="py-2.5 px-3">${statusBadge}</td>
+            <td class="py-2.5 px-3 text-xs ${r.note ? 'text-amber-700 font-medium' : 'text-slate-400'}">${escapeHtml(r.note || '-')}</td>
           </tr>
         `;
       }).join('');
 
-      const sumStock = filtered.reduce((s, i) => s + i.stock, 0);
-      const sumM0 = filtered.reduce((s, i) => s + (i.monthlyQtys[0] ?? 0), 0);
-      const sumM1 = filtered.reduce((s, i) => s + (i.monthlyQtys[1] ?? 0), 0);
-      const sumM2 = filtered.reduce((s, i) => s + (i.monthlyQtys[2] ?? 0), 0);
-      const sumOut = filtered.reduce((s, i) => s + i.totalOut, 0);
-      const sumDaily = filtered.reduce((s, i) => s + i.dailyOut, 0);
-      const sumTarget = filtered.reduce((s, i) => s + i.targetStock, 0);
-      const sumOrder = filtered.reduce((s, i) => s + i.orderQty, 0);
+      const sumStock = filtered.reduce((s, r) => s + r.stock, 0);
+      const sumM1 = filtered.reduce((s, r) => s + r.m1, 0);
+      const sumM2 = filtered.reduce((s, r) => s + r.m2, 0);
+      const sumM3 = filtered.reduce((s, r) => s + r.m3, 0);
+      const sumSales = filtered.reduce((s, r) => s + r.totalSales, 0);
+      const sumDaily = filtered.reduce((s, r) => s + r.dailySales, 0);
+      const sumDemand = filtered.reduce((s, r) => s + r.ltDemand, 0);
+      const sumOrder = filtered.reduce((s, r) => s + r.orderQty, 0);
 
-      document.getElementById('table-foot').innerHTML = `
+      tfoot.innerHTML = `
         <tr>
           <td colspan="5" class="py-3 px-3 text-right text-slate-600">조회 합계 (${filtered.length}개 품목)</td>
-          <td class="py-3 px-3 text-right">${formatNumber(sumStock)}</td>
-          <td class="py-3 px-2.5 text-right">${formatNumber(sumM0)}</td>
-          <td class="py-3 px-2.5 text-right">${formatNumber(sumM1)}</td>
-          <td class="py-3 px-2.5 text-right">${formatNumber(sumM2)}</td>
-          <td class="py-3 px-3 text-right bg-slate-100/80">${formatNumber(sumOut)}</td>
-          <td class="py-3 px-3 text-right">${formatNumber(sumDaily, 2)}</td>
+          <td class="py-3 px-3 text-right">${fmtNum(sumStock)}</td>
+          <td class="py-3 px-2.5 text-right">${fmtNum(sumM1)}</td>
+          <td class="py-3 px-2.5 text-right">${fmtNum(sumM2)}</td>
+          <td class="py-3 px-2.5 text-right">${fmtNum(sumM3)}</td>
+          <td class="py-3 px-3 text-right bg-slate-100/80">${fmtNum(sumSales)}</td>
+          <td class="py-3 px-3 text-right">${fmtNum(sumDaily, 2)}</td>
           <td class="py-3 px-3 text-right text-slate-400">-</td>
           <td class="py-3 px-3 text-center text-slate-400">-</td>
-          <td class="py-3 px-3 text-right">${formatNumber(sumTarget)}</td>
-          <td class="py-3 px-3 text-right text-indigo-700 font-bold bg-indigo-50/70">${formatNumber(sumOrder)}</td>
+          <td class="py-3 px-3 text-right">${fmtNum(sumDemand)}</td>
+          <td class="py-3 px-3 text-right text-indigo-700 font-bold bg-indigo-50/70">${fmtNum(sumOrder)}</td>
           <td colspan="2" class="py-3 px-3"></td>
         </tr>
       `;
     }
 
     // =========================================================================
-    // 8. MULTI-SHEET EXCEL EXPORT (.xlsx)
+    // 7. MULTI-SHEET EXCEL EXPORT (.xlsx)
     // =========================================================================
-    function exportToExcel() {
-      const computed = getComputedItems();
-      const { commonLeadTime, refDays } = state.params;
-      const activeSnap = state.snapshots.find(s => s.id === state.activeSnapshotId);
-      const refDateLabel = activeSnap ? activeSnap.refDate : document.getElementById('save-date-input').value;
+    function exportExcelReport() {
+      if (!window.XLSX) {
+        showErrorBanner('엑셀 라이브러리(SheetJS)가 로드되지 않았습니다.');
+        return;
+      }
 
-      const m1 = state.monthKeys[0] || '9월';
-      const m2 = state.monthKeys[1] || '10월';
-      const m3 = state.monthKeys[2] || '11월';
-
+      const rows = computeRows();
+      const dateLabel = document.getElementById('snap-date').value || '2026-12-14';
+      const [m1, m2, m3] = appState.monthLabels;
       const wb = XLSX.utils.book_new();
 
-      const sheet1Rows = [
+      const sheet1 = [
         ['PUPPING 중국 발주 재고 · 리드타임 발주 산출표'],
-        [
-          `기준일: ${refDateLabel}`,
-          `공통 리드타임: ${commonLeadTime}일`,
-          `출고 집계 기준일수: ${refDays}일`
-        ],
+        [`기준일: ${dateLabel}`, `공통 리드타임: ${appState.leadTime}일`, `집계 기준일: ${appState.baseDays}일`],
         [],
-        [
-          '순번', '품목코드', '바코드', '품목명', '모델명', '규격',
-          '현재 재고', m1, m2, m3, '3개월 합계', '일평균 출고',
-          '예상 소진일(일)', '적용 리드타임(일)', '리드타임 소요량',
-          '필요 발주 수량', '상태', '비고'
-        ]
+        ['순번', '품목코드', '바코드', '품목명', '모델명', '규격', '현재 재고', m1, m2, m3, '3개월 합계', '일평균 출고', '예상 소진일', '적용 리드타임(일)', '리드타임 소요량', '필요 발주 수량', '상태', '비고']
       ];
 
-      computed.forEach(item => {
-        const statusLabel = item.statusKey === 'URGENT_RISK'
-          ? '긴급 발주'
-          : item.statusKey === 'ORDER_NEEDED'
-            ? '발주 필요'
-            : item.statusKey === 'NO_OUTBOUND'
-              ? '출고 없음'
-              : '재고 충분';
-
-        sheet1Rows.push([
-          item.seq,
-          item.code,
-          item.barcode,
-          item.name,
-          item.model,
-          item.spec,
-          item.stock,
-          item.monthlyQtys[0] ?? 0,
-          item.monthlyQtys[1] ?? 0,
-          item.monthlyQtys[2] ?? 0,
-          item.totalOut,
-          Number(item.dailyOut.toFixed(2)),
-          isFinite(item.doh) ? Number(item.doh.toFixed(1)) : '무출고',
-          item.appliedLeadTime,
-          item.targetStock,
-          item.orderQty,
-          statusLabel,
-          item.note
+      rows.forEach(r => {
+        const stLabel = r.status === 'ORDER_NEEDED' ? '발주 필요' : r.status === 'NO_OUTBOUND' ? '출고 없음' : '재고 충분';
+        sheet1.push([
+          r.seq, r.code, r.barcode, r.name, r.model, r.spec,
+          r.stock, r.m1, r.m2, r.m3, r.totalSales,
+          Number(r.dailySales.toFixed(2)),
+          isFinite(r.doh) ? Number(r.doh.toFixed(1)) : '무출고',
+          r.appliedLT, r.ltDemand, r.orderQty, stLabel, r.note
         ]);
       });
 
-      sheet1Rows.push([
+      sheet1.push([
         '', '합계', '', '', '', '',
-        computed.reduce((s, i) => s + i.stock, 0),
-        computed.reduce((s, i) => s + (i.monthlyQtys[0] ?? 0), 0),
-        computed.reduce((s, i) => s + (i.monthlyQtys[1] ?? 0), 0),
-        computed.reduce((s, i) => s + (i.monthlyQtys[2] ?? 0), 0),
-        computed.reduce((s, i) => s + i.totalOut, 0),
-        Number(computed.reduce((s, i) => s + i.dailyOut, 0).toFixed(2)),
+        rows.reduce((s, r) => s + r.stock, 0),
+        rows.reduce((s, r) => s + r.m1, 0),
+        rows.reduce((s, r) => s + r.m2, 0),
+        rows.reduce((s, r) => s + r.m3, 0),
+        rows.reduce((s, r) => s + r.totalSales, 0),
+        Number(rows.reduce((s, r) => s + r.dailySales, 0).toFixed(2)),
         '', '',
-        computed.reduce((s, i) => s + i.targetStock, 0),
-        computed.reduce((s, i) => s + i.orderQty, 0),
+        rows.reduce((s, r) => s + r.ltDemand, 0),
+        rows.reduce((s, r) => s + r.orderQty, 0),
         '', ''
       ]);
 
-      const ws1 = XLSX.utils.aoa_to_sheet(sheet1Rows);
+      const ws1 = XLSX.utils.aoa_to_sheet(sheet1);
       ws1['!cols'] = [
         { wch: 6 }, { wch: 11 }, { wch: 16 }, { wch: 18 }, { wch: 14 }, { wch: 32 },
         { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 12 }, { wch: 12 },
-        { wch: 15 }, { wch: 16 }, { wch: 15 },
-        { wch: 15 }, { wch: 13 }, { wch: 18 }
+        { wch: 13 }, { wch: 16 }, { wch: 15 }, { wch: 15 }, { wch: 12 }, { wch: 18 }
       ];
       XLSX.utils.book_append_sheet(wb, ws1, '품목별_발주산출표');
 
-      const catSummary = {};
-      computed.forEach(item => {
-        if (!catSummary[item.name]) {
-          catSummary[item.name] = {
-            count: 0, stock: 0, m1: 0, m2: 0, m3: 0, totalOut: 0, targetStock: 0, orderQty: 0
-          };
-        }
-        const c = catSummary[item.name];
+      const catMap = {};
+      rows.forEach(r => {
+        if (!catMap[r.name]) catMap[r.name] = { count: 0, stock: 0, m1: 0, m2: 0, m3: 0, sales: 0, demand: 0, order: 0 };
+        const c = catMap[r.name];
         c.count++;
-        c.stock += item.stock;
-        c.m1 += item.monthlyQtys[0] ?? 0;
-        c.m2 += item.monthlyQtys[1] ?? 0;
-        c.m3 += item.monthlyQtys[2] ?? 0;
-        c.totalOut += item.totalOut;
-        c.targetStock += item.targetStock;
-        c.orderQty += item.orderQty;
+        c.stock += r.stock;
+        c.m1 += r.m1;
+        c.m2 += r.m2;
+        c.m3 += r.m3;
+        c.sales += r.totalSales;
+        c.demand += r.ltDemand;
+        c.order += r.orderQty;
       });
 
-      const sheet2Rows = [
-        ['품목군별 재고 및 발주 요약표'],
+      const sheet2 = [
+        ['품목군별 재고 및 발주 요약'],
         [],
-        ['품목군', '품목 수', '현재 재고', m1, m2, m3, '3개월 합계', '목표 재고량', '필요 발주 수량']
+        ['품목군', '품목 수', '현재 재고', m1, m2, m3, '3개월 합계', '리드타임 소요량', '필요 발주 수량']
       ];
-
-      Object.entries(catSummary).forEach(([catName, d]) => {
-        sheet2Rows.push([
-          catName, d.count, d.stock, d.m1, d.m2, d.m3, d.totalOut, d.targetStock, d.orderQty
-        ]);
+      Object.entries(catMap).forEach(([name, d]) => {
+        sheet2.push([name, d.count, d.stock, d.m1, d.m2, d.m3, d.sales, d.demand, d.order]);
       });
-
-      sheet2Rows.push([
+      sheet2.push([
         '전체 합계',
-        computed.length,
-        computed.reduce((s, i) => s + i.stock, 0),
-        computed.reduce((s, i) => s + (i.monthlyQtys[0] ?? 0), 0),
-        computed.reduce((s, i) => s + (i.monthlyQtys[1] ?? 0), 0),
-        computed.reduce((s, i) => s + (i.monthlyQtys[2] ?? 0), 0),
-        computed.reduce((s, i) => s + i.totalOut, 0),
-        computed.reduce((s, i) => s + i.targetStock, 0),
-        computed.reduce((s, i) => s + i.orderQty, 0)
+        rows.length,
+        rows.reduce((s, r) => s + r.stock, 0),
+        rows.reduce((s, r) => s + r.m1, 0),
+        rows.reduce((s, r) => s + r.m2, 0),
+        rows.reduce((s, r) => s + r.m3, 0),
+        rows.reduce((s, r) => s + r.totalSales, 0),
+        rows.reduce((s, r) => s + r.ltDemand, 0),
+        rows.reduce((s, r) => s + r.orderQty, 0)
       ]);
 
-      const ws2 = XLSX.utils.aoa_to_sheet(sheet2Rows);
-      ws2['!cols'] = [
-        { wch: 20 }, { wch: 10 }, { wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 10 },
-        { wch: 13 }, { wch: 14 }, { wch: 16 }
-      ];
+      const ws2 = XLSX.utils.aoa_to_sheet(sheet2);
+      ws2['!cols'] = [{ wch: 20 }, { wch: 10 }, { wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 13 }, { wch: 15 }, { wch: 16 }];
       XLSX.utils.book_append_sheet(wb, ws2, '품목군별_요약');
 
-      XLSX.writeFile(wb, `중국발주_발주산출표_${refDateLabel}.xlsx`);
-      showToast(`중국발주_발주산출표_${refDateLabel}.xlsx 파일이 다운로드되었습니다.`, 'success');
+      XLSX.writeFile(wb, `중국발주_발주산출표_${dateLabel}.xlsx`);
+      showToast(`중국발주_발주산출표_${dateLabel}.xlsx 다운로드 완료`, 'success');
     }
 
     // =========================================================================
-    // 9. EVENT LISTENERS
+    // 8. UI EVENT BINDINGS
     // =========================================================================
+    function updateLeadTimePresetButtons(activeVal) {
+      document.querySelectorAll('.lt-preset-btn').forEach(btn => {
+        const v = Number(btn.dataset.lt);
+        btn.className = v === activeVal
+          ? 'lt-preset-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer'
+          : 'lt-preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer';
+      });
+    }
+
     function bindEvents() {
-      function setupDropzone(zoneId, inputId, callback) {
+      // Snapshot selector & save
+      document.getElementById('snapshot-select').addEventListener('change', e => {
+        loadSnapshotIntoState(e.target.value);
+      });
+      document.getElementById('btn-save-snap').addEventListener('click', saveCurrentSnapshot);
+
+      // Header export & copy buttons
+      document.getElementById('btn-copy-html').addEventListener('click', copyStandaloneHtmlToClipboard);
+      document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHtml);
+      document.getElementById('btn-export-xlsx').addEventListener('click', exportExcelReport);
+
+      // Upload buttons & drag-drop zones
+      function setupUploadZone(zoneId, inputId, btnId, handler) {
         const zone = document.getElementById(zoneId);
         const input = document.getElementById(inputId);
+        const btn = document.getElementById(btnId);
+
+        btn.addEventListener('click', () => input.click());
+        input.addEventListener('change', e => {
+          if (e.target.files && e.target.files.length > 0) {
+            handler(e.target.files);
+            e.target.value = '';
+          }
+        });
 
         ['dragenter', 'dragover'].forEach(evt => {
-          zone.addEventListener(evt, (e) => {
+          zone.addEventListener(evt, e => {
             e.preventDefault();
             e.stopPropagation();
             zone.classList.add('drop-zone-active');
           });
         });
-
         ['dragleave', 'drop'].forEach(evt => {
-          zone.addEventListener(evt, (e) => {
+          zone.addEventListener(evt, e => {
             e.preventDefault();
             e.stopPropagation();
             zone.classList.remove('drop-zone-active');
           });
         });
-
-        zone.addEventListener('drop', (e) => {
-          const files = e.dataTransfer?.files;
-          if (files && files.length > 0) callback(files);
-        });
-
-        input.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files.length > 0) {
-            callback(e.target.files);
-            e.target.value = '';
+        zone.addEventListener('drop', e => {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handler(e.dataTransfer.files);
           }
         });
       }
 
-      setupDropzone('dropzone-inventory', 'input-inventory', (files) => handleInventoryUpload(files[0]));
-      setupDropzone('dropzone-outbound', 'input-outbound', (files) => handleOutboundUpload(files));
+      setupUploadZone('drop-inv', 'file-inv', 'btn-upload-inv', files => handleInventoryFile(files[0]));
+      setupUploadZone('drop-sales', 'file-sales', 'btn-upload-sales', files => handleSalesFiles(files));
 
-      // Snapshot Selector Dropdown
-      document.getElementById('snapshot-selector').addEventListener('change', (e) => {
-        applySnapshotToState(e.target.value, true);
-      });
-
-      // Save Snapshot & Conflict Resolution
-      document.getElementById('btn-save-snapshot').addEventListener('click', triggerSaveSnapshot);
-      document.getElementById('btn-conflict-cancel').addEventListener('click', closeConflictModal);
-      document.getElementById('btn-conflict-overwrite').addEventListener('click', resolveConflictOverwrite);
-      document.getElementById('btn-conflict-new-version').addEventListener('click', resolveConflictNewVersion);
-
-      // History Modal & Backup/Restore
-      document.getElementById('btn-open-history-modal').addEventListener('click', openHistoryModal);
-      document.getElementById('btn-close-history-modal').addEventListener('click', closeHistoryModal);
-      document.getElementById('btn-close-history-modal-2').addEventListener('click', closeHistoryModal);
-      document.getElementById('btn-backup-json').addEventListener('click', exportSnapshotsJson);
-      document.getElementById('input-restore-json').addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          importSnapshotsJson(e.target.files[0]);
-          e.target.value = '';
-        }
-      });
-
-      // History Table Actions (Load / Delete)
-      document.getElementById('history-table-body').addEventListener('click', (e) => {
-        const loadBtn = e.target.closest('.btn-hist-load');
-        if (loadBtn) {
-          applySnapshotToState(loadBtn.dataset.loadId, true);
-          closeHistoryModal();
-          return;
-        }
-        const delBtn = e.target.closest('.btn-hist-del');
-        if (delBtn) {
-          const id = delBtn.dataset.delId;
-          state.snapshots = state.snapshots.filter(s => s.id !== id);
-          if (state.activeSnapshotId === id) {
-            const fallback = sortSnapshotsDesc(state.snapshots)[0];
-            if (fallback) applySnapshotToState(fallback.id, false);
-          }
-          persistSnapshotsToStorage();
-          renderSnapshotDropdown();
-          renderHistoryModalTable();
-          showToast('선택한 저장 이력이 삭제되었습니다.', 'info');
-        }
-      });
-
-      // Deployable index.html Export
-      document.getElementById('btn-export-deploy-html').addEventListener('click', exportDeployableIndexHtml);
-      document.getElementById('btn-modal-deploy-html').addEventListener('click', exportDeployableIndexHtml);
-
-      // Simulator Inputs
-      function updatePresetStyles(targetId, activeVal) {
-        document.querySelectorAll(`.preset-btn[data-target="${targetId}"]`).forEach(btn => {
-          if (Number(btn.dataset.val) === activeVal) {
-            btn.className = 'preset-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 border border-indigo-600 text-white cursor-pointer';
-          } else {
-            btn.className = 'preset-btn flex-1 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 cursor-pointer';
-          }
-        });
-      }
-
-      document.getElementById('param-leadtime').addEventListener('input', (e) => {
-        state.params.commonLeadTime = Math.max(1, parseNumber(e.target.value));
-        updatePresetStyles('param-leadtime', state.params.commonLeadTime);
+      // Lead time simulator
+      document.getElementById('input-leadtime').addEventListener('input', e => {
+        appState.leadTime = Math.max(1, parseNum(e.target.value) || 45);
+        updateLeadTimePresetButtons(appState.leadTime);
         recalculateAndRender();
       });
 
-      document.getElementById('param-ref-days').addEventListener('change', (e) => {
-        const customWrap = document.getElementById('custom-ref-days-wrap');
-        const customInput = document.getElementById('param-ref-days-custom');
-        if (e.target.value === 'custom') {
-          customWrap.classList.remove('hidden');
-          customWrap.classList.add('flex');
-          state.params.refDays = Math.max(1, parseNumber(customInput.value) || 90);
-        } else {
-          customWrap.classList.add('hidden');
-          customWrap.classList.remove('flex');
-          state.params.refDays = parseNumber(e.target.value) || 90;
-        }
-        recalculateAndRender();
-      });
-
-      document.getElementById('param-ref-days-custom').addEventListener('input', (e) => {
-        state.params.refDays = Math.max(1, parseNumber(e.target.value) || 90);
-        recalculateAndRender();
-      });
-
-      document.querySelectorAll('.preset-btn').forEach(btn => {
+      document.querySelectorAll('.lt-preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const targetId = btn.dataset.target;
-          const val = Number(btn.dataset.val);
-          const input = document.getElementById(targetId);
-          input.value = val;
-          input.dispatchEvent(new Event('input'));
+          const val = Number(btn.dataset.lt);
+          appState.leadTime = val;
+          document.getElementById('input-leadtime').value = val;
+          updateLeadTimePresetButtons(val);
+          recalculateAndRender();
         });
       });
 
-      document.getElementById('btn-apply-common-lt').addEventListener('click', () => {
-        state.customLeadTimes = {};
+      document.getElementById('btn-apply-all-lt').addEventListener('click', () => {
+        appState.customLeadTimes = {};
         recalculateAndRender();
-        showToast(`공통 리드타임(${state.params.commonLeadTime}일)이 전 품목에 일괄 적용되었습니다.`, 'info');
+        showToast(`공통 리드타임(${appState.leadTime}일)이 전 품목에 일괄 적용되었습니다.`, 'info');
       });
 
-      // Inline Row Lead Time Editing
-      document.getElementById('table-body').addEventListener('change', (e) => {
+      document.getElementById('select-base-days').addEventListener('change', e => {
+        appState.baseDays = parseNum(e.target.value) || 90;
+        recalculateAndRender();
+      });
+
+      // Inline table lead time input
+      document.getElementById('tbody-items').addEventListener('change', e => {
         if (e.target.classList.contains('row-lt-input')) {
           const code = e.target.dataset.code;
-          const val = Math.max(0, parseNumber(e.target.value));
-          if (val === state.params.commonLeadTime) {
-            delete state.customLeadTimes[code];
+          const val = Math.max(0, parseNum(e.target.value));
+          if (val === appState.leadTime) {
+            delete appState.customLeadTimes[code];
           } else {
-            state.customLeadTimes[code] = val;
+            appState.customLeadTimes[code] = val;
           }
           recalculateAndRender();
         }
       });
 
-      // Status Filter Pills
+      // Table filters & sorting
       document.querySelectorAll('#status-tabs .status-tab').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.filters.status = btn.dataset.status;
+          appState.filters.status = btn.dataset.status;
           recalculateAndRender();
         });
       });
 
-      // Search, Category, Sort
-      document.getElementById('filter-search').addEventListener('input', (e) => {
-        state.filters.search = e.target.value;
+      document.getElementById('filter-search').addEventListener('input', e => {
+        appState.filters.search = e.target.value;
         recalculateAndRender();
       });
 
-      document.getElementById('filter-category').addEventListener('change', (e) => {
-        state.filters.category = e.target.value;
+      document.getElementById('filter-category').addEventListener('change', e => {
+        appState.filters.category = e.target.value;
         recalculateAndRender();
       });
 
-      document.getElementById('sort-select').addEventListener('change', (e) => {
-        state.filters.sort = e.target.value;
+      document.getElementById('sort-select').addEventListener('change', e => {
+        appState.filters.sort = e.target.value;
         recalculateAndRender();
       });
 
-      // Excel Export
-      document.getElementById('btn-export-excel').addEventListener('click', exportToExcel);
+      // GitHub modal events
+      const ghModal = document.getElementById('gh-modal');
+      document.getElementById('btn-gh-config').addEventListener('click', () => {
+        document.getElementById('gh-repo-input').value = appState.gh.repoInput || '';
+        document.getElementById('gh-branch-input').value = appState.gh.branch || '';
+        document.getElementById('gh-token-input').value = appState.gh.token || '';
+        document.getElementById('gh-diag-box').classList.add('hidden');
+        ghModal.classList.remove('hidden');
+        ghModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-close-gh').addEventListener('click', () => {
+        ghModal.classList.add('hidden');
+        ghModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-gh-reset').addEventListener('click', () => {
+        appState.gh.token = '';
+        document.getElementById('gh-token-input').value = '';
+        persistGitHubSettings();
+        showGhDiag('저장된 토큰이 삭제되었습니다.', true);
+      });
+
+      document.getElementById('btn-gh-test').addEventListener('click', async () => {
+        try {
+          showGhDiag('GitHub 저장소 연결 확인 중...', true);
+          const cfg = await testGitHubConnection(
+            document.getElementById('gh-repo-input').value,
+            document.getElementById('gh-branch-input').value,
+            document.getElementById('gh-token-input').value
+          );
+          appState.gh = cfg;
+          persistGitHubSettings();
+          showGhDiag(`연결 성공 (${cfg.owner}/${cfg.repo}, 브랜치: ${cfg.branch}). 이제 [현재 내역 저장] 클릭 시 자동 배포됩니다.`, true);
+          showToast('GitHub 자동배포 설정이 저장되었습니다.', 'success');
+        } catch (err) {
+          showGhDiag(err.message, false);
+        }
+      });
+
+      document.getElementById('btn-gh-push-now').addEventListener('click', async () => {
+        try {
+          showGhDiag('GitHub 연결 확인 및 즉시 배포 준비 중...', true);
+          const cfg = await testGitHubConnection(
+            document.getElementById('gh-repo-input').value,
+            document.getElementById('gh-branch-input').value,
+            document.getElementById('gh-token-input').value
+          );
+          appState.gh = cfg;
+          persistGitHubSettings();
+          ghModal.classList.add('hidden');
+          ghModal.classList.remove('flex');
+          await pushToGitHub(`chore: deploy PUPPING dashboard (${document.getElementById('snap-date').value || '2026-12-14'})`);
+        } catch (err) {
+          showGhDiag(err.message, false);
+        }
+      });
     }
 
     // =========================================================================
-    // 10. INITIALIZE
+    // 9. BOOTSTRAP
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) lucide.createIcons();
-      bindEvents();
-      initSnapshotStore();
+      try {
+        if (window.lucide) lucide.createIcons();
+        bindEvents();
+        initGitHubSettings();
+        initSnapshots();
+      } catch (err) {
+        showErrorBanner(`초기화 오류: ${err.message}`);
+      }
     });
   </script>
 </body>
